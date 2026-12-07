@@ -90,6 +90,13 @@ unless `APP_ENV=production`, and it never seeds.
 6. Test a restore into a scratch DB (below). ✔ first backup uploaded 2026-11-06.
 
 ## Routine deploy
+Use the **`/deploy`** skill ([decision](decisions/2026-12-07-deploy-skill.md)). It runs a read-only pre-flight first:
+- git clean, on `main`, level with origin;
+- the last deploy record and the commits since it;
+- the migrations pending on production (repo files missing from the prod `migrations` table), with any data-changing
+  code in their `up()` flagged.
+
+Then it asks for confirmation and runs the script. Pre-flight alone: `.claude/skills/deploy/scripts/preflight.sh`.
 ```bash
 deploy/cloudrun-deploy.sh     # from the repo root; builds what's in your working tree. Confirm before running.
 ```
