@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
+{{-- Public pages (not routed since 2026-11-18) still use Font Awesome; the admin moved to Heroicons.
+     @see docs/decisions/2026-12-07-heroicons-sweep.md --}}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <nav style="background: linear-gradient(135deg, #1a0e05 0%, #2d1a08 100%); border-bottom: 1px solid rgba(201,168,76,0.4); position: relative;">
     <!-- Top accent line -->
     <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8b6914,#c9a84c,#f0d080,#c9a84c,#8b6914);"></div>

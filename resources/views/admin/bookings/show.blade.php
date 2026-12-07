@@ -12,7 +12,7 @@
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <p class="font-semibold {{ $booking->isAwaitingApproval() ? 'text-amber-800' : 'text-gray-800' }}">
-                        <i class="fas fa-history mr-2"></i>
+                        <x-hi name="arrow-uturn-left" class="mr-2" />
                         Past event{{ $booking->isAwaitingApproval() ? ' – awaiting admin approval' : '' }}
                     </p>
                     <p class="text-sm text-gray-700 mt-1" dusk="past-entry-encoded-by">
@@ -32,12 +32,12 @@
                         <button type="submit" dusk="approve-past"
                                 onclick="return confirm('Approve this past event and record it as Completed under your name?')"
                                 class="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-semibold hover:bg-green-700 transition">
-                            <i class="fas fa-check mr-1"></i>Approve
+                            <x-hi name="check" class="mr-1" />Approve
                         </button>
                     </form>
                     <button type="button" dusk="reject-past" onclick="showRejectPastModal()"
                             class="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-semibold hover:bg-red-700 transition">
-                        <i class="fas fa-times mr-1"></i>Reject
+                        <x-hi name="x-mark" class="mr-1" />Reject
                     </button>
                 </div>
                 @endif
@@ -165,7 +165,7 @@
                     <p class="font-semibold text-gray-800" dusk="booking-client-email">{{ $booking->client_email }}</p>
                     @else
                     <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800" dusk="no-email-badge">
-                        <i class="fas fa-envelope-open mr-1"></i>No email — the client won't receive email notifications
+                        <x-hi name="envelope-open" class="mr-1" />No email — the client won't receive email notifications
                     </span>
                     @endif
                 </div>
@@ -185,7 +185,7 @@
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-xl font-bold text-gray-800">Payment Records</h3>
                 <a href="{{ route('admin.payments.create', $booking) }}" dusk="add-payment" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition text-sm">
-                    <i class="fas fa-plus mr-2"></i>Add Payment
+                    <x-hi name="plus" class="mr-2" />Add Payment
                 </a>
             </div>
 
@@ -211,7 +211,7 @@
                             </p>
                             @endif
                             @if($payment->status == 'rejected' && $payment->notes)
-                            <p class="text-xs text-red-600 mt-1"><i class="fas fa-info-circle"></i> {{ $payment->notes }}</p>
+                            <p class="text-xs text-red-600 mt-1"><x-hi name="information-circle" /> {{ $payment->notes }}</p>
                             @endif
                         </div>
                         <div class="text-right">
@@ -229,13 +229,13 @@
                                     <button type="submit" 
                                             class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200"
                                             onclick="return confirm('Verify this payment{{ $payment->reference_number ? ' (Ref: ' . $payment->reference_number . ')' : '' }}?')">
-                                        <i class="fas fa-check mr-1"></i>Verify
+                                        <x-hi name="check" class="mr-1" />Verify
                                     </button>
                                 </form>
                                 
                                 <button onclick="showRejectModal{{ $payment->id }}()" 
                                         class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200">
-                                    <i class="fas fa-times-circle mr-1"></i>Reject
+                                    <x-hi name="x-circle" class="mr-1" />Reject
                                 </button>
                                 @endif
                                 
@@ -246,7 +246,7 @@
                                     <button type="submit" 
                                             class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                             onclick="return confirm('Delete this rejected payment?')">
-                                        <i class="fas fa-trash-alt mr-1"></i>Delete
+                                        <x-hi name="trash" class="mr-1" />Delete
                                     </button>
                                 </form>
                                 @endif
@@ -271,7 +271,7 @@
                 @if($booking->hasDiscount())
                 <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-3">
                     <h4 class="font-semibold text-red-800 mb-2">
-                        <i class="fas fa-percent mr-1"></i>Discount Applied
+                        <x-hi name="receipt-percent" class="mr-1" />Discount Applied
                     </h4>
                     <div class="space-y-2 text-sm">
                         <div class="flex justify-between">
@@ -332,7 +332,7 @@
                     @csrf
                     @method('PATCH')
                     <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold" onclick="return confirm('Mark this booking as done?')">
-                        <i class="fas fa-check-double mr-2"></i>Mark as Done
+                        <x-hi name="check-badge" class="mr-2" />Mark as Done
                     </button>
                 </form>
                 @endif
@@ -342,7 +342,7 @@
                     @csrf
                     @method('PATCH')
                     <button type="submit" dusk="cancel-booking" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold" onclick="return confirm('Cancel this booking?')">
-                        <i class="fas fa-ban mr-2"></i>Cancel Booking
+                        <x-hi name="no-symbol" class="mr-2" />Cancel Booking
                     </button>
                 </form>
                 @endif
@@ -351,12 +351,12 @@
                 @if(! $booking->isPastEntry() || auth()->user()->isAdmin())
                 <div class="border-t pt-3 mt-3">
                     <a href="{{ route('admin.bookings.edit', $booking) }}" dusk="edit-booking" class="block w-full text-center bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-800 transition-all duration-200 font-semibold">
-                        <i class="fas fa-edit mr-2"></i>Edit Details
+                        <x-hi name="pencil-square" class="mr-2" />Edit Details
                     </a>
                 </div>
                 @else
                 <p class="border-t pt-3 mt-3 text-sm text-gray-500" dusk="past-entry-edit-locked">
-                    <i class="fas fa-lock mr-1"></i>Only admins can edit past events.
+                    <x-hi name="lock-closed" class="mr-1" />Only admins can edit past events.
                 </p>
                 @endif
                 
@@ -366,14 +366,14 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="w-full bg-gradient-to-r from-red-600 to-red-700 text-white py-3 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold" onclick="return confirm('Permanently delete this booking? This action cannot be undone.')">
-                        <i class="fas fa-trash-alt mr-2"></i>Delete Booking
+                        <x-hi name="trash" class="mr-2" />Delete Booking
                     </button>
                 </form>
                 @endif
                 
                 <!-- Navigation -->
                 <a href="{{ route('admin.bookings.index') }}" class="block w-full text-center bg-gray-100 text-gray-700 py-3 rounded-lg hover:bg-gray-200 transition-all duration-200 font-semibold border border-gray-300">
-                    <i class="fas fa-arrow-left mr-2"></i>Back to List
+                    <x-hi name="arrow-left" class="mr-2" />Back to List
                 </a>
             </div>
         </div>
@@ -383,7 +383,7 @@
 @if($booking->isPastEntry() && $booking->changeLogs->isNotEmpty())
 {{-- Change history of a past event (docs/decisions/2026-12-07-encode-past-events.md) --}}
 <div class="bg-white rounded-lg shadow p-6 mt-6" dusk="change-history">
-    <h3 class="text-xl font-bold mb-4 text-gray-800"><i class="fas fa-clipboard-list mr-2 text-gray-500"></i>Change history</h3>
+    <h3 class="text-xl font-bold mb-4 text-gray-800"><x-hi name="clipboard-document-list" class="mr-2 text-gray-500" />Change history</h3>
     <ul class="divide-y divide-gray-100">
         @foreach($booking->changeLogs as $log)
         <li class="py-3">

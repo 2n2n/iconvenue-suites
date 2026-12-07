@@ -100,7 +100,7 @@
                     <button type="button" 
                             onclick="removeImage('{{ $venue->id }}', '{{ $image }}', this)"
                             class="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white rounded-full w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-lg">
-                        <i class="fas fa-trash text-sm"></i>
+                        <x-hi name="trash" class="text-sm" />
                     </button>
                 </div>
                 @endforeach

@@ -5,7 +5,7 @@
 @section('main-content')
 <div class="mb-4">
     <a href="{{ route('admin.rates.index') }}" dusk="back-to-room-rates" class="text-purple-600 hover:text-purple-800 text-sm">
-        <i class="fas fa-arrow-left mr-1"></i>Back to Room Rates
+        <x-hi name="arrow-left" class="mr-1" />Back to Room Rates
     </a>
 </div>
 <div class="bg-gradient-to-r from-purple-50 to-pink-50 border-l-4 border-purple-600 rounded-lg p-4 mb-6">
@@ -30,7 +30,7 @@
 
 <!-- Add platform -->
 <div class="bg-white rounded-lg shadow p-6 mb-6">
-    <h3 class="text-lg font-bold text-gray-800 mb-4"><i class="fas fa-plus-circle text-purple-600 mr-2"></i>Add Platform</h3>
+    <h3 class="text-lg font-bold text-gray-800 mb-4"><x-hi name="plus-circle" class="text-purple-600 mr-2" />Add Platform</h3>
     <form action="{{ route('admin.booking-platforms.store') }}" method="POST" class="flex flex-col sm:flex-row gap-3">
         @csrf
         <input type="text" name="name" value="{{ old('name') }}" required maxlength="100" placeholder="e.g. Expedia" dusk="platform-name"
@@ -68,7 +68,7 @@
                         <input type="number" name="sort_order" value="{{ $platform->sort_order }}" min="0" max="9999"
                                class="px-3 py-1 border rounded-lg w-20 focus:outline-none focus:ring-2 focus:ring-purple-600">
                         <button type="submit" class="text-purple-600 hover:text-purple-800 text-sm font-semibold" title="Save">
-                            <i class="fas fa-save"></i>
+                            <x-hi name="check" />
                         </button>
                     </form>
                 </td>

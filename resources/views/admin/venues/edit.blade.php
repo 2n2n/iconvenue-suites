@@ -88,7 +88,7 @@
                     <button type="button" 
                             onclick="removeImage('{{ $venue->id }}', '{{ $image }}', this)"
                             class="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white rounded-full w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-lg">
-                        <i class="fas fa-trash text-sm"></i>
+                        <x-hi name="trash" class="text-sm" />
                     </button>
                 </div>
                 @endforeach
@@ -101,7 +101,7 @@
             <input type="file" name="images[]" multiple accept="image/*"
                 class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
             <p class="text-sm text-gray-600 mt-1">
-                <i class="fas fa-info-circle text-blue-500 mr-1"></i>
+                <x-hi name="information-circle" class="text-blue-500 mr-1" />
                 Upload high-quality images (up to 10MB each). Original quality will be preserved.
             </p>
         </div>

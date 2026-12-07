@@ -5,7 +5,7 @@
 @section('main-content')
 <div class="mb-6">
     <a href="{{ route('admin.venues.index') }}" class="text-purple-600 hover:text-purple-800 font-semibold">
-        <i class="fas fa-arrow-left mr-2"></i>Back to Venues
+        <x-hi name="arrow-left" class="mr-2" />Back to Venues
     </a>
 </div>
 
@@ -17,7 +17,7 @@
         </div>
         <button onclick="document.getElementById('addPackageModal').classList.remove('hidden')" 
             class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-            <i class="fas fa-plus mr-2"></i>Add Package
+            <x-hi name="plus" class="mr-2" />Add Package
         </button>
     </div>
 
@@ -33,7 +33,7 @@
                     @endif
                     @if($package->hasTimeBasedPricing())
                     <span class="text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full ml-1">
-                        <i class="fas fa-clock mr-1"></i>Time-based
+                        <x-hi name="clock" class="mr-1" />Time-based
                     </span>
                     @endif
                 </div>
@@ -63,21 +63,21 @@
                 <div class="grid grid-cols-3 gap-2 text-xs">
                     @if($package->price_morning)
                     <div class="text-center">
-                        <i class="fas fa-sun text-blue-500"></i>
+                        <x-hi name="sun" class="text-blue-500" />
                         <div class="font-semibold">Morning</div>
                         <div class="text-purple-600">₱{{ number_format($package->price_morning, 0) }}</div>
                     </div>
                     @endif
                     @if($package->price_afternoon)
                     <div class="text-center">
-                        <i class="fas fa-cloud-sun text-orange-500"></i>
+                        <x-hi name="cloud" class="text-orange-500" />
                         <div class="font-semibold">Afternoon</div>
                         <div class="text-purple-600">₱{{ number_format($package->price_afternoon, 0) }}</div>
                     </div>
                     @endif
                     @if($package->price_evening)
                     <div class="text-center">
-                        <i class="fas fa-moon text-indigo-500"></i>
+                        <x-hi name="moon" class="text-indigo-500" />
                         <div class="font-semibold">Evening</div>
                         <div class="text-purple-600">₱{{ number_format($package->price_evening, 0) }}</div>
                     </div>
@@ -95,7 +95,7 @@
                 <p class="font-semibold text-gray-700 text-sm mb-2">Inclusions:</p>
                 <ul class="text-sm text-gray-600 space-y-1">
                     @foreach($package->inclusions as $inclusion)
-                    <li><i class="fas fa-check text-green-500 mr-2"></i>{{ $inclusion }}</li>
+                    <li><x-hi name="check" class="text-green-500 mr-2" />{{ $inclusion }}</li>
                     @endforeach
                 </ul>
             </div>
@@ -104,14 +104,14 @@
             <div class="flex space-x-2 mt-4">
                 <button onclick="editPackage({{ $package->id }})" 
                     class="flex-1 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition text-sm">
-                    <i class="fas fa-edit mr-1"></i>Edit
+                    <x-hi name="pencil-square" class="mr-1" />Edit
                 </button>
                 
                 <form action="{{ route('admin.venues.packages.toggle', [$venue, $package]) }}" method="POST" class="flex-1">
                     @csrf
                     @method('PATCH')
                     <button type="submit" class="w-full bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700 transition text-sm">
-                        <i class="fas fa-toggle-{{ $package->is_active ? 'on' : 'off' }} mr-1"></i>Toggle
+                        <x-hi :name="$package->is_active ? 'check-circle' : 'no-symbol'" class="mr-1" />Toggle
                     </button>
                 </form>
                 
@@ -119,7 +119,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition text-sm">
-                        <i class="fas fa-trash"></i>
+                        <x-hi name="trash" />
                     </button>
                 </form>
             </div>
@@ -128,11 +128,11 @@
     </div>
     @else
     <div class="text-center py-12">
-        <i class="fas fa-box-open text-gray-300 text-6xl mb-4"></i>
+        <x-hi name="archive-box" class="text-gray-300 text-6xl mb-4" />
         <p class="text-gray-600 text-xl mb-4">No packages yet</p>
         <button onclick="document.getElementById('addPackageModal').classList.remove('hidden')" 
             class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-            <i class="fas fa-plus mr-2"></i>Add Your First Package
+            <x-hi name="plus" class="mr-2" />Add Your First Package
         </button>
     </div>
     @endif
@@ -144,7 +144,7 @@
         <div class="flex justify-between items-center mb-6">
             <h3 class="text-2xl font-bold text-gray-800">Add Event Package</h3>
             <button onclick="document.getElementById('addPackageModal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
-                <i class="fas fa-times text-2xl"></i>
+                <x-hi name="x-mark" class="text-2xl" />
             </button>
         </div>
 
@@ -184,14 +184,14 @@
                     
                     <div id="timeBasedPricingFields" class="hidden space-y-3 bg-gray-50 p-4 rounded-lg">
                         <p class="text-xs text-gray-600 mb-3">
-                            <i class="fas fa-info-circle text-blue-500 mr-1"></i>
+                            <x-hi name="information-circle" class="text-blue-500 mr-1" />
                             Set different prices for specific time slots. Leave blank to use base price.
                         </p>
                         
                         <div class="grid md:grid-cols-3 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                                    <i class="fas fa-sun text-blue-500 mr-1"></i>Morning (8AM-12PM)
+                                    <x-hi name="sun" class="text-blue-500 mr-1" />Morning (8AM-12PM)
                                 </label>
                                 <input type="number" name="price_morning" min="0" step="0.01" placeholder="Optional"
                                     class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
@@ -199,7 +199,7 @@
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                                    <i class="fas fa-cloud-sun text-orange-500 mr-1"></i>Afternoon (1PM-5PM)
+                                    <x-hi name="cloud" class="text-orange-500 mr-1" />Afternoon (1PM-5PM)
                                 </label>
                                 <input type="number" name="price_afternoon" min="0" step="0.01" placeholder="Optional"
                                     class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm">
@@ -207,7 +207,7 @@
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                                    <i class="fas fa-moon text-indigo-500 mr-1"></i>Evening (6PM-10PM)
+                                    <x-hi name="moon" class="text-indigo-500 mr-1" />Evening (6PM-10PM)
                                 </label>
                                 <input type="number" name="price_evening" min="0" step="0.01" placeholder="Optional"
                                     class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
@@ -223,7 +223,7 @@
                             <input type="text" name="inclusions[]" placeholder="e.g., Tables and chairs"
                                 class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
                             <button type="button" onclick="addInclusion()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
-                                <i class="fas fa-plus"></i>
+                                <x-hi name="plus" />
                             </button>
                         </div>
                     </div>
@@ -232,7 +232,7 @@
 
             <div class="mt-6 flex space-x-4">
                 <button type="submit" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-                    <i class="fas fa-save mr-2"></i>Add Package
+                    <x-hi name="check" class="mr-2" />Add Package
                 </button>
                 <button type="button" onclick="document.getElementById('addPackageModal').classList.add('hidden')" 
                     class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
@@ -249,7 +249,7 @@
         <div class="flex justify-between items-center mb-6">
             <h3 class="text-2xl font-bold text-gray-800">Edit Package</h3>
             <button onclick="document.getElementById('editPackageModal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
-                <i class="fas fa-times text-2xl"></i>
+                <x-hi name="x-mark" class="text-2xl" />
             </button>
         </div>
 
@@ -290,14 +290,14 @@
                     
                     <div id="edit_timeBasedPricingFields" class="hidden space-y-3 bg-gray-50 p-4 rounded-lg">
                         <p class="text-xs text-gray-600 mb-3">
-                            <i class="fas fa-info-circle text-blue-500 mr-1"></i>
+                            <x-hi name="information-circle" class="text-blue-500 mr-1" />
                             Set different prices for specific time slots. Leave blank to use base price.
                         </p>
                         
                         <div class="grid md:grid-cols-3 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                                    <i class="fas fa-sun text-blue-500 mr-1"></i>Morning (8AM-12PM)
+                                    <x-hi name="sun" class="text-blue-500 mr-1" />Morning (8AM-12PM)
                                 </label>
                                 <input type="number" name="price_morning" id="edit_price_morning" min="0" step="0.01" placeholder="Optional"
                                     class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
@@ -305,7 +305,7 @@
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                                    <i class="fas fa-cloud-sun text-orange-500 mr-1"></i>Afternoon (1PM-5PM)
+                                    <x-hi name="cloud" class="text-orange-500 mr-1" />Afternoon (1PM-5PM)
                                 </label>
                                 <input type="number" name="price_afternoon" id="edit_price_afternoon" min="0" step="0.01" placeholder="Optional"
                                     class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm">
@@ -313,7 +313,7 @@
                             
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">
-                                    <i class="fas fa-moon text-indigo-500 mr-1"></i>Evening (6PM-10PM)
+                                    <x-hi name="moon" class="text-indigo-500 mr-1" />Evening (6PM-10PM)
                                 </label>
                                 <input type="number" name="price_evening" id="edit_price_evening" min="0" step="0.01" placeholder="Optional"
                                     class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
@@ -326,14 +326,14 @@
                     <label class="block text-gray-700 font-semibold mb-2">Inclusions</label>
                     <div id="editInclusionsContainer"></div>
                     <button type="button" onclick="addEditInclusion()" class="mt-2 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 text-sm">
-                        <i class="fas fa-plus mr-1"></i>Add Inclusion
+                        <x-hi name="plus" class="mr-1" />Add Inclusion
                     </button>
                 </div>
             </div>
 
             <div class="mt-6 flex space-x-4">
                 <button type="submit" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-                    <i class="fas fa-save mr-2"></i>Update Package
+                    <x-hi name="check" class="mr-2" />Update Package
                 </button>
                 <button type="button" onclick="document.getElementById('editPackageModal').classList.add('hidden')" 
                     class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
@@ -377,7 +377,7 @@ function addInclusion() {
         <input type="text" name="inclusions[]" placeholder="e.g., Sound system"
             class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
         <button type="button" onclick="this.parentElement.remove()" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
-            <i class="fas fa-minus"></i>
+            ${heroIcon('minus')}
         </button>
     `;
     container.appendChild(div);
@@ -391,7 +391,7 @@ function addEditInclusion() {
         <input type="text" name="inclusions[]" placeholder="e.g., Sound system"
             class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
         <button type="button" onclick="this.parentElement.remove()" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
-            <i class="fas fa-minus"></i>
+            ${heroIcon('minus')}
         </button>
     `;
     container.appendChild(div);
@@ -433,7 +433,7 @@ function editPackage(id, name, description, price, inclusions) {
                         <input type="text" name="inclusions[]" value="${inclusion}"
                             class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
                         <button type="button" onclick="this.parentElement.remove()" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
-                            <i class="fas fa-minus"></i>
+                            ${heroIcon('minus')}
                         </button>
                     `;
                     container.appendChild(div);

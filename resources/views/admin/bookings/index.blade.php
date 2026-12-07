@@ -13,11 +13,11 @@
                    placeholder="Search by reference, name, email..." 
                    class="px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-600 w-64">
             <button type="submit" class="bg-gray-600 text-white px-4 py-2 rounded-r-lg hover:bg-gray-700 transition">
-                <i class="fas fa-search"></i>
+                <x-hi name="magnifying-glass" />
             </button>
             @if(request('search'))
             <a href="{{ route('admin.bookings.index') }}" class="ml-2 bg-gray-300 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-400 transition">
-                <i class="fas fa-times"></i>
+                <x-hi name="x-mark" />
             </a>
             @endif
         </form>
@@ -69,7 +69,7 @@
                     <div>{{ $booking->venue->name }}</div>
                     @if($booking->package)
                     <div class="text-xs text-purple-600 mt-1">
-                        <i class="fas fa-box mr-1"></i>{{ $booking->package->name }}
+                        <x-hi name="cube" class="mr-1" />{{ $booking->package->name }}
                     </div>
                     @endif
                 </td>
@@ -78,7 +78,7 @@
                     <div>₱{{ number_format($booking->total_amount, 2) }}</div>
                     @if($booking->hasDiscount())
                     <div class="text-xs text-red-600 mt-1">
-                        <i class="fas fa-percent mr-1"></i>Discount applied
+                        <x-hi name="receipt-percent" class="mr-1" />Discount applied
                     </div>
                     @endif
                 </td>
@@ -93,9 +93,9 @@
                         {{ ucfirst($booking->status) }}
                     </span>
                     @if($booking->isAwaitingApproval())
-                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800" dusk="past-entry-badge-{{ $booking->id }}"><i class="fas fa-history mr-1"></i>Past event – awaiting approval</span></div>
+                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800" dusk="past-entry-badge-{{ $booking->id }}"><x-hi name="arrow-uturn-left" class="mr-1" />Past event – awaiting approval</span></div>
                     @elseif($booking->isPastEntry())
-                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700" dusk="past-entry-badge-{{ $booking->id }}"><i class="fas fa-history mr-1"></i>Past event</span></div>
+                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700" dusk="past-entry-badge-{{ $booking->id }}"><x-hi name="arrow-uturn-left" class="mr-1" />Past event</span></div>
                     @endif
                 </td>
                 <td class="px-6 py-4">
@@ -113,7 +113,7 @@
                         <a href="{{ route('admin.bookings.show', $booking) }}" 
                            class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="View Details">
-                            <i class="fas fa-eye mr-1"></i>View
+                            <x-hi name="eye" class="mr-1" />View
                         </a>
                         
                         <!-- Edit Button (past events: admins only) -->
@@ -121,7 +121,7 @@
                         <a href="{{ route('admin.bookings.edit', $booking) }}" 
                            class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-gray-600 to-gray-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="Edit Booking">
-                            <i class="fas fa-edit mr-1"></i>Edit
+                            <x-hi name="pencil-square" class="mr-1" />Edit
                         </a>
                         @endif
                         
@@ -134,7 +134,7 @@
                                     class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Mark as Done" 
                                     onclick="return confirm('Mark this booking as done?')">
-                                <i class="fas fa-check-double mr-1"></i>Done
+                                <x-hi name="check-badge" class="mr-1" />Done
                             </button>
                         </form>
                         @endif
@@ -147,7 +147,7 @@
                                     class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Cancel Booking" 
                                     onclick="return confirm('Cancel this booking?')">
-                                <i class="fas fa-ban mr-1"></i>Cancel
+                                <x-hi name="no-symbol" class="mr-1" />Cancel
                             </button>
                         </form>
                         @endif
@@ -161,7 +161,7 @@
                                     class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Delete Booking" 
                                     onclick="return confirm('Permanently delete this booking? This action cannot be undone.')">
-                                <i class="fas fa-trash-alt mr-1"></i>Delete
+                                <x-hi name="trash" class="mr-1" />Delete
                             </button>
                         </form>
                         @endif

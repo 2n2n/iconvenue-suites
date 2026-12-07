@@ -13,11 +13,11 @@
                placeholder="Search by name, email, or phone..."
                class="px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-600 w-72">
         <button type="submit" class="bg-gray-600 text-white px-4 py-2 rounded-r-lg hover:bg-gray-700 transition">
-            <i class="fas fa-search"></i>
+            <x-hi name="magnifying-glass" />
         </button>
         @if($search)
         <a href="{{ route('admin.clients.index') }}" class="ml-2 bg-gray-300 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-400 transition">
-            <i class="fas fa-times"></i>
+            <x-hi name="x-mark" />
         </a>
         @endif
     </form>
@@ -61,14 +61,14 @@
                 <td class="px-6 py-4">
                     <a href="{{ route('admin.clients.show', $client->client_key) }}" dusk="client-view-bookings"
                        class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200">
-                        <i class="fas fa-eye mr-1"></i>View Bookings
+                        <x-hi name="eye" class="mr-1" />View Bookings
                     </a>
                 </td>
             </tr>
             @empty
             <tr>
                 <td colspan="6" class="px-6 py-8 text-center text-gray-500">
-                    <i class="fas fa-users text-3xl mb-2 block text-gray-300"></i>
+                    <x-hi name="users" class="text-3xl mb-2 block text-gray-300" />
                     No clients found{{ $search ? ' for "' . $search . '"' : '' }}
                 </td>
             </tr>

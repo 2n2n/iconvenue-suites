@@ -5,7 +5,7 @@
 @section('main-content')
 <div class="mb-6 flex items-center justify-between">
     <a href="{{ route('admin.clients.index') }}" class="text-gray-500 hover:text-gray-700 flex items-center gap-2">
-        <i class="fas fa-arrow-left"></i> Back to Clients
+        <x-hi name="arrow-left" /> Back to Clients
     </a>
 </div>
 
@@ -23,10 +23,10 @@
     <div>
         <h2 class="text-xl font-bold text-gray-800" dusk="client-name">{{ $client['name'] }}</h2>
         <div class="text-sm text-gray-500 mt-1" dusk="client-email-line">
-            <i class="fas fa-envelope mr-1"></i>{{ $client['email'] ?? 'No email' }}
+            <x-hi name="envelope" class="mr-1" />{{ $client['email'] ?? 'No email' }}
         </div>
         <div class="text-sm text-gray-500 mt-1" dusk="client-phone-line">
-            <i class="fas fa-phone mr-1"></i>{{ $client['phone'] }}
+            <x-hi name="phone" class="mr-1" />{{ $client['phone'] }}
         </div>
     </div>
     <div class="ml-auto flex flex-col items-end gap-3">
@@ -41,7 +41,7 @@
         @if(auth()->user()->isAdmin())
         <button onclick="document.getElementById('editModal').classList.remove('hidden')" dusk="client-edit"
                 class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-200">
-            <i class="fas fa-edit mr-2"></i>Edit Client
+            <x-hi name="pencil-square" class="mr-2" />Edit Client
         </button>
         @endif
     </div>
@@ -76,7 +76,7 @@
                     <div>{{ $booking->venue->name }}</div>
                     @if($booking->package)
                     <div class="text-xs text-purple-600 mt-1">
-                        <i class="fas fa-box mr-1"></i>{{ $booking->package->name }}
+                        <x-hi name="cube" class="mr-1" />{{ $booking->package->name }}
                     </div>
                     @endif
                 </td>
@@ -105,7 +105,7 @@
                 <td class="px-6 py-4">
                     <a href="{{ route('admin.bookings.show', $booking) }}"
                        class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200">
-                        <i class="fas fa-eye mr-1"></i>View
+                        <x-hi name="eye" class="mr-1" />View
                     </a>
                 </td>
             </tr>

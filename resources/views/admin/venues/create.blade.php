@@ -39,7 +39,7 @@
         <div class="mt-6">
             <div class="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-4">
                 <h3 class="text-lg font-bold text-purple-800 mb-2">
-                    <i class="fas fa-clock mr-2"></i>Time-Based Pricing
+                    <x-hi name="clock" class="mr-2" />Time-Based Pricing
                 </h3>
                 <p class="text-purple-700">
                     Set prices for each time slot. These are independent from the full day price above.
@@ -92,7 +92,7 @@
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
             @enderror
             <p class="text-sm text-gray-600 mt-1">
-                <i class="fas fa-info-circle text-blue-500 mr-1"></i>
+                <x-hi name="information-circle" class="text-blue-500 mr-1" />
                 Upload high-quality images (up to 10MB each). Original quality will be preserved.
             </p>
             
@@ -112,7 +112,7 @@
 
         <div class="mt-8 flex space-x-4">
             <button type="submit" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-                <i class="fas fa-save mr-2"></i>Create Venue
+                <x-hi name="check" class="mr-2" />Create Venue
             </button>
             <a href="{{ route('admin.venues.index') }}" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
                 Cancel

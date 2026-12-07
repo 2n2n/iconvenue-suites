@@ -10,14 +10,14 @@
         <div class="flex items-center justify-between">
             <div>
                 <a href="{{ route('admin.bookings.create') }}" class="inline-flex items-center text-sm text-purple-600 hover:text-purple-800 font-medium mb-2">
-                    <i class="fas fa-arrow-left mr-2"></i>Back to Calendar
+                    <x-hi name="arrow-left" class="mr-2" />Back to Calendar
                 </a>
                 <h1 class="text-2xl font-bold text-gray-900">{{ $isPastEntry ? 'Encode Past Event' : 'Create New Booking' }}</h1>
                 <p class="text-gray-600 mt-1">{{ $isPastEntry ? 'Record a venue event or suite stay that has already ended' : 'Fill in the details below to create a new venue or suite booking' }}</p>
             </div>
             <div class="flex items-center space-x-3">
                 <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                    <i class="fas fa-calendar-plus text-purple-600 text-xl"></i>
+                    <x-hi name="plus" class="text-purple-600 text-xl" />
                 </div>
             </div>
         </div>
@@ -26,7 +26,7 @@
     @if($isPastEntry)
     {{-- Past-event mode (docs/decisions/2026-12-07-encode-past-events.md) --}}
     <div class="bg-amber-50 border border-amber-300 rounded-lg p-4 mb-6 text-amber-900" dusk="past-entry-banner">
-        <p class="font-semibold"><i class="fas fa-history mr-2"></i>Past event</p>
+        <p class="font-semibold"><x-hi name="arrow-uturn-left" class="mr-2" />Past event</p>
         @if(auth()->user()->isAdmin())
         <p class="text-sm mt-1">This event will be recorded as <strong>Completed</strong> and approved under your name ({{ auth()->user()->name }}). No emails are sent and no add-on stock is used.</p>
         @else
@@ -49,7 +49,7 @@
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <div class="flex items-center mb-6">
                 <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center mr-3">
-                    <i class="fas fa-building text-white text-sm"></i>
+                    <x-hi name="building-office-2" class="text-white text-sm" />
                 </div>
                 <h2 class="text-lg font-semibold text-gray-900" id="sectionTitle">Venue & Package Selection</h2>
             </div>
@@ -64,19 +64,19 @@
                         <label class="flex items-center cursor-pointer">
                             <input type="radio" name="venue_type_filter" value="all" checked class="sr-only">
                             <span class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 venue-filter-tab active">
-                                <i class="fas fa-th mr-2"></i>All
+                                <x-hi name="squares-2x2" class="mr-2" />All
                             </span>
                         </label>
                         <label class="flex items-center cursor-pointer">
                             <input type="radio" name="venue_type_filter" value="venue" class="sr-only">
                             <span class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 venue-filter-tab">
-                                <i class="fas fa-building mr-2"></i>Venues
+                                <x-hi name="building-office-2" class="mr-2" />Venues
                             </span>
                         </label>
                         <label class="flex items-center cursor-pointer">
                             <input type="radio" name="venue_type_filter" value="suite" class="sr-only">
                             <span class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 venue-filter-tab">
-                                <i class="fas fa-bed mr-2"></i>Suites
+                                <x-hi name="home-modern" class="mr-2" />Suites
                             </span>
                         </label>
                     </div>
@@ -146,7 +146,7 @@
                                     <div class="flex items-center cursor-pointer time-slot-checkbox-option">
                                         <input type="checkbox" name="time_slots[]" value="morning" class="sr-only time-slot-checkbox">
                                         <div class="time-slot-checkbox-custom w-5 h-5 border-2 border-gray-300 rounded flex items-center justify-center mr-3 transition-all duration-200">
-                                            <i class="fas fa-check text-white text-sm opacity-0 transition-opacity duration-200"></i>
+                                            <x-hi name="check" class="text-white text-sm opacity-0 transition-opacity duration-200" />
                                         </div>
                                         <div class="flex-1">
                                             <span class="text-gray-700 select-none font-medium">Morning</span>
@@ -158,7 +158,7 @@
                                     <div class="flex items-center cursor-pointer time-slot-checkbox-option">
                                         <input type="checkbox" name="time_slots[]" value="afternoon" class="sr-only time-slot-checkbox">
                                         <div class="time-slot-checkbox-custom w-5 h-5 border-2 border-gray-300 rounded flex items-center justify-center mr-3 transition-all duration-200">
-                                            <i class="fas fa-check text-white text-sm opacity-0 transition-opacity duration-200"></i>
+                                            <x-hi name="check" class="text-white text-sm opacity-0 transition-opacity duration-200" />
                                         </div>
                                         <div class="flex-1">
                                             <span class="text-gray-700 select-none font-medium">Afternoon</span>
@@ -170,7 +170,7 @@
                                     <div class="flex items-center cursor-pointer time-slot-checkbox-option">
                                         <input type="checkbox" name="time_slots[]" value="evening" class="sr-only time-slot-checkbox">
                                         <div class="time-slot-checkbox-custom w-5 h-5 border-2 border-gray-300 rounded flex items-center justify-center mr-3 transition-all duration-200">
-                                            <i class="fas fa-check text-white text-sm opacity-0 transition-opacity duration-200"></i>
+                                            <x-hi name="check" class="text-white text-sm opacity-0 transition-opacity duration-200" />
                                         </div>
                                         <div class="flex-1">
                                             <span class="text-gray-700 select-none font-medium">Evening</span>
@@ -198,24 +198,24 @@
                         <div id="suiteInfo" style="display: none;">
                             <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 shadow-lg">
                                 <div class="text-center mb-3">
-                                    <i class="fas fa-bed text-blue-600 text-2xl mb-2"></i>
+                                    <x-hi name="home-modern" class="text-blue-600 text-2xl mb-2" />
                                     <p class="font-semibold text-blue-800">Suite Booking</p>
                                 </div>
                                 <div class="text-sm text-blue-700 space-y-2">
                                     <div class="flex items-center">
-                                        <i class="fas fa-clock mr-2 w-4"></i>
+                                        <x-hi name="clock" class="mr-2 w-4" />
                                         <span><strong>Check-in:</strong> 2:00 PM</span>
                                     </div>
                                     <div class="flex items-center">
-                                        <i class="fas fa-clock mr-2 w-4"></i>
+                                        <x-hi name="clock" class="mr-2 w-4" />
                                         <span><strong>Check-out:</strong> 12:00 PM (next day)</span>
                                     </div>
                                     <div class="flex items-center">
-                                        <i class="fas fa-info-circle mr-2 w-4"></i>
+                                        <x-hi name="information-circle" class="mr-2 w-4" />
                                         <span>22-hour booking period</span>
                                     </div>
                                     <div class="flex items-start">
-                                        <i class="fas fa-walking mr-2 w-4 mt-0.5"></i>
+                                        <x-hi name="user" class="mr-2 w-4 mt-0.5" />
                                         <span><strong>Walk-in:</strong> Same-day booking is allowed if the suite is available</span>
                                     </div>
                                 </div>
@@ -230,7 +230,7 @@
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <div class="flex items-center mb-6">
                 <div class="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center mr-3">
-                    <i class="fas fa-user text-white text-sm"></i>
+                    <x-hi name="user" class="text-white text-sm" />
                 </div>
                 <h2 class="text-lg font-semibold text-gray-900">Client Information</h2>
             </div>
@@ -262,7 +262,7 @@
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <div class="flex items-center mb-6">
                 <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-3">
-                    <i class="fas fa-calendar text-white text-sm"></i>
+                    <x-hi name="calendar" class="text-white text-sm" />
                 </div>
                 <h2 class="text-lg font-semibold text-gray-900">Booking Details</h2>
             </div>
@@ -281,7 +281,7 @@
                     <input type="number" name="number_of_days" id="number_of_days" dusk="number-of-days" value="{{ old('number_of_days', 1) }}" min="1" max="365"
                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors">
                     <p class="text-xs text-gray-500 mt-1">
-                        <i class="fas fa-info-circle mr-1"></i>
+                        <x-hi name="information-circle" class="mr-1" />
                         Price will be calculated per day
                     </p>
 
@@ -304,7 +304,7 @@
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6" id="addonsSection">
             <div class="flex items-center mb-6">
                 <div class="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center mr-3">
-                    <i class="fas fa-plus-circle text-white text-sm"></i>
+                    <x-hi name="plus-circle" class="text-white text-sm" />
                 </div>
                 <h2 class="text-lg font-semibold text-gray-900">Add-ons & Services</h2>
                 <span class="ml-2 text-sm text-gray-500">(Optional)</span>
@@ -315,7 +315,7 @@
                 <!-- Category Selector -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-3">
-                        <i class="fas fa-filter text-orange-600 mr-2"></i>
+                        <x-hi name="funnel" class="text-orange-600 mr-2" />
                         Select Category:
                     </label>
                     <select id="addon-category-selector" class="w-full md:w-1/2 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-orange-600 transition-colors">
@@ -330,7 +330,7 @@
 
                 <!-- Default message when no category is selected -->
                 <div id="no-addon-category-message" class="text-center py-8">
-                    <i class="fas fa-arrow-up text-gray-300 text-4xl mb-3"></i>
+                    <x-hi name="arrow-up" class="text-gray-300 text-4xl mb-3" />
                     <h3 class="text-lg font-medium text-gray-600 mb-2">Select a Category</h3>
                     <p class="text-gray-500">Choose a category from the dropdown above to view available add-ons.</p>
                 </div>
@@ -340,7 +340,7 @@
                 <div class="addon-category-section hidden" data-category="{{ $category }}">
                     <div class="border-t border-gray-200 pt-6">
                         <h3 class="text-lg font-medium text-gray-800 capitalize mb-4">
-                            <i class="fas fa-{{ $category == 'catering' ? 'utensils' : ($category == 'decoration' ? 'palette' : ($category == 'equipment' ? 'tools' : 'concierge-bell')) }} text-orange-600 mr-2"></i>
+                            <x-hi :name="$category == 'catering' ? 'cake' : ($category == 'decoration' ? 'paint-brush' : ($category == 'equipment' ? 'wrench-screwdriver' : 'bell'))" class="text-orange-600 mr-2" />
                             {{ ucfirst($category) }}
                             <span class="text-sm text-gray-500 font-normal ml-2">({{ count($categoryAddons) }} items available)</span>
                         </h3>
@@ -358,17 +358,17 @@
                                             <div class="mt-2">
                                                 @if($addon->isOutOfStock())
                                                     <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                                                        <i class="fas fa-times-circle mr-1"></i>
+                                                        <x-hi name="x-circle" class="mr-1" />
                                                         Out of Stock
                                                     </span>
                                                 @elseif($addon->isLowStock())
                                                     <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                                        <i class="fas fa-exclamation-triangle mr-1"></i>
+                                                        <x-hi name="exclamation-triangle" class="mr-1" />
                                                         Only {{ $addon->stock_quantity }} left
                                                     </span>
                                                 @else
                                                     <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                                        <i class="fas fa-check-circle mr-1"></i>
+                                                        <x-hi name="check-circle" class="mr-1" />
                                                         {{ $addon->stock_quantity }} available
                                                     </span>
                                                 @endif
@@ -388,12 +388,12 @@
                                                        data-track-stock="{{ $addon->track_stock ? 'true' : 'false' }}"
                                                        data-stock-quantity="{{ $addon->stock_quantity ?? 999 }}">
                                                 <div class="addon-checkbox-custom w-6 h-6 border-2 border-gray-300 rounded flex items-center justify-center transition-all duration-200">
-                                                    <i class="fas fa-check text-white text-sm opacity-0 transition-opacity duration-200"></i>
+                                                    <x-hi name="check" class="text-white text-sm opacity-0 transition-opacity duration-200" />
                                                 </div>
                                             </label>
                                         @else
                                             <div class="w-6 h-6 border-2 border-gray-300 rounded flex items-center justify-center bg-gray-200">
-                                                <i class="fas fa-ban text-gray-400 text-sm"></i>
+                                                <x-hi name="no-symbol" class="text-gray-400 text-sm" />
                                             </div>
                                         @endif
                                     </div>
@@ -405,7 +405,7 @@
                                         <label class="block text-xs font-medium text-gray-700 mb-2">Quantity:</label>
                                         <div class="flex items-center space-x-3">
                                             <button type="button" class="quantity-btn quantity-minus w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition-all duration-200">
-                                                <i class="fas fa-minus text-sm"></i>
+                                                <x-hi name="minus" class="text-sm" />
                                             </button>
                                             <input type="number" 
                                                    name="addon_quantities[{{ $addon->id }}]"
@@ -414,12 +414,12 @@
                                                    min="1" 
                                                    max="{{ $addon->track_stock ? $addon->stock_quantity : 99 }}">
                                             <button type="button" class="quantity-btn quantity-plus w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-full flex items-center justify-center transition-all duration-200">
-                                                <i class="fas fa-plus text-sm"></i>
+                                                <x-hi name="plus" class="text-sm" />
                                             </button>
                                         </div>
                                         @if($addon->track_stock && $addon->stock_quantity <= 5)
                                             <p class="text-xs text-orange-600 mt-1">
-                                                <i class="fas fa-info-circle mr-1"></i>
+                                                <x-hi name="information-circle" class="mr-1" />
                                                 Limited stock: Maximum {{ $addon->stock_quantity }} available
                                             </p>
                                         @endif
@@ -444,7 +444,7 @@
             </div>
             @else
             <div class="text-center py-8">
-                <i class="fas fa-plus-circle text-gray-300 text-4xl mb-3"></i>
+                <x-hi name="plus-circle" class="text-gray-300 text-4xl mb-3" />
                 <h3 class="text-lg font-medium text-gray-600 mb-2">No Add-ons Available</h3>
                 <p class="text-gray-500">Add-on services are not currently available.</p>
             </div>
@@ -455,7 +455,7 @@
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <div class="flex items-center mb-6">
                 <div class="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center mr-3">
-                    <i class="fas fa-percent text-white text-sm"></i>
+                    <x-hi name="receipt-percent" class="text-white text-sm" />
                 </div>
                 <h2 class="text-lg font-semibold text-gray-900">Discount</h2>
                 <span class="ml-2 text-sm text-gray-500">(Optional)</span>
@@ -552,17 +552,17 @@
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <div class="flex items-center justify-between">
                 <div class="text-sm text-gray-500">
-                    <i class="fas fa-info-circle mr-1"></i>
+                    <x-hi name="information-circle" class="mr-1" />
                     All required fields must be completed before submission
                 </div>
                 <div class="flex space-x-4">
                     <a href="{{ route('admin.bookings.index') }}" 
                        class="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition-colors">
-                        <i class="fas fa-times mr-2"></i>Cancel
+                        <x-hi name="x-mark" class="mr-2" />Cancel
                     </a>
                     <button type="submit" dusk="booking-submit"
                             class="px-6 py-3 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 transition-colors shadow-sm">
-                        <i class="fas fa-save mr-2"></i>Create Booking
+                        <x-hi name="check" class="mr-2" />Create Booking
                     </button>
                 </div>
             </div>

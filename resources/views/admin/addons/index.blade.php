@@ -9,7 +9,7 @@
         <p class="text-gray-600">Manage venue add-ons, categories, pricing, and stock levels</p>
     </div>
     <a href="{{ route('admin.addons.create') }}" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-200 shadow-lg">
-        <i class="fas fa-plus mr-2"></i>Add New Add-on
+        <x-hi name="plus" class="mr-2" />Add New Add-on
     </a>
 </div>
 
@@ -54,7 +54,7 @@
     <div class="flex items-center justify-between">
         <div class="flex items-center space-x-4">
             <div class="flex items-center text-purple-700">
-                <i class="fas fa-filter mr-2"></i>
+                <x-hi name="funnel" class="mr-2" />
                 <span class="font-medium">Active Filters:</span>
             </div>
             <div class="flex items-center space-x-2">
@@ -62,7 +62,7 @@
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
                     Search: "{{ request('search') }}"
                     <a href="{{ request()->fullUrlWithQuery(['search' => null]) }}" class="ml-2 text-purple-600 hover:text-purple-800">
-                        <i class="fas fa-times"></i>
+                        <x-hi name="x-mark" />
                     </a>
                 </span>
                 @endif
@@ -70,7 +70,7 @@
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
                     Category: {{ ucfirst(request('category')) }}
                     <a href="{{ request()->fullUrlWithQuery(['category' => null]) }}" class="ml-2 text-purple-600 hover:text-purple-800">
-                        <i class="fas fa-times"></i>
+                        <x-hi name="x-mark" />
                     </a>
                 </span>
                 @endif
@@ -78,14 +78,14 @@
                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
                     Status: {{ ucfirst(str_replace('_', ' ', request('status'))) }}
                     <a href="{{ request()->fullUrlWithQuery(['status' => null]) }}" class="ml-2 text-purple-600 hover:text-purple-800">
-                        <i class="fas fa-times"></i>
+                        <x-hi name="x-mark" />
                     </a>
                 </span>
                 @endif
             </div>
         </div>
         <a href="{{ route('admin.addons.index') }}" class="text-purple-600 hover:text-purple-800 text-sm font-medium">
-            <i class="fas fa-times mr-1"></i>Clear All Filters
+            <x-hi name="x-mark" class="mr-1" />Clear All Filters
         </a>
     </div>
 </div>
@@ -147,7 +147,7 @@
                             <div class="flex items-center">
                                 <div class="flex-shrink-0 h-10 w-10">
                                     <div class="h-10 w-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                                        <i class="fas fa-{{ $addon->category == 'catering' ? 'utensils' : ($addon->category == 'decoration' ? 'palette' : ($addon->category == 'equipment' ? 'tools' : 'concierge-bell')) }} text-white"></i>
+                                        <x-hi :name="$addon->category == 'catering' ? 'cake' : ($addon->category == 'decoration' ? 'paint-brush' : ($addon->category == 'equipment' ? 'wrench-screwdriver' : 'bell'))" class="text-white" />
                                     </div>
                                 </div>
                                 <div class="ml-4">
@@ -168,26 +168,26 @@
                             @if($addon->track_stock)
                                 @if($addon->stock_status == 'out_of_stock')
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                                        <i class="fas fa-times-circle mr-1"></i>Out of Stock
+                                        <x-hi name="x-circle" class="mr-1" />Out of Stock
                                     </span>
                                 @elseif($addon->stock_status == 'low_stock')
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                        <i class="fas fa-exclamation-triangle mr-1"></i>Low Stock ({{ $addon->stock_quantity }})
+                                        <x-hi name="exclamation-triangle" class="mr-1" />Low Stock ({{ $addon->stock_quantity }})
                                     </span>
                                 @else
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                        <i class="fas fa-check-circle mr-1"></i>In Stock ({{ $addon->stock_quantity }})
+                                        <x-hi name="check-circle" class="mr-1" />In Stock ({{ $addon->stock_quantity }})
                                     </span>
                                 @endif
                             @else
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                    <i class="fas fa-infinity mr-1"></i>Unlimited
+                                    <x-hi name="arrows-right-left" class="mr-1" />Unlimited
                                 </span>
                             @endif
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $addon->is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
-                                <i class="fas fa-{{ $addon->is_active ? 'check' : 'times' }} mr-1"></i>
+                                <x-hi :name="$addon->is_active ? 'check' : 'x-mark'" class="mr-1" />
                                 {{ $addon->is_active ? 'Active' : 'Inactive' }}
                             </span>
                         </td>
@@ -195,7 +195,7 @@
                             <div class="flex items-center space-x-2">
                                 <a href="{{ route('admin.addons.edit', $addon) }}" 
                                    class="text-blue-600 hover:text-blue-900 transition-colors" title="Edit">
-                                    <i class="fas fa-edit"></i>
+                                    <x-hi name="pencil-square" />
                                 </a>
                                 
                                 <form action="{{ route('admin.addons.toggle', $addon) }}" method="POST" class="inline">
@@ -204,7 +204,7 @@
                                     <button type="submit" 
                                             class="text-{{ $addon->is_active ? 'red' : 'green' }}-600 hover:text-{{ $addon->is_active ? 'red' : 'green' }}-900 transition-colors" 
                                             title="{{ $addon->is_active ? 'Deactivate' : 'Activate' }}">
-                                        <i class="fas fa-{{ $addon->is_active ? 'times' : 'check' }}"></i>
+                                        <x-hi :name="$addon->is_active ? 'x-mark' : 'check'" />
                                     </button>
                                 </form>
                                 
@@ -215,7 +215,7 @@
                                             class="text-red-600 hover:text-red-900 transition-colors" 
                                             title="Delete"
                                             onclick="return confirm('Are you sure you want to delete this add-on?')">
-                                        <i class="fas fa-trash"></i>
+                                        <x-hi name="trash" />
                                     </button>
                                 </form>
                             </div>
@@ -235,11 +235,11 @@
 
 @else
 <div class="bg-white rounded-lg shadow-md p-12 text-center">
-    <i class="fas fa-plus-circle text-gray-300 text-6xl mb-4"></i>
+    <x-hi name="plus-circle" class="text-gray-300 text-6xl mb-4" />
     <h3 class="text-xl font-semibold text-gray-600 mb-2">No Add-ons Found</h3>
     <p class="text-gray-500 mb-6">Get started by creating your first add-on service.</p>
     <a href="{{ route('admin.addons.create') }}" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-200 shadow-lg">
-        <i class="fas fa-plus mr-2"></i>Create First Add-on
+        <x-hi name="plus" class="mr-2" />Create First Add-on
     </a>
 </div>
 @endif

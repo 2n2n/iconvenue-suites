@@ -77,7 +77,7 @@ iconvenue-db: nightly mariadb-dump → gs://icon-events-513902-db-backups (via P
 
 ## Frontend design system (as of 2026-12-07)
 
-Decision: [2026-12-07-saas-design-tokens](decisions/2026-12-07-saas-design-tokens.md). Mockup: https://claude.ai/artifact/6GqpRaT3CeteJz4YNgVe1i
+Decisions: [2026-12-07-saas-design-tokens](decisions/2026-12-07-saas-design-tokens.md), [2026-12-07-heroicons-sweep](decisions/2026-12-07-heroicons-sweep.md). Mockup: https://claude.ai/artifact/6GqpRaT3CeteJz4YNgVe1i
 
 - **Tokens live in one place:** `resources/views/layouts/app.blade.php`.
   - `:root` holds the CSS variables as RGB channels. The inline `tailwind.config` maps them to Tailwind colors.
@@ -104,9 +104,15 @@ Decision: [2026-12-07-saas-design-tokens](decisions/2026-12-07-saas-design-token
   - `.btn` with `.btn-primary`, `.btn-secondary`, `.btn-ghost`, `.btn-danger` and `.btn-sm`;
   - `.input`, `.card`, `.card-header`, `.table-compact`;
   - `.tag` with `.tag-success`, `.tag-warning`, `.tag-danger`, `.tag-info` and `.tag-neutral`.
-- **Icons are Heroicons outline,** from `blade-ui-kit/blade-heroicons`. Write `<x-heroicon-o-calendar-days class="size-4" />`.
-  - Use 16px in navigation and 14px inline.
-  - Font Awesome is **legacy**: it stays only until the Phase 2 sweep. Don't add new `fa-` icons.
+- **Icons are Heroicons outline,** from `blade-ui-kit/blade-heroicons`.
+  - In pages, write `<x-hi name="calendar-days" class="mr-1" />`. It is sized like a font glyph (1em), so `text-*` sets
+    its size and color. Use `:name="$cond ? 'check' : 'x-mark'"` for a Blade-chosen icon.
+  - In the shell, fixed sizes are fine: `<x-heroicon-o-… class="size-4" />`.
+  - In page scripts that build HTML, use `heroIcon('plus', 'mr-1')`, which reads from `window.ICONS` in
+    `layouts/app.blade.php`. Add a name to that list before you use it.
+  - `<x-icon>` belongs to blade-icons, not to us. Don't write the literal tag text `<x-hi>` inside CSS or JS comments:
+    Blade compiles it.
+  - Font Awesome has been removed from the admin (Phase 2). Don't add `fa-` icons.
 - **Rules for new markup:**
   - No raw hex values or inline `style` colors.
   - No `purple`/`pink`/`indigo`/`gray` color classes.

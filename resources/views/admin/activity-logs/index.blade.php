@@ -21,7 +21,7 @@
     </div>
     <a href="{{ route('admin.activity-logs.export', array_filter($filters)) }}" dusk="activity-export"
        class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-stone-900 text-amber-100 text-sm font-semibold hover:bg-stone-800">
-        <i class="fas fa-file-csv mr-2"></i>Export CSV
+        <x-hi name="document-arrow-down" class="mr-2" />Export CSV
     </a>
 </div>
 

@@ -7,8 +7,8 @@
 {{-- Past events awaiting admin approval (docs/decisions/2026-12-07-encode-past-events.md) --}}
 <a href="{{ route('admin.bookings.index', ['approval' => 'pending']) }}" dusk="awaiting-approval-alert"
    class="flex items-center justify-between bg-amber-50 border border-amber-300 rounded-lg p-4 mb-6 text-amber-900 hover:bg-amber-100 transition">
-    <span><i class="fas fa-history mr-2"></i><strong>{{ $stats['awaiting_approval'] }}</strong> past {{ \Illuminate\Support\Str::plural('event', $stats['awaiting_approval']) }} encoded by staff {{ $stats['awaiting_approval'] === 1 ? 'is' : 'are' }} awaiting your approval</span>
-    <span class="text-sm font-semibold">Review <i class="fas fa-arrow-right ml-1"></i></span>
+    <span><x-hi name="arrow-uturn-left" class="mr-2" /><strong>{{ $stats['awaiting_approval'] }}</strong> past {{ \Illuminate\Support\Str::plural('event', $stats['awaiting_approval']) }} encoded by staff {{ $stats['awaiting_approval'] === 1 ? 'is' : 'are' }} awaiting your approval</span>
+    <span class="text-sm font-semibold">Review <x-hi name="arrow-right" class="ml-1" /></span>
 </a>
 @endif
 <!-- Stats Cards -->
@@ -19,7 +19,7 @@
                 <p class="text-gray-600 text-sm">Total Venues</p>
                 <p class="text-3xl font-bold text-purple-600">{{ $stats['total_venues'] }}</p>
             </div>
-            <i class="fas fa-building text-purple-600 text-4xl"></i>
+            <x-hi name="building-office-2" class="text-purple-600 text-4xl" />
         </div>
     </div>
 
@@ -29,7 +29,7 @@
                 <p class="text-gray-600 text-sm">Total Bookings</p>
                 <p class="text-3xl font-bold text-blue-600">{{ $stats['total_bookings'] }}</p>
             </div>
-            <i class="fas fa-calendar-check text-blue-600 text-4xl"></i>
+            <x-hi name="calendar-days" class="text-blue-600 text-4xl" />
         </div>
     </div>
 
@@ -39,7 +39,7 @@
                 <p class="text-gray-600 text-sm">Pending Bookings</p>
                 <p class="text-3xl font-bold text-yellow-600">{{ $stats['pending_bookings'] }}</p>
             </div>
-            <i class="fas fa-clock text-yellow-600 text-4xl"></i>
+            <x-hi name="clock" class="text-yellow-600 text-4xl" />
         </div>
     </div>
 
@@ -49,7 +49,7 @@
                 <p class="text-gray-600 text-sm">Total Revenue</p>
                 <p class="text-3xl font-bold text-green-600">₱{{ number_format($stats['total_revenue'], 2) }}</p>
             </div>
-            <i class="fas fa-money-bill-wave text-green-600 text-4xl"></i>
+            <x-hi name="banknotes" class="text-green-600 text-4xl" />
         </div>
     </div>
 </div>
@@ -76,12 +76,12 @@
                             <p class="font-semibold text-gray-800">{{ $booking->client_name }}</p>
                             @if($booking->venue->type === 'suite')
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
-                                    <i class="fas fa-bed mr-1 text-xs"></i>
+                                    <x-hi name="home-modern" class="mr-1 text-xs" />
                                     Suite
                                 </span>
                             @else
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800">
-                                    <i class="fas fa-building mr-1 text-xs"></i>
+                                    <x-hi name="building-office-2" class="mr-1 text-xs" />
                                     Venue
                                 </span>
                             @endif
@@ -121,12 +121,12 @@
                             <p class="font-semibold text-gray-800">{{ $booking->client_name }}</p>
                             @if($booking->venue->type === 'suite')
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
-                                    <i class="fas fa-bed mr-1 text-xs"></i>
+                                    <x-hi name="home-modern" class="mr-1 text-xs" />
                                     Suite
                                 </span>
                             @else
                                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800">
-                                    <i class="fas fa-building mr-1 text-xs"></i>
+                                    <x-hi name="building-office-2" class="mr-1 text-xs" />
                                     Venue
                                 </span>
                             @endif

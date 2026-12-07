@@ -15,7 +15,7 @@
         </div>
         @if($isBookingEntry ?? false)
         <a href="{{ route('admin.bookings.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition text-sm font-medium">
-            <i class="fas fa-list mr-2"></i>All Bookings
+            <x-hi name="list-bullet" class="mr-2" />All Bookings
         </a>
         @endif
     </div>
@@ -25,11 +25,11 @@
 <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
     <div class="flex items-center gap-2">
         <button id="prevMonth" class="px-3 py-2 bg-white border rounded-lg hover:bg-gray-50 transition">
-            <i class="fas fa-chevron-left"></i>
+            <x-hi name="chevron-left" />
         </button>
         <h3 id="monthLabel" class="text-xl font-bold text-gray-800 w-44 text-center"></h3>
         <button id="nextMonth" class="px-3 py-2 bg-white border rounded-lg hover:bg-gray-50 transition">
-            <i class="fas fa-chevron-right"></i>
+            <x-hi name="chevron-right" />
         </button>
         <button id="todayBtn" class="px-3 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition text-sm">Today</button>
     </div>
@@ -47,10 +47,10 @@
             <option value="suite">Suites Only</option>
         </select>
         <button onclick="printCalendar()" class="px-3 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition text-sm">
-            <i class="fas fa-print mr-1"></i>Print
+            <x-hi name="printer" class="mr-1" />Print
         </button>
         <button onclick="exportCSV()" class="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-sm">
-            <i class="fas fa-file-csv mr-1"></i>Export
+            <x-hi name="document-arrow-down" class="mr-1" />Export
         </button>
     </div>
 </div>
@@ -97,7 +97,7 @@
 {{-- Calendar --}}
 <div class="bg-white rounded-lg shadow overflow-x-auto" id="calendarWrap">
     <div id="calendarLoading" class="py-20 text-center text-gray-400">
-        <i class="fas fa-spinner fa-spin text-3xl mb-2"></i>
+        <x-hi name="arrow-path" class="animate-spin text-3xl mb-2" />
         <p>Loading calendar...</p>
     </div>
     <table id="calendarTable" class="min-w-full hidden text-xs border-collapse">
@@ -123,7 +123,7 @@
         <div class="px-6 py-4 border-t bg-gray-50 flex justify-end gap-2">
             <button onclick="closeModal()" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 text-sm">Close</button>
             <a id="modalViewBtn" href="#" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 text-sm">
-                <i class="fas fa-external-link-alt mr-1"></i>View Full Booking
+                <x-hi name="arrow-top-right-on-square" class="mr-1" />View Full Booking
             </a>
         </div>
     </div>
@@ -135,7 +135,7 @@
         <div class="flex items-start justify-between px-6 py-4 border-b bg-amber-50">
             <div>
                 <p class="text-xs text-amber-700 mb-1" id="pastDateWarningTarget">—</p>
-                <h3 class="font-bold text-amber-900 text-lg"><i class="fas fa-exclamation-triangle mr-2"></i>This date has already passed</h3>
+                <h3 class="font-bold text-amber-900 text-lg"><x-hi name="exclamation-triangle" class="mr-2" />This date has already passed</h3>
             </div>
             <button type="button" onclick="closePastDateWarning()" class="text-gray-400 hover:text-gray-600 text-xl leading-none mt-1">&times;</button>
         </div>
@@ -151,7 +151,7 @@
         <div class="px-6 py-4 border-t bg-gray-50 flex justify-end gap-2">
             <button type="button" dusk="past-date-cancel" onclick="closePastDateWarning()" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 text-sm">Cancel</button>
             <a id="pastDateContinue" dusk="past-date-continue" href="#" class="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 text-sm font-semibold">
-                Continue<i class="fas fa-arrow-right ml-1"></i>
+                Continue<x-hi name="arrow-right" class="ml-1" />
             </a>
         </div>
     </div>
@@ -286,10 +286,10 @@ function renderCalendar() {
     Object.keys(bookingCache).forEach(key => delete bookingCache[key]);
 
     if (!sectionFilter || sectionFilter === 'venue') {
-        renderSection(body, 'Venues', 'fa-building', 'venue', venueList, data, dayCount);
+        renderSection(body, 'Venues', 'building-office-2', 'venue', venueList, data, dayCount);
     }
     if (!sectionFilter || sectionFilter === 'suite') {
-        renderSection(body, 'Suites', 'fa-bed', 'suite', suiteList, data, dayCount);
+        renderSection(body, 'Suites', 'home-modern', 'suite', suiteList, data, dayCount);
     }
 
     document.getElementById('calendarLoading').classList.add('hidden');
@@ -302,7 +302,7 @@ function renderSection(body, title, icon, type, venues, data, dayCount) {
     const sectionIconCls = type === 'venue' ? 'text-purple-600' : 'text-indigo-600';
     body.innerHTML += `<tr class="section-row">
         <td colspan="${dayCount + 1}" class="px-4 py-2 border-b bg-indigo-50 text-indigo-800 font-bold text-sm sticky left-0">
-            <i class="fas ${icon} mr-2 ${sectionIconCls}"></i>${title}
+            ${heroIcon(icon, 'mr-2 ' + sectionIconCls)}${title}
             <span class="ml-2 text-xs font-normal opacity-75">(${venues.length})</span>
         </td>
     </tr>`;
@@ -370,8 +370,8 @@ function renderDayCell(day, venue, bookings, availability) {
                 <span class="text-gray-200 group-hover:hidden text-xs">—</span>
                 <span class="hidden group-hover:inline-flex items-center justify-center w-full">
                     ${isPast
-                        ? `<span class="bg-amber-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap"><i class="fas fa-history text-xs mr-0.5"></i>Encode</span>`
-                        : `<span class="bg-green-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap"><i class="fas fa-plus text-xs mr-0.5"></i>Book</span>`}
+                        ? `<span class="bg-amber-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap">${heroIcon('arrow-uturn-left', 'text-xs mr-0.5')}Encode</span>`
+                        : `<span class="bg-green-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap">${heroIcon('plus', 'text-xs mr-0.5')}Book</span>`}
                 </span>
             </div>`;
         } else if (status === 'partially-booked') {
@@ -379,7 +379,7 @@ function renderDayCell(day, venue, bookings, availability) {
             html += `<div class="text-center mt-0.5">
                 <span class="hidden group-hover:inline-flex items-center justify-center w-full">
                     <span class="${isPast ? 'bg-amber-500' : 'bg-green-600'} text-white text-xs rounded px-1 py-0.5 font-semibold whitespace-nowrap" title="Available: ${slots}">
-                        <i class="fas ${isPast ? 'fa-history' : 'fa-plus'} text-xs mr-0.5"></i>${isPast ? 'Encode' : 'Book'}
+                        ${heroIcon(isPast ? 'arrow-uturn-left' : 'plus', 'text-xs mr-0.5')}${isPast ? 'Encode' : 'Book'}
                     </span>
                 </span>
                 <span class="text-amber-600 text-[10px] group-hover:hidden">${slots ? '+' + slots : ''}</span>
@@ -406,7 +406,7 @@ function openModal(b) {
 
     document.getElementById('modalStatusRow').innerHTML = `
         <span class="px-3 py-1 rounded-full text-xs font-semibold ${status.badge}">
-            <i class="fas fa-circle text-[8px] mr-1 align-middle"></i>${status.label}
+            <span class="inline-block size-1.5 rounded-full bg-current mr-1 align-middle"></span>${status.label}
         </span>
         <span class="px-3 py-1 rounded-full text-xs font-semibold ${payment.badge}">
             Payment: ${payment.label}

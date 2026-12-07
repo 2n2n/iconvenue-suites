@@ -6,7 +6,7 @@
 <div class="mb-6 flex justify-between items-center">
     <div class="flex space-x-4">
         <a href="{{ route('admin.venues.create') }}" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-            <i class="fas fa-plus mr-2"></i>Add New Venue
+            <x-hi name="plus" class="mr-2" />Add New Venue
         </a>
     </div>
 </div>
@@ -14,7 +14,7 @@
 <!-- Info Box -->
 <div class="bg-gradient-to-r from-purple-50 to-pink-50 border-l-4 border-purple-600 rounded-lg p-4 mb-6">
     <div class="flex items-start">
-        <i class="fas fa-info-circle text-purple-600 text-xl mr-3 mt-1"></i>
+        <x-hi name="information-circle" class="text-purple-600 text-xl mr-3 mt-1" />
         <div>
             <h3 class="font-semibold text-purple-900 mb-1">Venues Management</h3>
             <p class="text-sm text-purple-800">
@@ -40,7 +40,7 @@
             <tr>
                 <td class="px-6 py-4">
                     <div class="flex items-center">
-                        <i class="fas fa-building text-purple-600 text-xl mr-3"></i>
+                        <x-hi name="building-office-2" class="text-purple-600 text-xl mr-3" />
                         <div class="font-semibold text-gray-800">{{ $venue->name }}</div>
                     </div>
                 </td>
@@ -57,7 +57,7 @@
                         <a href="{{ route('admin.bookings.create', ['venue_id' => $venue->id]) }}" 
                            class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="Create Booking">
-                            <i class="fas fa-calendar-plus mr-1"></i>Book
+                            <x-hi name="plus" class="mr-1" />Book
                         </a>
                         
                         <!-- Availability Toggle -->
@@ -68,7 +68,7 @@
                                     class="inline-flex items-center px-3 py-2 text-xs font-semibold rounded-lg transition-all duration-200 {{ $venue->is_active ? 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:shadow-lg' : 'bg-gradient-to-r from-green-500 to-green-600 text-white hover:shadow-lg' }}"
                                     title="{{ $venue->is_active ? 'Set Unavailable' : 'Set Available' }}"
                                     onclick="return confirm('{{ $venue->is_active ? 'Make this venue unavailable for bookings?' : 'Make this venue available for bookings?' }}')">
-                                <i class="fas fa-{{ $venue->is_active ? 'times' : 'check' }} mr-1"></i>
+                                <x-hi :name="$venue->is_active ? 'x-mark' : 'check'" class="mr-1" />
                                 {{ $venue->is_active ? 'Set Unavailable' : 'Set Available' }}
                             </button>
                         </form>
@@ -77,14 +77,14 @@
                         <a href="{{ route('admin.venues.edit', $venue) }}" 
                            class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="Edit Venue">
-                            <i class="fas fa-edit mr-1"></i>Edit
+                            <x-hi name="pencil-square" class="mr-1" />Edit
                         </a>
                         
                         <!-- Manage Packages Button -->
                         <a href="{{ route('admin.venues.packages', $venue) }}" 
                            class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="Manage Event Packages">
-                            <i class="fas fa-box-open mr-1"></i>Packages
+                            <x-hi name="archive-box" class="mr-1" />Packages
                         </a>
                         
                         <!-- Delete Button -->
@@ -95,7 +95,7 @@
                                     class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Delete Venue"
                                     onclick="return confirm('Permanently delete this venue? This will also delete all associated bookings and packages. This action cannot be undone.')">
-                                <i class="fas fa-trash-alt mr-1"></i>Delete
+                                <x-hi name="trash" class="mr-1" />Delete
                             </button>
                         </form>
                     </div>
@@ -104,10 +104,10 @@
             @empty
             <tr>
                 <td colspan="5" class="px-6 py-12 text-center">
-                    <i class="fas fa-building text-gray-300 text-6xl mb-4"></i>
+                    <x-hi name="building-office-2" class="text-gray-300 text-6xl mb-4" />
                     <p class="text-gray-600 text-xl">No venues found</p>
                     <a href="{{ route('admin.venues.create') }}" class="inline-block mt-4 bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-                        <i class="fas fa-plus mr-2"></i>Add Your First Venue
+                        <x-hi name="plus" class="mr-2" />Add Your First Venue
                     </a>
                 </td>
             </tr>

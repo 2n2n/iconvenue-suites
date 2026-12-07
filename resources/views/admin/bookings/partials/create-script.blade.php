@@ -359,8 +359,8 @@
                     
                     // Update UI
                     checkboxCustom.classList.add('bg-orange-600', 'border-orange-600');
-                    checkboxCustom.querySelector('i').classList.remove('opacity-0');
-                    checkboxCustom.querySelector('i').classList.add('opacity-100');
+                    checkboxCustom.querySelector('.hi').classList.remove('opacity-0');
+                    checkboxCustom.querySelector('.hi').classList.add('opacity-100');
                     quantitySection.classList.add('expanded');
                     addonItem.classList.add('ring-2', 'ring-orange-300', 'bg-orange-50');
                     
@@ -382,8 +382,8 @@
                     
                     // Update UI
                     checkboxCustom.classList.remove('bg-orange-600', 'border-orange-600');
-                    checkboxCustom.querySelector('i').classList.remove('opacity-100');
-                    checkboxCustom.querySelector('i').classList.add('opacity-0');
+                    checkboxCustom.querySelector('.hi').classList.remove('opacity-100');
+                    checkboxCustom.querySelector('.hi').classList.add('opacity-0');
                     quantitySection.classList.remove('expanded');
                     addonItem.classList.remove('ring-2', 'ring-orange-300', 'bg-orange-50');
                     
@@ -816,7 +816,7 @@
                 document.querySelectorAll('#timeSlotField .time-slot-checkbox').forEach(checkbox => {
                     checkbox.checked = false;
                     const customCheckbox = checkbox.parentElement?.querySelector('.time-slot-checkbox-custom');
-                    const icon = customCheckbox?.querySelector('i');
+                    const icon = customCheckbox?.querySelector('.hi');
                     if (!customCheckbox || !icon) return;
                     customCheckbox.classList.remove('bg-purple-600', 'border-purple-600');
                     icon.classList.remove('opacity-100');
@@ -844,7 +844,7 @@
             function toggleTimeSlotCheckbox(checkboxOption) {
                 const checkbox = checkboxOption.querySelector('.time-slot-checkbox');
                 const customCheckbox = checkboxOption.querySelector('.time-slot-checkbox-custom');
-                const icon = customCheckbox?.querySelector('i');
+                const icon = customCheckbox?.querySelector('.hi');
                 if (!checkbox || !customCheckbox || !icon) return;
 
                 if (!checkbox.checked) {

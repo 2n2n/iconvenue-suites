@@ -25,14 +25,14 @@
                  class="w-full h-full object-cover {{ !$suite->is_active ? 'opacity-50 grayscale' : '' }}">
             @else
             <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-100 to-cyan-100 {{ !$suite->is_active ? 'opacity-50 grayscale' : '' }}">
-                <i class="fas fa-bed text-6xl text-blue-300"></i>
+                <x-hi name="home-modern" class="text-6xl text-blue-300" />
             </div>
             @endif
             
             <!-- Status Badge -->
             <div class="absolute top-3 right-3">
                 <span class="px-3 py-1 {{ $suite->is_active ? 'bg-green-600' : 'bg-red-600' }} text-white rounded-full text-xs font-semibold shadow-lg">
-                    <i class="fas fa-{{ $suite->is_active ? 'check-circle' : 'times-circle' }} mr-1"></i>
+                    <x-hi :name="$suite->is_active ? 'check-circle' : 'x-circle'" class="mr-1" />
                     {{ $suite->is_active ? 'Available' : 'Not Available' }}
                 </span>
             </div>
@@ -40,7 +40,7 @@
             <!-- Suite Type Badge -->
             <div class="absolute top-3 left-3">
                 <span class="px-3 py-1 bg-blue-600 text-white rounded-full text-xs font-semibold shadow-lg">
-                    <i class="fas fa-bed mr-1"></i>Suite
+                    <x-hi name="home-modern" class="mr-1" />Suite
                 </span>
             </div>
         </div>
@@ -54,7 +54,7 @@
                     <!-- Book Button -->
                     <a href="{{ route('admin.bookings.create', ['venue_id' => $suite->id]) }}" 
                        class="px-3 py-1 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-full text-xs font-semibold transition-all duration-200">
-                        <i class="fas fa-calendar-plus mr-1"></i>
+                        <x-hi name="plus" class="mr-1" />
                         Book
                     </a>
                     
@@ -65,7 +65,7 @@
                         <button type="submit" 
                                 class="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 {{ $suite->is_active ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-green-100 text-green-700 hover:bg-green-200' }}"
                                 onclick="return confirm('{{ $suite->is_active ? 'Make this suite unavailable?' : 'Make this suite available?' }}')">
-                            <i class="fas fa-{{ $suite->is_active ? 'times' : 'check' }} mr-1"></i>
+                            <x-hi :name="$suite->is_active ? 'x-mark' : 'check'" class="mr-1" />
                             {{ $suite->is_active ? 'Set Unavailable' : 'Set Available' }}
                         </button>
                     </form>
@@ -77,15 +77,15 @@
             <!-- Details -->
             <div class="space-y-2 mb-4">
                 <div class="flex items-center text-sm text-gray-600">
-                    <i class="fas fa-users w-5 text-blue-600"></i>
+                    <x-hi name="users" class="w-5 text-blue-600" />
                     <span>Capacity: {{ $suite->capacity }} people</span>
                 </div>
                 <div class="flex items-center text-sm text-gray-600">
-                    <i class="fas fa-tag w-5 text-blue-600"></i>
+                    <x-hi name="tag" class="w-5 text-blue-600" />
                     <span>₱{{ number_format($suite->price_per_day, 2) }}/22 hours</span>
                 </div>
                 <div class="flex items-center text-sm text-gray-600">
-                    <i class="fas fa-clock w-5 text-blue-600"></i>
+                    <x-hi name="clock" class="w-5 text-blue-600" />
                     <span>Check-in: 2PM | Check-out: 12PM</span>
                 </div>
             </div>
@@ -109,7 +109,7 @@
 </div>
 @else
 <div class="bg-white rounded-lg shadow p-12 text-center">
-    <i class="fas fa-bed text-6xl text-gray-300 mb-4"></i>
+    <x-hi name="home-modern" class="text-6xl text-gray-300 mb-4" />
     <p class="text-gray-600 text-lg">No suites found.</p>
 </div>
 @endif

@@ -30,7 +30,7 @@
                     
                     <div class="flex gap-2">
                         <label class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-200 cursor-pointer">
-                            <i class="fas fa-camera mr-2"></i>Change Photo
+                            <x-hi name="camera" class="mr-2" />Change Photo
                             <input type="file" name="profile_image" accept="image/*" class="hidden" id="profileImageInput">
                         </label>
                         
@@ -41,7 +41,7 @@
                             <button type="submit" 
                                     class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-200"
                                     onclick="return confirm('Remove profile picture?')">
-                                <i class="fas fa-trash-alt mr-2"></i>Remove
+                                <x-hi name="trash" class="mr-2" />Remove
                             </button>
                         </form>
                         @endif
@@ -126,7 +126,7 @@
             <!-- Action Buttons -->
             <div class="flex gap-4">
                 <button type="submit" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold">
-                    <i class="fas fa-save mr-2"></i>Save Changes
+                    <x-hi name="check" class="mr-2" />Save Changes
                 </button>
                 <a href="{{ route('admin.dashboard') }}" class="bg-gray-300 text-gray-700 px-8 py-3 rounded-lg hover:bg-gray-400 transition font-semibold">
                     Cancel

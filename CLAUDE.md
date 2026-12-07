@@ -69,8 +69,8 @@ resources/views/        Blade: layouts/{public,admin,app}, public/*, admin/*
 - **Roles**: `users.role_id` → `roles.name` (`admin` | `staff`). Use `$user->isAdmin()` / `isStaff()`. Every `/admin` route requires `auth`. Admin-only routes sit inside the `AdminMiddleware` group in `web.php`. The `public` middleware alias (redirects logged-in staff to the dashboard, no-cache headers) is currently unused, because no public routes exist: `/` redirects to `/login`.
 - **Frontend**: Blade + Tailwind **via CDN** (`cdn.tailwindcss.com`), Alpine.js and jQuery, all from CDNs in the layouts.
   - Design tokens and a compact theme sit in an inline `tailwind.config` in `layouts/app.blade.php`. Use the token classes (`bg-surface`, `text-fg-muted`, `border-line`, `bg-accent`) and the component classes (`.btn-primary`, `.input`, `.card`, `.tag-*`), never raw hex or purple/gray classes. See `docs/architecture.md` → Frontend design system.
-  - Icons are Heroicons outline: `<x-heroicon-o-… class="size-4" />` (`blade-ui-kit/blade-heroicons`).
-  - Font Awesome 6 is legacy and being phased out. The Vite/Tailwind v4 setup in `vite.config.js`/`resources/css` is scaffolding and **no** layout loads it (only the unused default `welcome.blade.php` calls `@vite`). Don't add `@vite`, and don't expect `npm run build` to change pages. Page JS lives inline in Blade partials (e.g. `admin/bookings/partials/create-script.blade.php`, `public/partials/venue-details-script.blade.php`).
+  - Icons are Heroicons outline (`blade-ui-kit/blade-heroicons`): `<x-hi name="…" />` in pages (1em, sized by `text-*`), and `heroIcon('name')` in page scripts (`window.ICONS`).
+  - Font Awesome is gone from the admin. Only the unrouted public layout loads it. The Vite/Tailwind v4 setup in `vite.config.js`/`resources/css` is scaffolding and **no** layout loads it (only the unused default `welcome.blade.php` calls `@vite`). Don't add `@vite`, and don't expect `npm run build` to change pages. Page JS lives inline in Blade partials (e.g. `admin/bookings/partials/create-script.blade.php`, `public/partials/venue-details-script.blade.php`).
 
 ## Domain rules (read before touching bookings/pricing)
 

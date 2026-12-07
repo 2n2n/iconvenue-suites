@@ -6,7 +6,7 @@
 <div class="mb-6 flex justify-between items-center">
     <h2 class="text-2xl font-bold text-gray-800">Manage Carousel Images</h2>
     <a href="{{ route('admin.carousel.create') }}" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-        <i class="fas fa-plus mr-2"></i>Add New Image
+        <x-hi name="plus" class="mr-2" />Add New Image
     </a>
 </div>
 
@@ -38,7 +38,7 @@
                     <a href="{{ route('admin.carousel.edit', $image) }}" 
                        class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                        title="Edit Image">
-                        <i class="fas fa-edit mr-1"></i>Edit
+                        <x-hi name="pencil-square" class="mr-1" />Edit
                     </a>
                     
                     <!-- Toggle Active Button -->
@@ -48,7 +48,7 @@
                         <button type="submit" 
                                 class="inline-flex items-center px-3 py-2 {{ $image->is_active ? 'bg-gradient-to-r from-orange-500 to-orange-600' : 'bg-gradient-to-r from-green-500 to-green-600' }} text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                 title="{{ $image->is_active ? 'Hide from Homepage' : 'Show on Homepage' }}">
-                            <i class="fas fa-{{ $image->is_active ? 'eye-slash' : 'eye' }} mr-1"></i>{{ $image->is_active ? 'Hide' : 'Show' }}
+                            <x-hi :name="$image->is_active ? 'eye-slash' : 'eye'" class="mr-1" />{{ $image->is_active ? 'Hide' : 'Show' }}
                         </button>
                     </form>
                     
@@ -60,7 +60,7 @@
                                 class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                 title="Delete Image"
                                 onclick="return confirm('Permanently delete this carousel image? This action cannot be undone.')">
-                            <i class="fas fa-trash-alt mr-1"></i>Delete
+                            <x-hi name="trash" class="mr-1" />Delete
                         </button>
                     </form>
                 </div>
@@ -70,17 +70,17 @@
     </div>
     @else
     <div class="text-center py-12">
-        <i class="fas fa-images text-gray-300 text-6xl mb-4"></i>
+        <x-hi name="photo" class="text-gray-300 text-6xl mb-4" />
         <p class="text-gray-600 text-xl mb-4">No carousel images yet</p>
         <a href="{{ route('admin.carousel.create') }}" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-            <i class="fas fa-plus mr-2"></i>Add Your First Image
+            <x-hi name="plus" class="mr-2" />Add Your First Image
         </a>
     </div>
     @endif
 </div>
 
 <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-    <h3 class="font-semibold text-blue-800 mb-2"><i class="fas fa-info-circle mr-2"></i>Tips:</h3>
+    <h3 class="font-semibold text-blue-800 mb-2"><x-hi name="information-circle" class="mr-2" />Tips:</h3>
     <ul class="text-sm text-blue-700 space-y-1">
         <li>• Images will be displayed in order (lowest number first)</li>
         <li>• Only active images will appear on the homepage carousel</li>

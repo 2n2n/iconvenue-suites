@@ -23,11 +23,11 @@
                 class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
         </div>
         <button type="submit" class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition">
-            <i class="fas fa-filter mr-2"></i>Filter
+            <x-hi name="funnel" class="mr-2" />Filter
         </button>
         <a href="{{ route('admin.reports.export', ['start_date' => $startDate->format('Y-m-d'), 'end_date' => $endDate->format('Y-m-d')]) }}" 
            class="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold">
-            <i class="fas fa-file-excel mr-2"></i>Export to Excel
+            <x-hi name="table-cells" class="mr-2" />Export to Excel
         </a>
     </form>
 </div>
@@ -40,7 +40,7 @@
                 <p class="text-gray-600 text-sm">Total Bookings</p>
                 <p class="text-3xl font-bold text-blue-600 tabular-nums">{{ number_format($bookingStats['total']) }}</p>
             </div>
-            <i class="fas fa-calendar-check text-blue-600 text-4xl"></i>
+            <x-hi name="calendar-days" class="text-blue-600 text-4xl" />
         </div>
     </div>
 
@@ -50,7 +50,7 @@
                 <p class="text-gray-600 text-sm">Confirmed</p>
                 <p class="text-3xl font-bold text-green-600 tabular-nums">{{ number_format($bookingStats['confirmed']) }}</p>
             </div>
-            <i class="fas fa-check-circle text-green-600 text-4xl"></i>
+            <x-hi name="check-circle" class="text-green-600 text-4xl" />
         </div>
     </div>
 
@@ -60,7 +60,7 @@
                 <p class="text-gray-600 text-sm">Pending</p>
                 <p class="text-3xl font-bold text-yellow-600 tabular-nums">{{ number_format($bookingStats['pending']) }}</p>
             </div>
-            <i class="fas fa-clock text-yellow-600 text-4xl"></i>
+            <x-hi name="clock" class="text-yellow-600 text-4xl" />
         </div>
     </div>
 
@@ -70,7 +70,7 @@
                 <p class="text-gray-600 text-sm">Cancelled</p>
                 <p class="text-3xl font-bold text-red-600 tabular-nums">{{ number_format($bookingStats['cancelled']) }}</p>
             </div>
-            <i class="fas fa-times-circle text-red-600 text-4xl"></i>
+            <x-hi name="x-circle" class="text-red-600 text-4xl" />
         </div>
     </div>
 </div>
@@ -97,28 +97,28 @@
                     @foreach($revenueStats['by_method'] as $item)
                     @php
                         $icons = [
-                            'gcash'         => ['icon' => 'fas fa-mobile-alt',    'color' => 'text-blue-500',    'bg' => 'bg-blue-50',    'badge' => 'bg-blue-100 text-blue-800'],
-                            'paymaya'       => ['icon' => 'fas fa-wallet',         'color' => 'text-green-500',   'bg' => 'bg-green-50',   'badge' => 'bg-green-100 text-green-800'],
-                            'maya'          => ['icon' => 'fas fa-wallet',         'color' => 'text-green-500',   'bg' => 'bg-green-50',   'badge' => 'bg-green-100 text-green-800'],
-                            'cash'          => ['icon' => 'fas fa-money-bill-wave', 'color' => 'text-emerald-700', 'bg' => 'bg-emerald-50 border border-emerald-200', 'badge' => 'bg-emerald-600 text-white', 'total' => 'bg-white text-emerald-900 border border-emerald-300 shadow-sm'],
-                            'bank transfer' => ['icon' => 'fas fa-university',     'color' => 'text-indigo-500',  'bg' => 'bg-indigo-50',  'badge' => 'bg-indigo-100 text-indigo-800'],
-                            'credit card'   => ['icon' => 'fas fa-credit-card',    'color' => 'text-purple-500',  'bg' => 'bg-purple-50',  'badge' => 'bg-purple-100 text-purple-800'],
-                            'other'         => ['icon' => 'fas fa-receipt',        'color' => 'text-gray-500',    'bg' => 'bg-gray-50',    'badge' => 'bg-gray-100 text-gray-800'],
-                            'unspecified'   => ['icon' => 'fas fa-question-circle','color' => 'text-gray-400',    'bg' => 'bg-gray-50',    'badge' => 'bg-gray-100 text-gray-800'],
+                            'gcash'         => ['icon' => 'device-phone-mobile',    'color' => 'text-blue-500',    'bg' => 'bg-blue-50',    'badge' => 'bg-blue-100 text-blue-800'],
+                            'paymaya'       => ['icon' => 'wallet',         'color' => 'text-green-500',   'bg' => 'bg-green-50',   'badge' => 'bg-green-100 text-green-800'],
+                            'maya'          => ['icon' => 'wallet',         'color' => 'text-green-500',   'bg' => 'bg-green-50',   'badge' => 'bg-green-100 text-green-800'],
+                            'cash'          => ['icon' => 'banknotes', 'color' => 'text-emerald-700', 'bg' => 'bg-emerald-50 border border-emerald-200', 'badge' => 'bg-emerald-600 text-white', 'total' => 'bg-white text-emerald-900 border border-emerald-300 shadow-sm'],
+                            'bank transfer' => ['icon' => 'building-library',     'color' => 'text-indigo-500',  'bg' => 'bg-indigo-50',  'badge' => 'bg-indigo-100 text-indigo-800'],
+                            'credit card'   => ['icon' => 'credit-card',    'color' => 'text-purple-500',  'bg' => 'bg-purple-50',  'badge' => 'bg-purple-100 text-purple-800'],
+                            'other'         => ['icon' => 'document-text',        'color' => 'text-gray-500',    'bg' => 'bg-gray-50',    'badge' => 'bg-gray-100 text-gray-800'],
+                            'unspecified'   => ['icon' => 'question-mark-circle','color' => 'text-gray-400',    'bg' => 'bg-gray-50',    'badge' => 'bg-gray-100 text-gray-800'],
                         ];
                         $key = strtolower(trim($item->method));
-                        $style = $icons[$key] ?? ['icon' => 'fas fa-receipt', 'color' => 'text-gray-500', 'bg' => 'bg-gray-50', 'badge' => 'bg-gray-100 text-gray-800', 'total' => 'text-gray-900'];
+                        $style = $icons[$key] ?? ['icon' => 'document-text', 'color' => 'text-gray-500', 'bg' => 'bg-gray-50', 'badge' => 'bg-gray-100 text-gray-800', 'total' => 'text-gray-900'];
                         $isCash = $key === 'cash';
                     @endphp
                     <div class="{{ $style['bg'] }} rounded-lg px-3 py-3">
                         <div class="flex items-start justify-between gap-4">
                             <div class="flex items-start gap-2 min-w-0 flex-1">
-                                <i class="{{ $style['icon'] }} {{ $style['color'] }} w-4 text-center mt-1 flex-shrink-0"></i>
+                                <x-hi :name="$style['icon']" class="{{ $style['color'] }} mt-1 flex-shrink-0" />
                                 <div class="min-w-0 flex-1">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $style['badge'] }}">
                                             @if($isCash)
-                                                <i class="fas fa-money-bill-wave mr-1"></i>Cash
+                                                <x-hi name="banknotes" class="mr-1" />Cash
                                             @else
                                                 {{ ucwords($item->method) }}
                                             @endif
@@ -150,7 +150,7 @@
     {{-- Bookings & revenue by rate source (Regular / booking platform) --}}
     <div class="bg-white rounded-lg shadow p-6" dusk="report-by-platform">
         <h3 class="text-xl font-bold mb-1 text-gray-800 flex items-center">
-            <i class="fas fa-globe mr-2 text-purple-600"></i>
+            <x-hi name="globe-alt" class="mr-2 text-purple-600" />
             By Booking Platform
         </h3>
         <p class="text-xs text-gray-500 mb-4">Bookings created in this period (excluding cancelled) and verified payments received, by rate source.</p>
@@ -184,7 +184,7 @@
 
     <div class="bg-white rounded-lg shadow p-6">
         <h3 class="text-xl font-bold mb-4 text-gray-800 flex items-center">
-            <i class="fas fa-building mr-2 text-purple-600"></i>
+            <x-hi name="building-office-2" class="mr-2 text-purple-600" />
             Top Performing Venues
         </h3>
         <div class="space-y-3">
@@ -209,7 +209,7 @@
 <div class="grid md:grid-cols-1 gap-6 mb-8">
     <div class="bg-white rounded-lg shadow p-6">
         <h3 class="text-xl font-bold mb-4 text-gray-800 flex items-center">
-            <i class="fas fa-bed mr-2 text-blue-600"></i>
+            <x-hi name="home-modern" class="mr-2 text-blue-600" />
             Top Performing Suites
         </h3>
         <div class="grid md:grid-cols-2 gap-4">
@@ -263,7 +263,7 @@
                     <td class="px-6 py-4">
                         @if($isCash)
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                            <i class="fas fa-money-bill-wave mr-1"></i>Cash
+                            <x-hi name="banknotes" class="mr-1" />Cash
                         </span>
                         @elseif($payment->payment_method)
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">
@@ -334,7 +334,7 @@
                             @if($booking->venue->type == 'venue') bg-purple-100 text-purple-800
                             @else bg-blue-100 text-blue-800
                             @endif">
-                            <i class="fas fa-{{ $booking->venue->type == 'venue' ? 'building' : 'bed' }} mr-1"></i>
+                            <x-hi :name="$booking->venue->type == 'venue' ? 'building-office-2' : 'home-modern'" class="mr-1" />
                             {{ ucfirst($booking->venue->type) }}
                         </span>
                     </td>
@@ -369,7 +369,7 @@
                             @php $isCash = strtolower(trim($method)) === 'cash'; @endphp
                             @if($isCash)
                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-                                <i class="fas fa-money-bill-wave mr-1"></i>Cash
+                                <x-hi name="banknotes" class="mr-1" />Cash
                             </span>
                             @else
                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-800">

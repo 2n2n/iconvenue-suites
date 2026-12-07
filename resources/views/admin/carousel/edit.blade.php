@@ -57,7 +57,7 @@
 
         <div class="mt-8 flex space-x-4">
             <button type="submit" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
-                <i class="fas fa-save mr-2"></i>Update Image
+                <x-hi name="check" class="mr-2" />Update Image
             </button>
             <a href="{{ route('admin.carousel.index') }}" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
                 Cancel

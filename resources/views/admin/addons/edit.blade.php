@@ -6,7 +6,7 @@
 <div class="mb-6">
     <nav class="flex items-center space-x-2 text-sm text-gray-600">
         <a href="{{ route('admin.addons.index') }}" class="hover:text-purple-600 transition-colors">Add-ons</a>
-        <i class="fas fa-chevron-right text-gray-400"></i>
+        <x-hi name="chevron-right" class="text-gray-400" />
         <span>Edit {{ $addon->name }}</span>
     </nav>
 </div>
@@ -163,7 +163,7 @@
             </a>
             <button type="submit" 
                     class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-200 shadow-lg">
-                <i class="fas fa-save mr-2"></i>Update Add-on
+                <x-hi name="check" class="mr-2" />Update Add-on
             </button>
         </div>
     </form>

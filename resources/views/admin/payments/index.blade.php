@@ -64,7 +64,7 @@
                         <a href="{{ route('admin.bookings.show', $payment->booking) }}" 
                            class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="View Booking">
-                            <i class="fas fa-eye mr-1"></i>View
+                            <x-hi name="eye" class="mr-1" />View
                         </a>
                         
                         <!-- View Proof Image -->
@@ -73,7 +73,7 @@
                            target="_blank" 
                            class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="View Proof">
-                            <i class="fas fa-image mr-1"></i>Proof
+                            <x-hi name="photo" class="mr-1" />Proof
                         </a>
                         @endif
                         
@@ -85,7 +85,7 @@
                                     class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Verify Payment"
                                     onclick="return confirm('Verify this payment{{ $payment->reference_number ? ' (Ref: ' . $payment->reference_number . ')' : '' }}?')">
-                                <i class="fas fa-check-circle mr-1"></i>Verify
+                                <x-hi name="check-circle" class="mr-1" />Verify
                             </button>
                         </form>
                         
@@ -93,7 +93,7 @@
                         <button onclick="showRejectModal({{ $payment->id }})" 
                                 class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                 title="Reject Payment">
-                            <i class="fas fa-times-circle mr-1"></i>Reject
+                            <x-hi name="x-circle" class="mr-1" />Reject
                         </button>
                         @endif
                         
@@ -106,7 +106,7 @@
                                     class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Delete Payment"
                                     onclick="return confirm('Permanently delete this rejected payment? This action cannot be undone.')">
-                                <i class="fas fa-trash-alt mr-1"></i>Delete
+                                <x-hi name="trash" class="mr-1" />Delete
                             </button>
                         </form>
                         @endif

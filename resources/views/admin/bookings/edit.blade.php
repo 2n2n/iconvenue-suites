@@ -7,7 +7,7 @@
 @if($isPastEntry)
 {{-- Past events: admin-only edit, every change logged (docs/decisions/2026-12-07-encode-past-events.md) --}}
 <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4 text-sm text-amber-800" dusk="past-entry-edit-note">
-    <i class="fas fa-history mr-2"></i>
+    <x-hi name="arrow-uturn-left" class="mr-2" />
     <strong>Past event.</strong> The date must stay before today. Changes are logged under your name ({{ auth()->user()->name }}).
 </div>
 @endif
@@ -26,19 +26,19 @@
                     <label class="flex items-center cursor-pointer">
                         <input type="radio" name="venue_type_filter" value="all" checked class="sr-only">
                         <span class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 venue-filter-tab active">
-                            <i class="fas fa-th mr-2"></i>All
+                            <x-hi name="squares-2x2" class="mr-2" />All
                         </span>
                     </label>
                     <label class="flex items-center cursor-pointer">
                         <input type="radio" name="venue_type_filter" value="venue" class="sr-only">
                         <span class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 venue-filter-tab">
-                            <i class="fas fa-building mr-2"></i>Venues
+                            <x-hi name="building-office-2" class="mr-2" />Venues
                         </span>
                     </label>
                     <label class="flex items-center cursor-pointer">
                         <input type="radio" name="venue_type_filter" value="suite" class="sr-only">
                         <span class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 venue-filter-tab">
-                            <i class="fas fa-bed mr-2"></i>Suites
+                            <x-hi name="home-modern" class="mr-2" />Suites
                         </span>
                     </label>
                 </div>
@@ -128,7 +128,7 @@
                 <input type="number" name="number_of_days" id="number_of_days" value="{{ old('number_of_days', $booking->number_of_days ?? 1) }}" min="1" max="365"
                     class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
                 <p class="text-sm text-gray-500 mt-1">
-                    <i class="fas fa-info-circle mr-1"></i>
+                    <x-hi name="information-circle" class="mr-1" />
                     Price will be calculated per day
                 </p>
 
@@ -176,7 +176,7 @@
                                    class="sr-only time-slot-checkbox"
                                    {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'checked' : '' }}>
                             <div class="time-slot-checkbox-custom w-5 h-5 border-2 border-gray-300 rounded flex items-center justify-center mr-3 transition-all duration-200 {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'bg-purple-600 border-purple-600' : '' }}">
-                                <i class="fas fa-check text-white text-xs {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'opacity-100' : 'opacity-0' }} transition-opacity duration-200"></i>
+                                <x-hi name="check" class="text-white text-xs {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'opacity-100' : 'opacity-0' }} transition-opacity duration-200" />
                             </div>
                             <div class="flex-1">
                                 <span class="text-gray-700 font-medium select-none">{{ $info['label'] }}</span>
@@ -198,10 +198,10 @@
                 <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
                     <p class="font-semibold text-blue-800 mb-2">Suite Booking Information</p>
                     <div class="text-sm text-blue-700 space-y-1">
-                        <p><i class="fas fa-clock mr-2"></i><strong>Check-in:</strong> 2:00 PM</p>
-                        <p><i class="fas fa-clock mr-2"></i><strong>Check-out:</strong> 12:00 PM (next day)</p>
-                        <p><i class="fas fa-walking mr-2"></i><strong>Walk-in:</strong> Same-day booking allowed if available</p>
-                        <p><i class="fas fa-info-circle mr-2"></i>Standard 22-hour booking period</p>
+                        <p><x-hi name="clock" class="mr-2" /><strong>Check-in:</strong> 2:00 PM</p>
+                        <p><x-hi name="clock" class="mr-2" /><strong>Check-out:</strong> 12:00 PM (next day)</p>
+                        <p><x-hi name="user" class="mr-2" /><strong>Walk-in:</strong> Same-day booking allowed if available</p>
+                        <p><x-hi name="information-circle" class="mr-2" />Standard 22-hour booking period</p>
                     </div>
                 </div>
             </div>
@@ -408,7 +408,7 @@
                 option.addEventListener('click', function() {
                     const cb   = this.querySelector('.time-slot-checkbox');
                     const box  = this.querySelector('.time-slot-checkbox-custom');
-                    const icon = box.querySelector('i');
+                    const icon = box.querySelector('.hi');
 
                     // If trying to check, validate combination
                     if (!cb.checked) {

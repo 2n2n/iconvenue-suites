@@ -86,7 +86,27 @@
             },
         };
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {{-- Heroicons for icons that page scripts build at runtime (innerHTML / template literals).
+         @see docs/decisions/2026-12-07-heroicons-sweep.md --}}
+    @php
+        $scriptIcons = [];
+        foreach (['arrow-uturn-left', 'bolt', 'building-office-2', 'check', 'home-modern', 'minus', 'plus'] as $iconName) {
+            $scriptIcons[$iconName] = svg('heroicon-o-' . $iconName, 'hi', ['aria-hidden' => 'true'])->toHtml();
+        }
+    @endphp
+    <script>
+        window.ICONS = @json($scriptIcons);
+
+        /**
+         * Returns a Heroicon's SVG markup for page scripts that build HTML strings; mirrors the x-hi Blade component.
+         *
+         * @see docs/decisions/2026-12-07-heroicons-sweep.md
+         * @param {string} name Heroicon outline name registered in window.ICONS.
+         * @param {string} [cls] Extra classes (size via text-*, spacing, color).
+         * @returns {string}
+         */
+        window.heroIcon = (name, cls = '') => (window.ICONS[name] || '').replace('class="hi"', 'class="hi ' + cls + '"');
+    </script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
 /* ── Design tokens (RGB channels so Tailwind opacity modifiers work) ─────────
@@ -138,9 +158,6 @@ body {
 h1, h2, h3, h4 { letter-spacing: -0.01em; }
 table, .tabular-nums, .font-mono, input[type="number"] { font-variant-numeric: tabular-nums; }
 .font-bold, .font-extrabold { font-weight: 600 !important; }
-
-/* Legacy Font Awesome icons (in pages until the Phase 2 sweep): lighter so they sit with Heroicons. */
-.fas, .far, .fab, .fa-solid, .fa-regular { font-size: 0.875em; }
 
 /* Heroicons rendered by blade-heroicons */
 svg[class*="size-"], svg.hi { flex-shrink: 0; stroke-width: 1.5; }
@@ -342,6 +359,9 @@ a:hover { color: rgb(var(--accent-hover)); }
     {{-- Component classes for new markup. In @layer components so Tailwind utilities (pl-8, w-full…) override them. --}}
     <style type="text/tailwindcss">
 @layer components {
+    /* Heroicons via the x-hi component: sized like a font glyph so text-* classes size them. */
+    .hi { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; flex-shrink: 0; stroke-width: 1.5; }
+
     .btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
         height: 32px; padding: 0 12px; border-radius: 6px; border: 1px solid transparent;

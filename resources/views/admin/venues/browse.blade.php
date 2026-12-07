@@ -25,14 +25,14 @@
                  class="w-full h-full object-cover {{ !$venue->is_active ? 'opacity-50 grayscale' : '' }}">
             @else
             <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 {{ !$venue->is_active ? 'opacity-50 grayscale' : '' }}">
-                <i class="fas fa-building text-6xl text-purple-300"></i>
+                <x-hi name="building-office-2" class="text-6xl text-purple-300" />
             </div>
             @endif
             
             <!-- Status Badge -->
             <div class="absolute top-3 right-3">
                 <span class="px-3 py-1 {{ $venue->is_active ? 'bg-green-600' : 'bg-red-600' }} text-white rounded-full text-xs font-semibold shadow-lg">
-                    <i class="fas fa-{{ $venue->is_active ? 'check-circle' : 'times-circle' }} mr-1"></i>
+                    <x-hi :name="$venue->is_active ? 'check-circle' : 'x-circle'" class="mr-1" />
                     {{ $venue->is_active ? 'Available' : 'Not Available' }}
                 </span>
             </div>
@@ -40,7 +40,7 @@
             <!-- Venue Type Badge -->
             <div class="absolute top-3 left-3">
                 <span class="px-3 py-1 bg-purple-600 text-white rounded-full text-xs font-semibold shadow-lg">
-                    <i class="fas fa-building mr-1"></i>Venue
+                    <x-hi name="building-office-2" class="mr-1" />Venue
                 </span>
             </div>
         </div>
@@ -54,7 +54,7 @@
                     <!-- Book Button -->
                     <a href="{{ route('admin.bookings.create', ['venue_id' => $venue->id]) }}" 
                        class="px-3 py-1 bg-purple-100 text-purple-700 hover:bg-purple-200 rounded-full text-xs font-semibold transition-all duration-200">
-                        <i class="fas fa-calendar-plus mr-1"></i>
+                        <x-hi name="plus" class="mr-1" />
                         Book
                     </a>
                     
@@ -65,7 +65,7 @@
                         <button type="submit" 
                                 class="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 {{ $venue->is_active ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-green-100 text-green-700 hover:bg-green-200' }}"
                                 onclick="return confirm('{{ $venue->is_active ? 'Make this venue unavailable?' : 'Make this venue available?' }}')">
-                            <i class="fas fa-{{ $venue->is_active ? 'times' : 'check' }} mr-1"></i>
+                            <x-hi :name="$venue->is_active ? 'x-mark' : 'check'" class="mr-1" />
                             {{ $venue->is_active ? 'Set Unavailable' : 'Set Available' }}
                         </button>
                     </form>
@@ -77,11 +77,11 @@
             <!-- Details -->
             <div class="space-y-2 mb-4">
                 <div class="flex items-center text-sm text-gray-600">
-                    <i class="fas fa-users w-5 text-purple-600"></i>
+                    <x-hi name="users" class="w-5 text-purple-600" />
                     <span>Capacity: {{ $venue->capacity }} people</span>
                 </div>
                 <div class="flex items-center text-sm text-gray-600">
-                    <i class="fas fa-tag w-5 text-purple-600"></i>
+                    <x-hi name="tag" class="w-5 text-purple-600" />
                     <span>₱{{ number_format($venue->price_per_day, 2) }}/day</span>
                 </div>
             </div>
@@ -131,7 +131,7 @@
                             </div>
                             <div class="flex items-center mt-1">
                                 <span class="text-xs px-2 py-1 rounded {{ $package->is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
-                                    <i class="fas fa-{{ $package->is_active ? 'check-circle' : 'times-circle' }} mr-1"></i>
+                                    <x-hi :name="$package->is_active ? 'check-circle' : 'x-circle'" class="mr-1" />
                                     {{ $package->is_active ? 'Available' : 'Not Available' }}
                                 </span>
                             </div>
@@ -144,7 +144,7 @@
                             <button type="submit" 
                                     class="px-2 py-1 rounded text-xs font-semibold transition-all duration-200 {{ $package->is_active ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-green-100 text-green-700 hover:bg-green-200' }}"
                                     onclick="return confirm('{{ $package->is_active ? 'Make this package unavailable?' : 'Make this package available?' }}')">
-                                <i class="fas fa-{{ $package->is_active ? 'times' : 'check' }}"></i>
+                                <x-hi :name="$package->is_active ? 'x-mark' : 'check'" />
                             </button>
                         </form>
                     </div>
@@ -172,7 +172,7 @@
 </div>
 @else
 <div class="bg-white rounded-lg shadow p-12 text-center">
-    <i class="fas fa-building text-6xl text-gray-300 mb-4"></i>
+    <x-hi name="building-office-2" class="text-6xl text-gray-300 mb-4" />
     <p class="text-gray-600 text-lg">No venues found.</p>
 </div>
 @endif

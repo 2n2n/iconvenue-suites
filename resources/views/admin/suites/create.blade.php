@@ -45,7 +45,7 @@
         <div class="mt-6">
             <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <h3 class="text-lg font-bold text-blue-800 mb-2">
-                    <i class="fas fa-info-circle mr-2"></i>Suite Booking Information
+                    <x-hi name="information-circle" class="mr-2" />Suite Booking Information
                 </h3>
                 <p class="text-blue-700">
                     Suites use a standard 22-hour booking period with <strong>Check-in at 2:00 PM</strong> and <strong>Check-out at 12:00 PM</strong> the next day.
@@ -76,7 +76,7 @@
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
             @enderror
             <p class="text-sm text-gray-600 mt-1">
-                <i class="fas fa-info-circle text-blue-500 mr-1"></i>
+                <x-hi name="information-circle" class="text-blue-500 mr-1" />
                 Upload high-quality images (up to 10MB each). Original quality will be preserved.
             </p>
             
@@ -96,7 +96,7 @@
 
         <div class="mt-8 flex space-x-4">
             <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
-                <i class="fas fa-save mr-2"></i>Create Suite
+                <x-hi name="check" class="mr-2" />Create Suite
             </button>
             <a href="{{ route('admin.suites.index') }}" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
                 Cancel

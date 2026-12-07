@@ -31,7 +31,7 @@
 
 @if($balance <= 0)
 <div class="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
-    <i class="fas fa-check-circle text-green-600 text-3xl mb-3"></i>
+    <x-hi name="check-circle" class="text-green-600 text-3xl mb-3" />
     <p class="font-semibold text-green-800 text-lg">This booking is fully paid.</p>
     <a href="{{ route('admin.bookings.show', $booking) }}" class="inline-block mt-4 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
         Back to Booking
@@ -52,7 +52,7 @@
                     <input type="radio" name="payment_type" value="full" class="sr-only payment-type-radio" {{ old('payment_type', 'full') === 'full' ? 'checked' : '' }}>
                     <div class="flex items-start">
                         <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                            <i class="fas fa-bolt text-green-600"></i>
+                            <x-hi name="bolt" class="text-green-600" />
                         </div>
                         <div>
                             <p class="font-semibold text-gray-800">Full Payment</p>
@@ -67,7 +67,7 @@
                     <input type="radio" name="payment_type" value="partial" class="sr-only payment-type-radio" {{ old('payment_type') === 'partial' ? 'checked' : '' }}>
                     <div class="flex items-start">
                         <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                            <i class="fas fa-coins text-purple-600"></i>
+                            <x-hi name="circle-stack" class="text-purple-600" />
                         </div>
                         <div>
                             <p class="font-semibold text-gray-800">Partial Payment</p>
@@ -140,7 +140,7 @@
 
         <div class="mt-8 flex space-x-4">
             <button type="submit" id="submitPaymentBtn" dusk="payment-submit" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
-                <i class="fas fa-bolt mr-2"></i>Record Full Payment
+                <x-hi name="bolt" class="mr-2" />Record Full Payment
             </button>
             <a href="{{ route('admin.bookings.show', $booking) }}" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
                 Cancel
@@ -151,7 +151,7 @@
 
 <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
     <div class="flex items-start">
-        <i class="fas fa-info-circle text-blue-600 text-xl mr-3 mt-1"></i>
+        <x-hi name="information-circle" class="text-blue-600 text-xl mr-3 mt-1" />
         <div>
             <p class="font-semibold text-blue-800 mb-2">Payment Recording Tips:</p>
             <ul class="text-blue-700 text-sm space-y-1">
@@ -218,7 +218,7 @@ function updatePaymentTypeUI(type) {
         amountInput.classList.add('bg-gray-100');
         amountHint.textContent = 'Full balance will be paid and verified immediately.';
         submitBtn.className = 'bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition';
-        submitBtn.innerHTML = '<i class="fas fa-bolt mr-2"></i>Record Full Payment';
+        submitBtn.innerHTML = heroIcon('bolt', 'mr-2') + 'Record Full Payment';
     } else {
         amountInput.readOnly = false;
         amountInput.classList.remove('bg-gray-100');
@@ -227,7 +227,7 @@ function updatePaymentTypeUI(type) {
         }
         amountHint.textContent = 'Enter the amount received. Payment stays pending until verified.';
         submitBtn.className = 'bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition';
-        submitBtn.innerHTML = '<i class="fas fa-save mr-2"></i>Record Payment';
+        submitBtn.innerHTML = heroIcon('check', 'mr-2') + 'Record Payment';
     }
 }
 

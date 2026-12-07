@@ -14,12 +14,12 @@
 
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
     <p class="text-sm text-gray-600">
-        <i class="fas fa-info-circle text-purple-600 mr-1"></i>
+        <x-hi name="information-circle" class="text-purple-600 mr-1" />
         Changes apply to <strong>new bookings only</strong>. An empty platform cell uses the room's regular rate.
     </p>
     <a href="{{ route('admin.booking-platforms.index') }}" dusk="manage-platforms"
        class="inline-flex items-center px-4 py-2 bg-white border border-purple-300 text-purple-700 text-sm font-semibold rounded-lg hover:bg-purple-50 transition">
-        <i class="fas fa-globe mr-2"></i>Manage platforms
+        <x-hi name="globe-alt" class="mr-2" />Manage platforms
     </a>
 </div>
 
@@ -118,7 +118,7 @@
     {{-- Apply to selected rooms (fills cells only; nothing is saved until Save) --}}
     <div class="bg-white rounded-lg shadow p-4 mt-4">
         <p class="text-sm font-semibold text-gray-700 mb-3">
-            <i class="fas fa-magic text-purple-600 mr-1"></i>For selected rooms
+            <x-hi name="sparkles" class="text-purple-600 mr-1" />For selected rooms
             <span class="font-normal text-gray-500">(<span id="selectedCount">0</span> selected)</span>
         </p>
         <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
@@ -157,7 +157,7 @@
             </button>
             <button type="submit" id="saveChanges" dusk="save-changes" disabled
                     class="px-6 py-2 bg-purple-600 text-white rounded-lg text-sm font-semibold hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed">
-                <i class="fas fa-save mr-2"></i>Save changes
+                <x-hi name="check" class="mr-2" />Save changes
             </button>
         </div>
     </div>
