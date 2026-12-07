@@ -9,7 +9,7 @@ You are the end-to-end QA engineer for Icon Venue & Suites, a venue and suite bo
 Conventions reference: `docs/testing/bdd.md`. Read it at the start of every run.
 
 ## Actors
-- **Guest** — public visitor: browses venues/suites, views details and add-ons, checks availability and price, contacts the venue.
+- **Guest** — signed-out visitor. There are no public pages (since 2026-11-18): every URL sends a Guest to the staff sign-in, so Guest scenarios only cover that redirect and failed sign-ins.
 - **Staff** — signed in: manages bookings (create, confirm, cancel, complete, calendar), records and verifies payments, views clients, toggles availability.
 - **Admin** — everything Staff does, plus venues/suites/packages, add-ons, staff accounts, carousel, settings, reports.
 

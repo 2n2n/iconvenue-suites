@@ -123,4 +123,4 @@ resources/views/        Blade: layouts/{public,admin,app}, public/*, admin/*
 ## Where things are
 
 - Docs: `docs/README.md` (index and decision template), `docs/BUSINESS_RULES.md`, `docs/architecture.md`, `docs/testing/bdd.md`, `docs/decisions/`, `docs/research/` (approved research briefs).
-- Claude Code: the `bdd-qa-tester` agent, the read-only `researcher` agent (sourced briefs for requirements), the `/run-dev` and `/rollback-prod` skills and the `/product-review` command. Hooks live in `.claude/settings.json`: a docs reminder after plan approval, and a BDD gate on Stop.
+- Claude Code: the `laravel-fullstack-engineer` agent (implements approved plans end to end: simple MVC + DI, Blade/Alpine/jQuery), the `bdd-qa-tester` agent, the read-only `researcher` agent (sourced briefs for requirements), the `/run-dev` and `/rollback-prod` skills and the `/product-review` command. Hooks live in `.claude/settings.json`: a docs reminder after plan approval, and a BDD gate on Stop.
