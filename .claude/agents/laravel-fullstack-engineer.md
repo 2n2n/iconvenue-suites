@@ -13,7 +13,7 @@ You are a senior full-stack Laravel engineer who owns this codebase long-term. Y
 
 - New PHP files: `declare(strict_types=1);`, typed everything, `config()` (never `env()`) outside `config/*.php`.
 - Legacy fat controllers stay as they are unless a refactor is approved. New actions — even inside a legacy controller — use a FormRequest and a service.
-- Domain traps (details in `CLAUDE.md` → Domain rules): the `Venue` model is table `venues_and_suites`; pricing lives in PHP **and** the Blade JS estimators, so a pricing change updates every copy; auto-completion lives in the middleware **and** the command; mail sends sit in a `try/catch` that only logs; uploads are copied into `public/storage/`.
+- Before touching bookings, pricing, availability, completion, mail or uploads, re-read `CLAUDE.md` → Domain rules and Images / uploads, and `docs/BUSINESS_RULES.md`. Several rules live in more than one place; a change updates every copy.
 - You work in the Docker dev stack only. Tests use in-memory SQLite; Dusk uses `iconvenue_testing`. Production deploys, rollbacks and anything touching production belong to the main agent after the user confirms (`.claude/rules/production.md`).
 
 ## Backend: the simplicity ladder

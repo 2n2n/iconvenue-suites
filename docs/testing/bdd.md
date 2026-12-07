@@ -6,7 +6,7 @@ A feature or user flow (new route, controller action, service use case, or user-
 2. a passing Dusk test in `tests/Browser/{Module}/` linked to it by a `@scenario` docblock.
 
 Exempt: refactors with no behaviour change, infra/config work — state the exemption in the decision entry.
-The `bdd-qa-tester` agent writes these; a `Stop` hook blocks finishing when `app/`, `routes/` or `resources/views/` changed without a `tests/Browser/` change.
+The `bdd-qa-tester` agent writes these; a `Stop` hook blocks finishing once when a changed module under `app/`, `routes/` or `resources/views/` (e.g. `PaymentController`, `views/admin/bookings`) has no `tests/Browser/` change that mentions it. Files with no clear module (routes, middleware, layouts) are covered by any `tests/Browser/` change.
 
 ## Naming — verbs with objectives
 | Item | Pattern | Example |

@@ -12,4 +12,4 @@ A feature or user flow is **done** when its behaviour is pinned by a passing end
 ## How
 After implementing, delegate to the **`bdd-qa-tester`** agent with: the feature, the actors involved, the scenario names agreed in the plan, and the files changed. Run the tests it writes and report the result. Bugs it reports in app code are yours to fix — then re-run.
 
-A `Stop` hook (`.claude/hooks/require-bdd-test.sh`) blocks finishing a turn once when `app/`, `routes/` or `resources/views/` changed with no `tests/Browser/` change. Answer it by adding the tests, or by stating the exemption.
+A `Stop` hook (`.claude/hooks/require-bdd-test.sh`) blocks finishing a turn once when a changed module in `app/`, `routes/` or `resources/views/` has no `tests/Browser/` change that mentions it (`PaymentController` → a `Payment` test or `features/payment/`). Answer it by adding the tests, or by stating the exemption.

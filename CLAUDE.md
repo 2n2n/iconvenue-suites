@@ -19,11 +19,10 @@ Rules in `.claude/rules/` load automatically: senior Laravel standards, strict M
 
 ## Business context
 
-Business process, booking rules, open initiatives and the decision log live in `docs/BUSINESS_RULES.md` (imported below). Use `/product-review <topic>` for a read-only product review that updates that document.
+Business process, booking rules, open initiatives and the decision log live in `docs/BUSINESS_RULES.md`. **Read it before planning or changing anything about bookings, pricing, suites, venues, payments or clients**, and before any work on an approved initiative. Use `/product-review <topic>` for a product review that updates that document.
 
 The domain rules below describe the **current code**. `docs/BUSINESS_RULES.md` → "Approved rules (not yet built)" lists agreed changes (short stays, room stay modes, extensions, staff-only completion). When implementing those, follow the approved rules and keep existing behaviour backward compatible.
 
-@docs/BUSINESS_RULES.md
 
 ## Commands (Docker)
 
@@ -35,7 +34,7 @@ The domain rules below describe the **current code**. `docs/BUSINESS_RULES.md` �
 | BDD / Dusk | `docker compose exec dusk-app php artisan dusk [--filter=…]` |
 | Format | `docker compose exec app vendor/bin/pint --dirty` |
 | Re-seed dev DB | `docker compose exec app php artisan db:seed` (the entrypoint seeds only once, gated by `storage/.seeded`) |
-| Production (Cloud Run + MariaDB VM, `us-central1`) | `deploy/cloudrun-deploy.sh` from your machine, **only after the user confirms**. It backs up the DB first (and aborts if that fails), migrates, deploys and writes a deploy record. Roll back with `/rollback-prod`. Backups are kept 30 days. Rules: `.claude/rules/production.md`. Runbook: `docs/deployment.md`. **Never** run `db:seed` or Dusk there |
+| Production (Cloud Run + MariaDB VM, `us-central1`) | `deploy/cloudrun-deploy.sh`, **only after the user confirms**; roll back with `/rollback-prod`. Rules: `.claude/rules/production.md`. Runbook: `docs/deployment.md` |
 
 Useful artisan commands: `schedule:work`, `bookings:complete-expired`, `bookings:send-reminders`, `bookings:generate-references`, `images:clean --dry-run`.
 
@@ -123,4 +122,4 @@ resources/views/        Blade: layouts/{public,admin,app}, public/*, admin/*
 ## Where things are
 
 - Docs: `docs/README.md` (index and decision template), `docs/BUSINESS_RULES.md`, `docs/architecture.md`, `docs/testing/bdd.md`, `docs/decisions/`, `docs/research/` (approved research briefs).
-- Claude Code: the `laravel-fullstack-engineer` agent (implements approved plans end to end: simple MVC + DI, Blade/Alpine/jQuery), the `bdd-qa-tester` agent, the read-only `researcher` agent (sourced briefs for requirements), the `/run-dev` and `/rollback-prod` skills and the `/product-review` command. Hooks live in `.claude/settings.json`: a docs reminder after plan approval, and a BDD gate on Stop.
+- Claude Code: the `laravel-fullstack-engineer` agent (implements approved plans end to end: simple MVC + DI, Blade/Alpine/jQuery), the `bdd-qa-tester` agent, the read-only `researcher` agent (sourced briefs for requirements), the `/run-dev`, `/rollback-prod` and `/product-review` skills. Hooks live in `.claude/settings.json`: a docs reminder after plan approval, and a BDD gate on Stop.
