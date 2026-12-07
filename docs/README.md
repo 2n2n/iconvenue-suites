@@ -12,6 +12,7 @@ The written record of what we planned, discussed and agreed. Every approved plan
 - `modules/<module>.md` — living docs per module (create when a module first changes)
 
 ### Decisions (newest first)
+- [2026-12-07 — Encode past events (staff entries need admin approval, admin edits are logged)](decisions/2026-12-07-encode-past-events.md)
 - [2026-12-07 — `/run-dev` ignores stopped test containers it didn't start](decisions/2026-12-07-run-dev-ignores-stale-test-containers.md)
 - [2026-12-07 — Doc comments on new functions, linked to their requirement](decisions/2026-12-07-doc-comments-trace-requirements.md)
 - [2026-12-07 — Claude Code config follow-ups: one source per rule, business rules on demand, sharper BDD gate](decisions/2026-12-07-claude-config-followups.md)

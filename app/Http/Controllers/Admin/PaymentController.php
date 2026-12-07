@@ -116,6 +116,15 @@ class PaymentController extends Controller
         return back()->with('success', $message);
     }
 
+    /**
+     * Verifies a payment and updates the booking's payment status; a fully paid booking becomes Confirmed.
+     *
+     * - Past events never change status from a payment, only their payment status.
+     * - Past events send the client no payment email.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     * @see CLAUDE.md Domain rules
+     */
     protected function verifyPayment(Payment $payment, bool $fastTransaction = false): string
     {
         $payment->update([
@@ -127,7 +136,11 @@ class PaymentController extends Controller
         $booking = $payment->booking;
         $totalPaid = $booking->payments()->where('status', 'verified')->sum('amount');
 
-        if ($totalPaid >= $booking->total_amount) {
+        if ($booking->isPastEntry()) {
+            // Past events keep their status (Completed or awaiting approval); payments only move payment_status.
+            // docs/decisions/2026-12-07-encode-past-events.md
+            $booking->update(['payment_status' => $totalPaid >= $booking->total_amount ? 'paid' : 'partial']);
+        } elseif ($totalPaid >= $booking->total_amount) {
             $booking->update([
                 'payment_status' => 'paid',
                 'status' => 'confirmed',
@@ -139,12 +152,18 @@ class PaymentController extends Controller
         $payment->load(['booking.venue', 'booking.package']);
 
         try {
-            // Client email is optional; skip when the booking has none.
-            if ($payment->booking->hasClientEmail()) {
+            // Client email is optional; skip when the booking has none. Past events send no emails.
+            if ($payment->booking->hasClientEmail() && ! $booking->isPastEntry()) {
                 Mail::to($payment->booking->client_email)->send(new PaymentStatusNotification($payment, 'verified'));
             }
         } catch (\Exception $e) {
             \Log::error('Failed to send payment verified email: '.$e->getMessage());
+        }
+
+        if ($booking->isPastEntry()) {
+            return $totalPaid >= $booking->total_amount
+                ? 'Payment verified! The past event is now fully paid.'
+                : 'Payment verified! The past event is partially paid.';
         }
 
         if ($fastTransaction && $totalPaid >= $booking->total_amount) {
@@ -156,6 +175,14 @@ class PaymentController extends Controller
             : 'Payment verified! Booking remains pending until full payment is received.';
     }
 
+    /**
+     * Rejects a payment with staff notes and emails the client the reason.
+     *
+     * - Past events send the client no payment email.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     * @see CLAUDE.md Domain rules
+     */
     public function reject(Request $request, Payment $payment)
     {
         $request->validate([
@@ -174,12 +201,16 @@ class PaymentController extends Controller
 
         // Send email notification to client
         try {
-            // Client email is optional; skip when the booking has none.
-            if ($payment->booking->hasClientEmail()) {
+            // Client email is optional; skip when the booking has none. Past events send no emails.
+            if ($payment->booking->hasClientEmail() && ! $payment->booking->isPastEntry()) {
                 Mail::to($payment->booking->client_email)->send(new PaymentStatusNotification($payment, 'rejected'));
             }
         } catch (\Exception $e) {
             \Log::error('Failed to send payment rejected email: '.$e->getMessage());
+        }
+
+        if ($payment->booking->isPastEntry()) {
+            return back()->with('success', 'Payment rejected. No email is sent for a past event.');
         }
 
         return back()->with('success', 'Payment rejected! Email notification sent to client.');

@@ -1261,8 +1261,25 @@
             updateSectionText();
         });
         
-        // Form submission validation for past dates
+        /**
+         * Checks the booking date before saving.
+         * Normal mode blocks past dates. Past-event mode asks the encoder to confirm:
+         * an admin's entry is approved at once under their name; a staff entry goes to an admin for approval.
+         *
+         * @see docs/decisions/2026-12-07-encode-past-events.md
+         */
         document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            if (this.dataset.pastEntry === '1') {
+                const message = this.dataset.encoderAdmin === '1'
+                    ? 'Record this past event as Completed and approve it under your name (' + this.dataset.encoderName + ')?'
+                    : 'Send this past event to an admin for approval? It is saved under your name (' + this.dataset.encoderName + ').';
+                if (!confirm(message)) {
+                    e.preventDefault();
+                    return false;
+                }
+                return; // the server checks the event ended before today
+            }
+
             const bookingDateInput = document.getElementById('booking_date');
             const selectedDate = new Date(bookingDateInput.value);
             const today = new Date();

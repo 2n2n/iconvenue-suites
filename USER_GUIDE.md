@@ -71,6 +71,26 @@ Shows a quick overview of bookings, revenue, and recent activity.
 - A unique **booking reference** is generated automatically
 - Client may receive a booking confirmation email
 
+### Encode a past event
+
+Use this to record an event or stay that **already ended** but was never entered, for example a walk-in or a booking taken offline.
+
+**Path:** New Booking → click a **past date** on the calendar (a day the venue or suite was free)
+
+1. Read the warning: staff entries need admin approval, admin entries are recorded as Completed under your name. Click **Continue**, or **Cancel** to go back.
+2. Fill in the form as for a normal booking. The date must be **before today**, and a suite stay must have **ended before today**. A stay that is still running should be booked from today instead.
+3. Prices use the current rates. If the client paid a different amount, apply a **discount** with the reason.
+4. Click **Create Booking** and confirm the prompt.
+
+**What happens next:**
+
+- **Staff:** the entry is saved under your name as **Pending – awaiting admin approval**. An admin then approves or rejects it.
+- **Admin:** the entry is recorded as **Completed** and approved under your name straight away.
+- Past events send **no emails** to the client, including payment emails, and do **not** use add-on stock.
+- Two bookings can't overlap, so the same event can't be encoded twice.
+- You can still record payments on a past event. They update the payment status only.
+- Only admins can edit a past event.
+
 ### Manage bookings
 
 **Path:** Bookings
@@ -141,6 +161,15 @@ Staff can toggle **availability** (active/inactive) for venues, suites, and pack
 ## Part 3 — Admin Flow (Additional Features)
 
 Admins have access to everything staff has, plus:
+
+### Approve or reject past events
+
+**Path:** Dashboard alert, or Bookings → **Awaiting approval** tab
+
+- Open the booking. The panel at the top shows who encoded it and when.
+- **Approve**: the booking becomes **Completed**, approved under your name.
+- **Reject**: enter a reason. The booking is removed from the records, and the reason and your name are kept in the log.
+- **Edit a past event**: admins can correct any past event. Every change is listed in the booking's **Change history** with who made it, when, and each field's old and new value. Encoding, approval and rejection appear in the same history.
 
 ### Venues & suites
 

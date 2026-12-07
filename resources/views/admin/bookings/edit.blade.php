@@ -3,8 +3,16 @@
 @section('page-title', 'Edit Booking')
 
 @section('main-content')
+@php $isPastEntry = $booking->isPastEntry(); @endphp
+@if($isPastEntry)
+{{-- Past events: admin-only edit, every change logged (docs/decisions/2026-12-07-encode-past-events.md) --}}
+<div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4 text-sm text-amber-800" dusk="past-entry-edit-note">
+    <i class="fas fa-history mr-2"></i>
+    <strong>Past event.</strong> The date must stay before today. Changes are logged under your name ({{ auth()->user()->name }}).
+</div>
+@endif
 <div class="bg-white rounded-lg shadow p-6">
-    <form action="{{ route('admin.bookings.update', $booking) }}" method="POST" id="bookingEditForm">
+    <form action="{{ route('admin.bookings.update', $booking) }}" method="POST" id="bookingEditForm" data-past-entry="{{ $isPastEntry ? '1' : '0' }}">
         @csrf
         @method('PUT')
         
@@ -66,6 +74,14 @@
                 <p class="text-sm text-gray-500 mt-1">Choose an event package or use standard venue rental pricing</p>
             </div>
 
+            @if($isPastEntry)
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Status</label>
+                <p class="px-4 py-2 bg-gray-50 border rounded-lg text-gray-700" dusk="booking-status-readonly">
+                    {{ ucfirst($booking->status) }}{{ $booking->isAwaitingApproval() ? ' (awaiting admin approval)' : '' }}
+                </p>
+            </div>
+            @else
             <div>
                 <label class="block text-gray-700 font-semibold mb-2">Status *</label>
                 @php $currentStatus = old('status', $booking->status); @endphp
@@ -77,10 +93,11 @@
                     <option value="completed" {{ $currentStatus == 'completed' ? 'selected' : '' }}>Completed</option>
                 </select>
             </div>
+            @endif
 
             <div>
                 <label class="block text-gray-700 font-semibold mb-2">Client Name *</label>
-                <input type="text" name="client_name" value="{{ old('client_name', $booking->client_name) }}" required 
+                <input type="text" name="client_name" value="{{ old('client_name', $booking->client_name) }}" required dusk="client-name"
                     class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
             </div>
 
@@ -100,7 +117,8 @@
 
             <div>
                 <label class="block text-gray-700 font-semibold mb-2">Booking Date *</label>
-                <input type="date" name="booking_date" id="booking_date" value="{{ old('booking_date', $booking->booking_date->format('Y-m-d')) }}" required min="{{ date('Y-m-d') }}"
+                <input type="date" name="booking_date" id="booking_date" value="{{ old('booking_date', $booking->booking_date->format('Y-m-d')) }}" required
+                    @if($isPastEntry) max="{{ now()->subDay()->format('Y-m-d') }}" @else min="{{ date('Y-m-d') }}" @endif
                     class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
             </div>
 
@@ -436,8 +454,15 @@
             updateFieldsBasedOnVenue();
             updateTabAppearance();
 
-            // Form submit validation
+            /**
+             * Blocks saving a normal booking with a past date; a past event must instead stay before today.
+             *
+             * @see docs/decisions/2026-12-07-encode-past-events.md
+             */
             document.getElementById('bookingEditForm').addEventListener('submit', function(e) {
+                if (this.dataset.pastEntry === '1') {
+                    return; // the server checks that a past event stays in the past
+                }
                 const dateInput = document.getElementById('booking_date');
                 const selected  = new Date(dateInput.value);
                 const today     = new Date(); today.setHours(0,0,0,0);

@@ -1,7 +1,7 @@
 # Business Rules — Icon Venue & Suites Booking System
 
 Living document for the project. High-level business process and business rules only.
-Last updated: 2026-11-06
+Last updated: 2026-12-07
 
 Maintained through the `/product-review` command (see `.claude/commands/product-review.md`).
 
@@ -16,7 +16,7 @@ Users:
 
 - **Client** — contacts the business (phone, email, social) to ask about availability and price. Clients have no access to the app and do not create bookings themselves. *(The public website, where clients used to browse venues and suites, is turned off since 2026-11-18.)*
 - **Staff** — creates and manages bookings, records payments, manages clients, toggles availability.
-- **Admin** — everything staff can do, plus venues/suites, packages, add-ons, staff accounts, settings, reports, homepage carousel.
+- **Admin** — everything staff can do, plus venues/suites, packages, add-ons, staff accounts, settings, reports, homepage carousel, approving/rejecting past events encoded by staff, and editing past events.
 
 ## Core business process
 
@@ -27,6 +27,15 @@ Users:
 5. When verified payments cover the total → booking becomes **Confirmed**, payment **Paid**. Partial coverage → payment **Partial**.
 6. After the stay/event ends → booking becomes **Completed** (currently automatic, or manually by staff). *Approved change: staff-only completion — see "Approved rules" below.*
 7. Booking may be **Cancelled** at any time; tracked add-on stock is returned.
+
+### Past events (encoded after the fact)
+
+- Staff and admin can record an event that already ended (venue date before today; suite stay ended before today) by clicking a free past date on the booking calendar; a warning explains what happens before the form opens. A stay still running must be booked from today instead.
+- A past event encoded by **staff** waits for **admin approval** (Pending). An admin approves it → **Completed**, or rejects it with a reason → removed from the records (the reason and reviewer are kept).
+- A past event encoded by an **admin** is confirmed in a prompt and becomes **Completed** and approved immediately, under that admin's name.
+- Past events send no client emails (not at encoding, cancelling, or payment verification or rejection) and take no add-on stock; prices use current rates (adjust with a discount). They still block the dates, so the same event can't be encoded twice.
+- Payments on a past event update the payment status only, never the booking status.
+- Only admins can edit a past event; every change records who made it and each field's old and new value. Encoding, approval and rejection are logged the same way and shown on the booking.
 
 Clients receive email on booking creation, status changes, payment status changes, and a reminder the day before. The client email is optional: staff may leave it empty (e.g. walk-ins), and then the client receives no emails; such clients are identified by phone.
 
@@ -141,3 +150,4 @@ Extensions, check-out and overstay (staff and admin, no approval step):
 - 2026-11-18 — Only admins can update client details (name, email, phone); staff can view clients. Security fix: the update route was reachable by staff. See `docs/decisions/2026-11-18-admin-only-client-update.md`.
 - 2026-11-18 — Login lockout counts failed sign-ins only (5 per minute per email); successful sign-ins never lock an account out. See `docs/decisions/2026-11-18-login-throttle-counts-failures-only.md`.
 - 2026-11-18 — Public website turned off for now: the home page is the staff sign-in, and guests have no way to browse, check availability or send a booking request. See `docs/decisions/2026-11-18-disable-public-website.md`.
+- 2026-12-07 — Past events can be encoded: staff entries need admin approval (approve → Completed, reject → soft-deleted with reason); admin entries are auto-approved after a prompt; no emails or stock; only admins edit past events, and every action and edit is logged with who and what. See `docs/decisions/2026-12-07-encode-past-events.md`.

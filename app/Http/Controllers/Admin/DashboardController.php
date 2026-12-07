@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Venue;
 use App\Models\Booking;
-use App\Models\User;
 use App\Models\Payment;
+use App\Models\User;
+use App\Models\Venue;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
@@ -19,9 +19,11 @@ class DashboardController extends Controller
             'total_bookings' => Booking::count(),
             'pending_bookings' => Booking::where('status', 'pending')->count(),
             'confirmed_bookings' => Booking::where('status', 'confirmed')->count(),
-            'total_staff' => User::whereHas('role', fn($q) => $q->where('name', 'staff'))->count(),
+            'total_staff' => User::whereHas('role', fn ($q) => $q->where('name', 'staff'))->count(),
             'pending_payments' => Payment::where('status', 'pending')->count(),
-            'total_revenue' => Payment::where('status', 'verified')->sum('amount')
+            'total_revenue' => Payment::where('status', 'verified')->sum('amount'),
+            // Past events encoded by staff, waiting for an admin (docs/decisions/2026-12-07-encode-past-events.md)
+            'awaiting_approval' => auth()->user()->isAdmin() ? Booking::awaitingApproval()->count() : 0,
         ];
 
         $recentBookings = Booking::with(['venue', 'staff'])

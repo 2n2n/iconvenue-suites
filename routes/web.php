@@ -63,6 +63,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     // Admin Only Routes
     Route::middleware([\App\Http\Middleware\AdminMiddleware::class])->group(function () {
+        // Past-event review (docs/decisions/2026-12-07-encode-past-events.md)
+        Route::patch('bookings/{booking}/approve-past', [\App\Http\Controllers\Admin\PastBookingApprovalController::class, 'approve'])->name('bookings.approve-past');
+        Route::patch('bookings/{booking}/reject-past', [\App\Http\Controllers\Admin\PastBookingApprovalController::class, 'reject'])->name('bookings.reject-past');
+
         // Client details (admin only; staff can list and view clients)
         Route::put('clients/{email}', [ClientController::class, 'update'])->name('clients.update');
 

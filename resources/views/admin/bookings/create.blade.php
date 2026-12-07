@@ -3,6 +3,7 @@
 @section('page-title', 'Create Booking')
 
 @section('main-content')
+@php $isPastEntry = $isPastEntry ?? false; @endphp
 <div class="booking-form-container">
     <!-- Header Section -->
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
@@ -11,8 +12,8 @@
                 <a href="{{ route('admin.bookings.create') }}" class="inline-flex items-center text-sm text-purple-600 hover:text-purple-800 font-medium mb-2">
                     <i class="fas fa-arrow-left mr-2"></i>Back to Calendar
                 </a>
-                <h1 class="text-2xl font-bold text-gray-900">Create New Booking</h1>
-                <p class="text-gray-600 mt-1">Fill in the details below to create a new venue or suite booking</p>
+                <h1 class="text-2xl font-bold text-gray-900">{{ $isPastEntry ? 'Encode Past Event' : 'Create New Booking' }}</h1>
+                <p class="text-gray-600 mt-1">{{ $isPastEntry ? 'Record a venue event or suite stay that has already ended' : 'Fill in the details below to create a new venue or suite booking' }}</p>
             </div>
             <div class="flex items-center space-x-3">
                 <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
@@ -22,8 +23,27 @@
         </div>
     </div>
 
-    <form action="{{ route('admin.bookings.store') }}" method="POST" class="space-y-6" id="bookingForm">
+    @if($isPastEntry)
+    {{-- Past-event mode (docs/decisions/2026-12-07-encode-past-events.md) --}}
+    <div class="bg-amber-50 border border-amber-300 rounded-lg p-4 mb-6 text-amber-900" dusk="past-entry-banner">
+        <p class="font-semibold"><i class="fas fa-history mr-2"></i>Past event</p>
+        @if(auth()->user()->isAdmin())
+        <p class="text-sm mt-1">This event will be recorded as <strong>Completed</strong> and approved under your name ({{ auth()->user()->name }}). No emails are sent and no add-on stock is used.</p>
+        @else
+        <p class="text-sm mt-1">This entry <strong>needs admin approval</strong>. It is saved under your name ({{ auth()->user()->name }}) and stays Pending until an admin approves it. No emails are sent and no add-on stock is used.</p>
+        @endif
+        <p class="text-sm mt-1">The event must have ended before today. Prices use the current rates; use a discount to match what the client actually paid.</p>
+    </div>
+    @endif
+
+    <form action="{{ route('admin.bookings.store') }}" method="POST" class="space-y-6" id="bookingForm"
+          data-past-entry="{{ $isPastEntry ? '1' : '0' }}"
+          data-encoder-admin="{{ auth()->user()->isAdmin() ? '1' : '0' }}"
+          data-encoder-name="{{ auth()->user()->name }}">
         @csrf
+        @if($isPastEntry)
+        <input type="hidden" name="is_past_entry" value="1">
+        @endif
         
         <!-- Venue Selection Section -->
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
@@ -62,7 +82,7 @@
                     </div>
 
                     <!-- Venue Dropdown -->
-                    <select name="venue_id" id="venue_id" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-600 transition-colors">
+                    <select name="venue_id" id="venue_id" required dusk="venue-select" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-600 transition-colors">
                         <option value="" id="dropdownPlaceholder">Choose venue and suites</option>
                         @foreach($venues as $venue)
                         <option value="{{ $venue->id }}" 
@@ -250,7 +270,8 @@
             <div class="grid md:grid-cols-2 gap-6">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">Booking Date *</label>
-                    <input type="date" name="booking_date" id="booking_date" value="{{ old('booking_date', request('booking_date')) }}" required min="{{ date('Y-m-d') }}"
+                    <input type="date" name="booking_date" id="booking_date" value="{{ old('booking_date', request('booking_date')) }}" required dusk="booking-date"
+                        @if($isPastEntry) max="{{ now()->subDay()->format('Y-m-d') }}" @else min="{{ date('Y-m-d') }}" @endif
                         class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors">
                 </div>
 

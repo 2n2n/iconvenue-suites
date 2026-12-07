@@ -24,10 +24,17 @@
         
         <!-- Status Filters -->
         <div class="flex space-x-2">
-            <a href="{{ route('admin.bookings.index') }}" class="px-4 py-2 rounded-lg {{ !request('status') ? 'bg-purple-600 text-white' : 'bg-gray-200' }}">All</a>
+            <a href="{{ route('admin.bookings.index') }}" class="px-4 py-2 rounded-lg {{ !request('status') && !request('approval') ? 'bg-purple-600 text-white' : 'bg-gray-200' }}">All</a>
             <a href="{{ route('admin.bookings.index', ['status' => 'confirmed']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'confirmed' ? 'bg-green-600 text-white' : 'bg-gray-200' }}">Confirmed</a>
             <a href="{{ route('admin.bookings.index', ['status' => 'completed']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'completed' ? 'bg-purple-600 text-white' : 'bg-gray-200' }}">Done</a>
             <a href="{{ route('admin.bookings.index', ['status' => 'cancelled']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'cancelled' ? 'bg-red-600 text-white' : 'bg-gray-200' }}">Cancelled</a>
+            @if(auth()->user()->isAdmin())
+            {{-- Past events encoded by staff (docs/decisions/2026-12-07-encode-past-events.md) --}}
+            <a href="{{ route('admin.bookings.index', ['approval' => 'pending']) }}" dusk="awaiting-approval-tab"
+               class="px-4 py-2 rounded-lg {{ request('approval') == 'pending' ? 'bg-amber-500 text-white' : 'bg-gray-200' }}">
+                Awaiting approval ({{ $awaitingApprovalCount }})
+            </a>
+            @endif
         </div>
     </div>
 </div>
@@ -85,6 +92,11 @@
                         @endif">
                         {{ ucfirst($booking->status) }}
                     </span>
+                    @if($booking->isAwaitingApproval())
+                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800" dusk="past-entry-badge-{{ $booking->id }}"><i class="fas fa-history mr-1"></i>Past event – awaiting approval</span></div>
+                    @elseif($booking->isPastEntry())
+                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700" dusk="past-entry-badge-{{ $booking->id }}"><i class="fas fa-history mr-1"></i>Past event</span></div>
+                    @endif
                 </td>
                 <td class="px-6 py-4">
                     <span class="px-3 py-1 rounded-full text-xs font-semibold
@@ -104,15 +116,17 @@
                             <i class="fas fa-eye mr-1"></i>View
                         </a>
                         
-                        <!-- Edit Button -->
+                        <!-- Edit Button (past events: admins only) -->
+                        @if(! $booking->isPastEntry() || auth()->user()->isAdmin())
                         <a href="{{ route('admin.bookings.edit', $booking) }}" 
                            class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-gray-600 to-gray-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="Edit Booking">
                             <i class="fas fa-edit mr-1"></i>Edit
                         </a>
+                        @endif
                         
                         <!-- Status Action Buttons -->
-                        @if($booking->status == 'confirmed')
+                        @if($booking->status == 'confirmed' && ! $booking->isPastEntry())
                         <form action="{{ route('admin.bookings.complete', $booking) }}" method="POST" class="inline">
                             @csrf
                             @method('PATCH')
