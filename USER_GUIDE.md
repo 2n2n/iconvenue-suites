@@ -231,6 +231,22 @@ One screen with every suite (rows) and its **Regular** rate plus one column per 
 - **By Booking Platform**: bookings, booked total and verified revenue per rate source (Regular, Agoda, Booking.com, …)
 - **Export to Excel** (CSV) — includes booking details, amounts, **rate / platform**, rate per night, platform reference, payment methods, and **reference numbers**
 
+### Activity Log
+
+**Path:** Activity Log (admins only; staff don't see the link and are refused if they open the page)
+
+- Shows **every change and every sign-in**: bookings, payments, clients, rates, venues and suites, add-ons, staff accounts, settings, carousel, report exports, and the scheduler's automatic changes. Viewing a page is not logged.
+- Each line shows **when**, **who** (or *System* for automatic changes, *Unknown* for a failed sign-in), **what they did**, and **which record**.
+- **Click a line** to see each field's old → new value, plus the IP address and device.
+- **Coloured dots:**
+  - red (**critical**): deletions, failed sign-ins, staff access changes;
+  - amber (**notice**): status, rate and setting changes;
+  - grey (**info**): everything else.
+- **Filter** by search (booking reference, client, user or email), who, severity, date range and module.
+  - **Failed sign-ins (24h) → Show them** lists recent failed attempts.
+- **Export CSV** downloads the entries that match the current filters.
+- Entries are kept for **at least 2 years**.
+
 ---
 
 ## Booking & Payment Status Reference

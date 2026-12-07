@@ -2,11 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Venue extends Model
 {
+    use RecordsActivity;
+
+    /** Activity Log module (docs/decisions/2026-12-07-activity-log.md). */
+    protected string $activityLogName = 'venues';
+
     protected $table = 'venues_and_suites';
 
     protected $fillable = [

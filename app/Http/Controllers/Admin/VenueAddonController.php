@@ -33,16 +33,16 @@ class VenueAddonController extends Controller
 
         // Search
         if ($request->search) {
-            $query->where(function($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('description', 'like', '%' . $request->search . '%');
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%'.$request->search.'%')
+                    ->orWhere('description', 'like', '%'.$request->search.'%');
             });
         }
 
         $addons = $query->orderBy('category')->orderBy('sort_order')->paginate(15);
-        
+
         $categories = VenueAddon::distinct()->pluck('category')->filter()->sort();
-        
+
         return view('admin.addons.index', compact('addons', 'categories'));
     }
 
@@ -52,6 +52,7 @@ class VenueAddonController extends Controller
     public function create()
     {
         $categories = VenueAddon::distinct()->pluck('category')->filter()->sort();
+
         return view('admin.addons.create', compact('categories'));
     }
 
@@ -70,7 +71,7 @@ class VenueAddonController extends Controller
             'track_stock' => 'boolean',
             'stock_quantity' => 'nullable|integer|min:0',
             'low_stock_threshold' => 'nullable|integer|min:0',
-            'notes' => 'nullable|string'
+            'notes' => 'nullable|string',
         ]);
 
         $validated['is_active'] = $request->has('is_active');
@@ -97,6 +98,7 @@ class VenueAddonController extends Controller
     public function edit(VenueAddon $addon)
     {
         $categories = VenueAddon::distinct()->pluck('category')->filter()->sort();
+
         return view('admin.addons.edit', compact('addon', 'categories'));
     }
 
@@ -115,7 +117,7 @@ class VenueAddonController extends Controller
             'track_stock' => 'boolean',
             'stock_quantity' => 'nullable|integer|min:0',
             'low_stock_threshold' => 'nullable|integer|min:0',
-            'notes' => 'nullable|string'
+            'notes' => 'nullable|string',
         ]);
 
         $validated['is_active'] = $request->has('is_active');
@@ -144,21 +146,24 @@ class VenueAddonController extends Controller
      */
     public function toggleActive(VenueAddon $addon)
     {
-        $addon->update(['is_active' => !$addon->is_active]);
-        
+        $addon->update(['is_active' => ! $addon->is_active]);
+
         $status = $addon->is_active ? 'activated' : 'deactivated';
+
         return back()->with('success', "Add-on {$status} successfully!");
     }
 
     /**
-     * Bulk actions
+     * Admin activates, deactivates or deletes several add-ons at once; one Activity Log entry names them.
+     *
+     * @see docs/decisions/2026-12-07-activity-log.md
      */
     public function bulkAction(Request $request)
     {
         $request->validate([
             'action' => 'required|in:activate,deactivate,delete',
             'selected_addons' => 'required|array',
-            'selected_addons.*' => 'exists:venue_addons,id'
+            'selected_addons.*' => 'exists:venue_addons,id',
         ]);
 
         $addons = VenueAddon::whereIn('id', $request->selected_addons);
@@ -177,6 +182,11 @@ class VenueAddonController extends Controller
                 $message = 'Selected add-ons deleted successfully!';
                 break;
         }
+
+        // Bulk query writes skip model events, so log them here (docs/decisions/2026-12-07-activity-log.md)
+        activity('addons')->event('bulk_'.$request->action)->withProperties([
+            'addon_ids' => array_map('intval', $request->selected_addons),
+        ])->log($request->action.'d '.count($request->selected_addons).' add-on(s)');
 
         return back()->with('success', $message);
     }

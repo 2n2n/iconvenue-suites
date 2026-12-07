@@ -14,6 +14,12 @@ class SendBookingReminders extends Command
 
     protected $description = 'Send reminder emails to clients 24 hours before their booking';
 
+    /**
+     * Emails tomorrow's confirmed clients a reminder; each run adds one summary line to the Activity Log.
+     *
+     * @see CLAUDE.md Domain rules
+     * @see docs/decisions/2026-12-07-activity-log.md
+     */
     public function handle()
     {
         // Get tomorrow's date
@@ -59,6 +65,13 @@ class SendBookingReminders extends Command
                 \Log::error("Failed to send booking reminder for booking {$booking->id}: ".$e->getMessage());
             }
         }
+
+        // One summary line per run; reminder_sent_at itself is not logged (docs/decisions/2026-12-07-activity-log.md)
+        activity('system')->event('reminders_sent')->withProperties([
+            'sent' => $successCount,
+            'failed' => $failureCount,
+            'event_date' => $tomorrow->toDateString(),
+        ])->log("sent {$successCount} reminder email(s)");
 
         $this->info("\n📊 Summary:");
         $this->info("✅ Successfully sent: {$successCount}");

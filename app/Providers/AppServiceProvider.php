@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Spatie\Activitylog\Models\Activity;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,6 +36,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         $this->configureLoginRateLimit();
+        $this->stampActivityWithRequest();
     }
 
     /**
@@ -61,6 +63,27 @@ class AppServiceProvider extends ServiceProvider
                         ->withInput($request->only('email'))
                         ->withHeaders($headers);
                 });
+        });
+    }
+
+    /**
+     * Adds the IP address and device (user agent) to every Activity Log entry made during a web request.
+     * Entries from the scheduler and other console commands carry neither.
+     *
+     * @see docs/decisions/2026-12-07-activity-log.md
+     */
+    private function stampActivityWithRequest(): void
+    {
+        Activity::creating(function (Activity $activity): void {
+            if ($this->app->runningInConsole() && ! $this->app->runningUnitTests()) {
+                return;
+            }
+
+            $request = request();
+            $activity->properties = $activity->properties->merge([
+                'ip' => $request->ip(),
+                'user_agent' => mb_substr((string) $request->userAgent(), 0, 255),
+            ]);
         });
     }
 }
