@@ -85,7 +85,7 @@
         <div class="grid md:grid-cols-2 gap-6">
             <div>
                 <label class="block text-gray-700 font-semibold mb-2">Amount *</label>
-                <input type="number" name="amount" id="paymentAmount" value="{{ old('amount', old('payment_type', 'full') === 'partial' ? '' : number_format($balance, 2, '.', '')) }}" required min="0.01" max="{{ number_format($balance, 2, '.', '') }}" step="0.01"
+                <input type="number" name="amount" id="paymentAmount" dusk="payment-amount" value="{{ old('amount', old('payment_type', 'full') === 'partial' ? '' : number_format($balance, 2, '.', '')) }}" required min="0.01" max="{{ number_format($balance, 2, '.', '') }}" step="0.01"
                     class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
                     placeholder="0.00">
                 @error('amount')
@@ -96,7 +96,7 @@
 
             <div>
                 <label class="block text-gray-700 font-semibold mb-2">Payment Method</label>
-                <select name="payment_method" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                <select name="payment_method" dusk="payment-method" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
                     <option value="">Select Method</option>
                     <option value="Cash" {{ old('payment_method') === 'Cash' ? 'selected' : '' }}>Cash</option>
                     <option value="Bank Transfer" {{ old('payment_method') === 'Bank Transfer' ? 'selected' : '' }}>Bank Transfer</option>
@@ -139,7 +139,7 @@
         </div>
 
         <div class="mt-8 flex space-x-4">
-            <button type="submit" id="submitPaymentBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+            <button type="submit" id="submitPaymentBtn" dusk="payment-submit" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
                 <i class="fas fa-bolt mr-2"></i>Record Full Payment
             </button>
             <a href="{{ route('admin.bookings.show', $booking) }}" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">

@@ -1,6 +1,6 @@
 # 2026-12-07 — Encode past events (staff entries need admin approval)
 
-**Status:** Approved
+**Status:** Implemented
 
 ## Context
 Some events have already happened by the time anyone records them, for example walk-ins or bookings taken offline.
@@ -139,9 +139,22 @@ changed what.
   - `tests/Feature/Booking/PastEntryServiceTest.php`
   - `tests/Browser/features/bookings/encode-past-events.feature`
   - `tests/Browser/Bookings/EncodePastEventsTest.php`
+  - `tests/Browser/Dashboard/SeePastEventsAwaitingApprovalTest.php`, `tests/Browser/Payment/VerifyPaymentOnPastEventTest.php`
 
 ## Open questions
 None.
 
 ## Deviations from plan
-To be filled in when implementation finishes.
+- **Entry point:** the "Encode past event" button was built first, then replaced, at the user's request, by clickable
+  past dates on the calendar with a warning modal (see *How to get to the form*).
+- **Change history bug:** `BookingChangeLog` has a `changes` column, which clashes with Eloquent's protected
+  `$changes` property. The model reads it with `getAttribute('changes')`.
+- **Extra guards found while building:**
+  - Cancelling a past event returns no add-on stock and sends no email.
+  - Verifying a payment updates only the payment status.
+- **Extra BDD scenarios:**
+  - Admin opens the dashboard to review past events awaiting approval
+  - Staff opens the dashboard to leave approvals to the admins
+  - Staff verifies a full payment on a past event to keep it completed
+- **Open product question:** verifying a payment on a past event still emails the client
+  (`PaymentController::verifyPayment`). The "no emails" decision covered encoding only.

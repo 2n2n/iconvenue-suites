@@ -202,7 +202,7 @@
 <!-- Toast Notifications Container -->
 <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-3" style="max-width: 400px;">
     @if(session('success'))
-    <div class="toast-notification bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-500 ease-out"
+    <div dusk="toast-success" class="toast-notification bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-500 ease-out"
          x-data="{ show: true }"
          x-show="show"
          x-init="setTimeout(() => show = false, 5000)"
@@ -252,7 +252,7 @@
     @endif
 
     @if($errors->any())
-    <div class="toast-notification bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-500 ease-out"
+    <div dusk="toast-errors" class="toast-notification bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-500 ease-out"
          x-data="{ show: true }"
          x-show="show"
          x-init="setTimeout(() => show = false, 5000)"
