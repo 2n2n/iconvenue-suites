@@ -45,6 +45,13 @@
                         danger: 'rgb(var(--danger) / <alpha-value>)',
                         info: 'rgb(var(--info) / <alpha-value>)',
                     },
+                    // A bare `border` / `divide-y` uses the gold hairline instead of Tailwind's light gray.
+                    borderColor: {
+                        DEFAULT: 'rgb(var(--accent) / 0.18)',
+                    },
+                    divideColor: {
+                        DEFAULT: 'rgb(var(--accent) / 0.18)',
+                    },
                     fontFamily: {
                         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
                     },
@@ -162,55 +169,21 @@ table, .tabular-nums, .font-mono, input[type="number"] { font-variant-numeric: t
 /* Heroicons rendered by blade-heroicons */
 svg[class*="size-"], svg.hi { flex-shrink: 0; stroke-width: 1.5; }
 
-/* ── Legacy helper classes (flattened, now token-driven) ─────────────────── */
-.gradient-bg { background: rgb(var(--surface)); border-bottom: 1px solid rgb(var(--accent) / 0.18); }
-.gradient-bg-alt { background: rgb(var(--accent)); }
-.card-hover { transition: border-color .15s ease, background-color .15s ease; }
-.card-hover:hover { border-color: rgb(var(--accent) / 0.45) !important; }
+/* ── Small helpers still used by views ─────────────────────────────────── */
 .fade-in { animation: fadeIn .2s ease-out; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.slide-in { animation: none; }
 .badge {
     display: inline-flex; align-items: center; height: 20px; padding: 0 6px;
     border-radius: 4px; font-size: 11px; font-weight: 500; line-height: 1;
 }
-.glass-effect { background: rgb(var(--surface) / 0.9); border: 1px solid rgb(var(--accent) / 0.18); }
-.shadow-glow { box-shadow: none; }
-.gold-card {
-    background: rgb(var(--surface));
-    border: 1px solid rgb(var(--accent) / 0.18);
-    border-radius: 8px;
-    position: relative;
-    overflow: hidden;
-}
 
-/* ── Legacy Tailwind repaint (pages not yet migrated to tokens; shrinks in Phase 3) ── */
-.bg-white {
-    background: rgb(var(--surface)) !important;
-    border: 1px solid rgb(var(--accent) / 0.18) !important;
-    color: rgb(var(--fg)) !important;
-}
-.bg-gray-50  { background: rgb(var(--canvas) / 0.5) !important; }
-.bg-gray-100 { background: rgb(var(--canvas) / 0.7) !important; }
-.bg-gray-200 { background: rgb(var(--surface-raised) / 0.7) !important; }
-
-.text-gray-900 { color: rgb(var(--fg)) !important; }
-.text-gray-800 { color: rgb(var(--fg)) !important; }
-.text-gray-700 { color: rgb(232 213 168) !important; }
-.text-gray-600 { color: rgb(var(--fg-muted)) !important; }
-.text-gray-500 { color: rgb(var(--fg-muted)) !important; }
-.text-gray-400 { color: rgb(var(--fg-subtle)) !important; }
-
-.border-gray-200, .border-gray-300 { border-color: rgb(var(--accent) / 0.18) !important; }
-.border-gray-100 { border-color: rgb(var(--accent) / 0.10) !important; }
-.divide-gray-200 > * + *, .divide-gray-100 > * + * { border-color: rgb(var(--accent) / 0.12) !important; }
+/* ── Base element styles (tables, form controls, links) ──────────────────────
+   Views use token classes for color (docs/architecture.md "Frontend design system").
+   The legacy Tailwind repaint was removed in Phase 3: docs/decisions/2026-12-07-token-class-migration.md */
 
 /* Tables */
-tbody tr:hover { background: rgb(var(--accent) / 0.05) !important; }
-thead.bg-gray-50 { background: rgb(var(--surface-sunken)) !important; }
+tbody tr:hover { background: rgb(var(--accent) / 0.05); }
 th { font-size: 11px; font-weight: 500 !important; letter-spacing: 0.06em; }
-th.text-gray-500 { color: rgb(var(--fg-subtle)) !important; }
-td.text-gray-600 { color: rgb(var(--fg-muted)) !important; }
 th.px-6, td.px-6 { padding-left: 16px !important; padding-right: 16px !important; }
 th.py-3 { padding-top: 8px !important; padding-bottom: 8px !important; }
 td.py-4 { padding-top: 9px !important; padding-bottom: 9px !important; }
@@ -258,7 +231,6 @@ textarea:-webkit-autofill, select:-webkit-autofill {
     transition: background-color 9999s ease-out 0s;
 }
 label { opacity: 1 !important; }
-.form-hint, p.text-sm.text-gray-500, p.text-xs.text-gray-500 { color: rgb(var(--fg-muted)) !important; }
 
 input[type="file"] { color: rgb(var(--fg)) !important; }
 input[type="file"]::file-selector-button {
@@ -271,65 +243,6 @@ input[type="file"]::file-selector-button {
     font-weight: 500;
 }
 input[type="checkbox"], input[type="radio"] { accent-color: rgb(var(--accent)); }
-
-/* Tinted info boxes */
-.bg-blue-50    { background: rgb(59 130 246 / 0.14) !important; }
-.bg-indigo-50  { background: rgb(99 102 241 / 0.14) !important; }
-.bg-emerald-50, .bg-green-50 { background: rgb(16 185 129 / 0.14) !important; }
-.bg-purple-50  { background: rgb(var(--accent) / 0.10) !important; }
-.bg-orange-50  { background: rgb(249 115 22 / 0.14) !important; }
-.bg-yellow-50  { background: rgb(234 179 8 / 0.14) !important; }
-.bg-red-50     { background: rgb(239 68 68 / 0.14) !important; }
-
-.text-blue-800, .text-blue-900     { color: rgb(var(--info)) !important; }
-.text-indigo-800, .text-indigo-900 { color: rgb(165 180 252) !important; }
-.text-emerald-800, .text-emerald-900, .text-green-600, .text-green-700, .text-green-800 { color: rgb(var(--success)) !important; }
-.text-yellow-600, .text-yellow-800 { color: rgb(var(--warning)) !important; }
-.text-red-600, .text-red-800       { color: rgb(var(--danger)) !important; }
-
-.border-blue-200   { border-color: rgb(59 130 246 / 0.35) !important; }
-.border-indigo-200 { border-color: rgb(99 102 241 / 0.35) !important; }
-.border-emerald-200, .border-emerald-300, .border-green-200 { border-color: rgb(16 185 129 / 0.35) !important; }
-.border-purple-200, .border-purple-300 { border-color: rgb(var(--accent) / 0.35) !important; }
-
-/* Status badges */
-.bg-green-100  { background: rgb(16 185 129 / 0.14) !important; }
-.bg-yellow-100 { background: rgb(234 179 8 / 0.14) !important; }
-.bg-red-100    { background: rgb(239 68 68 / 0.14) !important; }
-.bg-blue-100   { background: rgb(59 130 246 / 0.16) !important; }
-.bg-purple-100 { background: rgb(var(--accent) / 0.14) !important; }
-.text-purple-800 { color: rgb(var(--accent-hover)) !important; }
-
-/* Primary actions: flat gold (was a gradient with glow) */
-button[type="submit"]:not(.btn-plain),
-a.bg-purple-600, .bg-purple-600,
-a.bg-blue-600, .bg-blue-600 {
-    background: rgb(var(--accent)) !important;
-    color: rgb(var(--on-accent)) !important;
-    border: 1px solid rgb(var(--accent-deep) / 0.6) !important;
-    font-weight: 500 !important;
-    box-shadow: none !important;
-    transform: none !important;
-}
-button[type="submit"]:not(.btn-plain):hover,
-a.bg-purple-600:hover, .bg-purple-600:hover,
-a.bg-blue-600:hover, .bg-blue-600:hover {
-    background: rgb(var(--accent-hover)) !important;
-}
-.bg-gray-300, .bg-gray-400 {
-    background: rgb(var(--surface-sunken)) !important;
-    color: rgb(var(--fg)) !important;
-    border: 1px solid rgb(var(--accent) / 0.4) !important;
-}
-
-.text-purple-600, .text-purple-700, .text-blue-600, .text-indigo-600 { color: rgb(var(--accent)) !important; }
-
-/* Gradient headings → solid gold text */
-.bg-clip-text.text-transparent {
-    background: none !important;
-    color: rgb(var(--fg)) !important;
-    -webkit-text-fill-color: rgb(var(--fg)) !important;
-}
 
 /* Links */
 a { color: rgb(var(--accent)); }

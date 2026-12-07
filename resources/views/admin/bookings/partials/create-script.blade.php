@@ -358,11 +358,11 @@
                     };
                     
                     // Update UI
-                    checkboxCustom.classList.add('bg-orange-600', 'border-orange-600');
+                    checkboxCustom.classList.add('bg-warning/15 border border-warning/30', 'border-warning');
                     checkboxCustom.querySelector('.hi').classList.remove('opacity-0');
                     checkboxCustom.querySelector('.hi').classList.add('opacity-100');
                     quantitySection.classList.add('expanded');
-                    addonItem.classList.add('ring-2', 'ring-orange-300', 'bg-orange-50');
+                    addonItem.classList.add('ring-2', 'ring-warning/40', 'bg-warning/10');
                     
                     // Set max quantity for input
                     quantityInput.setAttribute('max', trackStock ? stockQuantity : 99);
@@ -381,11 +381,11 @@
                     delete selectedAddons[addonId];
                     
                     // Update UI
-                    checkboxCustom.classList.remove('bg-orange-600', 'border-orange-600');
+                    checkboxCustom.classList.remove('bg-warning/15 border border-warning/30', 'border-warning');
                     checkboxCustom.querySelector('.hi').classList.remove('opacity-100');
                     checkboxCustom.querySelector('.hi').classList.add('opacity-0');
                     quantitySection.classList.remove('expanded');
-                    addonItem.classList.remove('ring-2', 'ring-orange-300', 'bg-orange-50');
+                    addonItem.classList.remove('ring-2', 'ring-warning/40', 'bg-warning/10');
                     
                     // Reset quantity controls
                     quantityInput.readOnly = false;
@@ -533,7 +533,7 @@
                     const subtotal = addon.price * addon.quantity;
                     addonsAmount += subtotal;
                     addonsList += `
-                        <div class="flex justify-between text-orange-700 bg-orange-100 p-2 rounded">
+                        <div class="flex justify-between text-warning bg-warning/10 p-2 rounded">
                             <span class="font-medium">${addon.name} (${addon.quantity}x)</span>
                             <span class="font-semibold">₱${subtotal.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
                         </div>
@@ -567,11 +567,11 @@
                     const dot = customRadio.querySelector('div');
                     
                     if (radio.checked) {
-                        customRadio.classList.add('border-red-600');
+                        customRadio.classList.add('border-danger');
                         dot.classList.remove('opacity-0');
                         dot.classList.add('opacity-100');
                     } else {
-                        customRadio.classList.remove('border-red-600');
+                        customRadio.classList.remove('border-danger');
                         dot.classList.remove('opacity-100');
                         dot.classList.add('opacity-0');
                     }
@@ -725,8 +725,8 @@
                     addonsAmount += subtotal;
                     addonsBreakdownHtml += `
                         <div class="flex justify-between items-center text-xs">
-                            <span class="text-purple-600">${addon.name} (${addon.quantity}x)</span>
-                            <span class="font-medium text-purple-700">₱${subtotal.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
+                            <span class="text-accent">${addon.name} (${addon.quantity}x)</span>
+                            <span class="font-medium text-accent">₱${subtotal.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
                         </div>
                     `;
                 });
@@ -769,9 +769,9 @@
                     // Add discount line to breakdown if applicable
                     if (currentDiscountAmount > 0) {
                         const discountBreakdownHtml = `
-                            <div class="flex justify-between items-center text-xs border-t border-purple-200 pt-2 mt-2">
-                                <span class="text-red-600">Discount Applied</span>
-                                <span class="font-medium text-red-700">-₱${currentDiscountAmount.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
+                            <div class="flex justify-between items-center text-xs border-t border-accent/30 pt-2 mt-2">
+                                <span class="text-danger">Discount Applied</span>
+                                <span class="font-medium text-danger">-₱${currentDiscountAmount.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
                             </div>
                         `;
                         
@@ -801,11 +801,11 @@
                     if (!customRadio || !dot) return;
 
                     if (isSelected) {
-                        customRadio.classList.add('border-purple-600');
+                        customRadio.classList.add('border-accent');
                         dot.classList.remove('opacity-0');
                         dot.classList.add('opacity-100');
                     } else {
-                        customRadio.classList.remove('border-purple-600');
+                        customRadio.classList.remove('border-accent');
                         dot.classList.remove('opacity-100');
                         dot.classList.add('opacity-0');
                     }
@@ -818,7 +818,7 @@
                     const customCheckbox = checkbox.parentElement?.querySelector('.time-slot-checkbox-custom');
                     const icon = customCheckbox?.querySelector('.hi');
                     if (!customCheckbox || !icon) return;
-                    customCheckbox.classList.remove('bg-purple-600', 'border-purple-600');
+                    customCheckbox.classList.remove('bg-accent', 'border-accent');
                     icon.classList.remove('opacity-100');
                     icon.classList.add('opacity-0');
                 });
@@ -864,11 +864,11 @@
                 checkbox.checked = !checkbox.checked;
 
                 if (checkbox.checked) {
-                    customCheckbox.classList.add('bg-purple-600', 'border-purple-600');
+                    customCheckbox.classList.add('bg-accent', 'border-accent');
                     icon.classList.remove('opacity-0');
                     icon.classList.add('opacity-100');
                 } else {
-                    customCheckbox.classList.remove('bg-purple-600', 'border-purple-600');
+                    customCheckbox.classList.remove('bg-accent', 'border-accent');
                     icon.classList.remove('opacity-100');
                     icon.classList.add('opacity-0');
                 }

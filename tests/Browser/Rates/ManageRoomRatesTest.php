@@ -211,7 +211,8 @@ class ManageRoomRatesTest extends DuskTestCase
     {
         $classes = (string) $browser->attribute($cell, 'class');
 
-        $this->assertStringContainsString('bg-yellow-50', $classes, "{$cell} is not highlighted as edited.");
-        $this->assertStringContainsString('border-yellow-400', $classes, "{$cell} is not highlighted as edited.");
+        // The page marks edited cells with `is-edited`; asserting the marker, not a color, keeps this test
+        // independent of the theme (docs/decisions/2026-12-07-token-class-migration.md).
+        $this->assertStringContainsString('is-edited', $classes, "{$cell} is not highlighted as edited.");
     }
 }

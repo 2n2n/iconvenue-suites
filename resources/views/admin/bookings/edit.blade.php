@@ -6,12 +6,12 @@
 @php $isPastEntry = $booking->isPastEntry(); @endphp
 @if($isPastEntry)
 {{-- Past events: admin-only edit, every change logged (docs/decisions/2026-12-07-encode-past-events.md) --}}
-<div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4 text-sm text-amber-800" dusk="past-entry-edit-note">
+<div class="bg-warning/10 border border-warning/30 rounded-lg p-4 mb-4 text-sm text-warning" dusk="past-entry-edit-note">
     <x-hi name="arrow-uturn-left" class="mr-2" />
     <strong>Past event.</strong> The date must stay before today. Changes are logged under your name ({{ auth()->user()->name }}).
 </div>
 @endif
-<div class="bg-white rounded-lg shadow p-6">
+<div class="bg-surface border border-line rounded-lg shadow p-6">
     <form action="{{ route('admin.bookings.update', $booking) }}" method="POST" id="bookingEditForm" data-past-entry="{{ $isPastEntry ? '1' : '0' }}">
         @csrf
         @method('PUT')
@@ -19,10 +19,10 @@
         <div class="grid md:grid-cols-2 gap-6">
             <!-- Venue/Suite Selection Section -->
             <div class="md:col-span-2">
-                <label class="block text-gray-700 font-semibold mb-3">Select Venue or Suite *</label>
+                <label class="block text-fg font-semibold mb-3">Select Venue or Suite *</label>
                 
                 <!-- Type Filter Tabs -->
-                <div class="flex mb-4 bg-gray-100 rounded-lg p-1 w-fit">
+                <div class="flex mb-4 bg-surface-sunken rounded-lg p-1 w-fit">
                     <label class="flex items-center cursor-pointer">
                         <input type="radio" name="venue_type_filter" value="all" checked class="sr-only">
                         <span class="px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 venue-filter-tab active">
@@ -45,7 +45,7 @@
 
                 <!-- Venue Selection -->
                 <div class="max-w-md">
-                    <select name="venue_id" id="venue_id" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    <select name="venue_id" id="venue_id" required class="w-full px-4 py-3 border border-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-transparent">
                         @foreach($venues as $venue)
                         <option value="{{ $venue->id }}" 
                                 data-type="{{ $venue->type }}"
@@ -65,27 +65,27 @@
 
             <!-- Event Package Selection (for Venues only) -->
             <div class="md:col-span-2" id="packageField" style="display: none;">
-                <label class="block text-gray-700 font-semibold mb-2">Event Package (Optional)</label>
+                <label class="block text-fg font-semibold mb-2">Event Package (Optional)</label>
                 <div class="max-w-md">
-                    <select name="package_id" id="package_id" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    <select name="package_id" id="package_id" class="w-full px-4 py-3 border border-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-transparent">
                         <option value="">Standard Venue Rental</option>
                     </select>
                 </div>
-                <p class="text-sm text-gray-500 mt-1">Choose an event package or use standard venue rental pricing</p>
+                <p class="text-sm text-fg-muted mt-1">Choose an event package or use standard venue rental pricing</p>
             </div>
 
             @if($isPastEntry)
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Status</label>
-                <p class="px-4 py-2 bg-gray-50 border rounded-lg text-gray-700" dusk="booking-status-readonly">
+                <label class="block text-fg font-semibold mb-2">Status</label>
+                <p class="px-4 py-2 bg-surface-sunken border rounded-lg text-fg" dusk="booking-status-readonly">
                     {{ ucfirst($booking->status) }}{{ $booking->isAwaitingApproval() ? ' (awaiting admin approval)' : '' }}
                 </p>
             </div>
             @else
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Status *</label>
+                <label class="block text-fg font-semibold mb-2">Status *</label>
                 @php $currentStatus = old('status', $booking->status); @endphp
-                <select name="status" required dusk="booking-status" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                <select name="status" required dusk="booking-status" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
                     {{-- Pending must be listed (and pre-selected) or the browser submits "confirmed" for pending bookings --}}
                     <option value="pending" {{ $currentStatus == 'pending' ? 'selected' : '' }}>Pending</option>
                     <option value="confirmed" {{ $currentStatus == 'confirmed' ? 'selected' : '' }}>Confirmed</option>
@@ -96,38 +96,38 @@
             @endif
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Client Name *</label>
+                <label class="block text-fg font-semibold mb-2">Client Name *</label>
                 <input type="text" name="client_name" value="{{ old('client_name', $booking->client_name) }}" required dusk="client-name"
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Client Email (optional)</label>
+                <label class="block text-fg font-semibold mb-2">Client Email (optional)</label>
                 <input type="email" name="client_email" value="{{ old('client_email', $booking->client_email) }}" dusk="client-email" 
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
-                <p class="text-xs text-gray-500 mt-1">Optional. Needed for the booking confirmation, payment and reminder emails.</p>
-                @error('client_email')<p class="text-xs text-red-600 mt-1">{{ $message }}</p>@enderror
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
+                <p class="text-xs text-fg-muted mt-1">Optional. Needed for the booking confirmation, payment and reminder emails.</p>
+                @error('client_email')<p class="text-xs text-danger mt-1">{{ $message }}</p>@enderror
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Client Phone *</label>
+                <label class="block text-fg font-semibold mb-2">Client Phone *</label>
                 <input type="text" name="client_phone" value="{{ old('client_phone', $booking->client_phone) }}" required 
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Booking Date *</label>
+                <label class="block text-fg font-semibold mb-2">Booking Date *</label>
                 <input type="date" name="booking_date" id="booking_date" value="{{ old('booking_date', $booking->booking_date->format('Y-m-d')) }}" required
                     @if($isPastEntry) max="{{ now()->subDay()->format('Y-m-d') }}" @else min="{{ date('Y-m-d') }}" @endif
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
             </div>
 
             <!-- Number of Days (for Suites only) -->
             <div id="numberOfDaysField" style="display: none;">
-                <label class="block text-gray-700 font-semibold mb-2">Number of Days *</label>
+                <label class="block text-fg font-semibold mb-2">Number of Days *</label>
                 <input type="number" name="number_of_days" id="number_of_days" value="{{ old('number_of_days', $booking->number_of_days ?? 1) }}" min="1" max="365"
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
-                <p class="text-sm text-gray-500 mt-1">
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
+                <p class="text-sm text-fg-muted mt-1">
                     <x-hi name="information-circle" class="mr-1" />
                     Price will be calculated per day
                 </p>
@@ -139,8 +139,8 @@
             </div>
 
             <div id="timeSlotField">
-                <label class="block text-gray-700 font-semibold mb-2">Time Slots</label>
-                <p class="text-xs text-gray-500 mb-3">Select one or multiple time slots.</p>
+                <label class="block text-fg font-semibold mb-2">Time Slots</label>
+                <p class="text-xs text-fg-muted mb-3">Select one or multiple time slots.</p>
 
                 <div class="space-y-2 mb-3">
                     <!-- Full Day -->
@@ -148,11 +148,11 @@
                         <input type="radio" name="time_slot_type" value="full_day" id="ts_full_day"
                                class="sr-only time-slot-radio"
                                {{ empty($booking->time_slots) ? 'checked' : '' }}>
-                        <div class="time-slot-radio-custom w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center mr-3 transition-all duration-200">
-                            <div class="w-2.5 h-2.5 bg-purple-600 rounded-full transition-opacity duration-200 {{ empty($booking->time_slots) ? 'opacity-100' : 'opacity-0' }}"></div>
+                        <div class="time-slot-radio-custom w-5 h-5 border-2 border-line-strong rounded-full flex items-center justify-center mr-3 transition-all duration-200">
+                            <div class="w-2.5 h-2.5 bg-accent rounded-full transition-opacity duration-200 {{ empty($booking->time_slots) ? 'opacity-100' : 'opacity-0' }}"></div>
                         </div>
-                        <span class="text-gray-700 font-medium select-none">Full Day</span>
-                        <span class="ml-2 text-sm text-gray-500">(Complete venue access)</span>
+                        <span class="text-fg font-medium select-none">Full Day</span>
+                        <span class="ml-2 text-sm text-fg-muted">(Complete venue access)</span>
                     </div>
 
                     <!-- Multiple Slots -->
@@ -160,44 +160,44 @@
                         <input type="radio" name="time_slot_type" value="multiple" id="ts_multiple"
                                class="sr-only time-slot-radio"
                                {{ !empty($booking->time_slots) ? 'checked' : '' }}>
-                        <div class="time-slot-radio-custom w-5 h-5 border-2 border-gray-300 rounded-full flex items-center justify-center mr-3 transition-all duration-200">
-                            <div class="w-2.5 h-2.5 bg-purple-600 rounded-full transition-opacity duration-200 {{ !empty($booking->time_slots) ? 'opacity-100' : 'opacity-0' }}"></div>
+                        <div class="time-slot-radio-custom w-5 h-5 border-2 border-line-strong rounded-full flex items-center justify-center mr-3 transition-all duration-200">
+                            <div class="w-2.5 h-2.5 bg-accent rounded-full transition-opacity duration-200 {{ !empty($booking->time_slots) ? 'opacity-100' : 'opacity-0' }}"></div>
                         </div>
-                        <span class="text-gray-700 font-medium select-none">Select Specific Time Slots</span>
+                        <span class="text-fg font-medium select-none">Select Specific Time Slots</span>
                     </div>
                 </div>
 
                 <!-- Checkboxes -->
-                <div id="multipleTimeSlotsContainer" class="{{ empty($booking->time_slots) ? 'hidden' : '' }} bg-gray-50 border border-gray-200 rounded-lg p-4">
+                <div id="multipleTimeSlotsContainer" class="{{ empty($booking->time_slots) ? 'hidden' : '' }} bg-surface-sunken border border-line rounded-lg p-4">
                     <div class="space-y-3">
-                        @foreach(['morning' => ['label'=>'Morning','time'=>'8:00 AM – 12:00 PM','color'=>'text-blue-600'], 'afternoon' => ['label'=>'Afternoon','time'=>'1:00 PM – 5:00 PM','color'=>'text-orange-600'], 'evening' => ['label'=>'Evening','time'=>'6:00 PM – 10:00 PM','color'=>'text-indigo-600']] as $slot => $info)
+                        @foreach(['morning' => ['label'=>'Morning','time'=>'8:00 AM – 12:00 PM','color'=>'text-accent'], 'afternoon' => ['label'=>'Afternoon','time'=>'1:00 PM – 5:00 PM','color'=>'text-warning'], 'evening' => ['label'=>'Evening','time'=>'6:00 PM – 10:00 PM','color'=>'text-accent']] as $slot => $info)
                         <div class="flex items-center cursor-pointer time-slot-checkbox-option">
                             <input type="checkbox" name="time_slots[]" value="{{ $slot }}"
                                    class="sr-only time-slot-checkbox"
                                    {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'checked' : '' }}>
-                            <div class="time-slot-checkbox-custom w-5 h-5 border-2 border-gray-300 rounded flex items-center justify-center mr-3 transition-all duration-200 {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'bg-purple-600 border-purple-600' : '' }}">
-                                <x-hi name="check" class="text-white text-xs {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'opacity-100' : 'opacity-0' }} transition-opacity duration-200" />
+                            <div class="time-slot-checkbox-custom w-5 h-5 border-2 border-line-strong rounded flex items-center justify-center mr-3 transition-all duration-200 {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'bg-accent border-accent' : '' }}">
+                                <x-hi name="check" class="text-fg text-xs {{ is_array($booking->time_slots) && in_array($slot, $booking->time_slots) ? 'opacity-100' : 'opacity-0' }} transition-opacity duration-200" />
                             </div>
                             <div class="flex-1">
-                                <span class="text-gray-700 font-medium select-none">{{ $info['label'] }}</span>
-                                <span class="ml-2 text-sm text-gray-500">({{ $info['time'] }})</span>
+                                <span class="text-fg font-medium select-none">{{ $info['label'] }}</span>
+                                <span class="ml-2 text-sm text-fg-muted">({{ $info['time'] }})</span>
                                 <span class="ml-2 text-sm font-medium {{ $info['color'] }}" id="{{ $slot }}Price">₱0</span>
                             </div>
                         </div>
                         @endforeach
                     </div>
 
-                    <div class="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between">
-                        <span class="text-sm font-medium text-blue-800">Selected Slots Total:</span>
-                        <span class="text-lg font-bold text-blue-800" id="timeSlotsTotal">₱0</span>
+                    <div class="mt-3 p-3 bg-info/10 border border-info/30 rounded-lg flex items-center justify-between">
+                        <span class="text-sm font-medium text-info">Selected Slots Total:</span>
+                        <span class="text-lg font-bold text-info" id="timeSlotsTotal">₱0</span>
                     </div>
                 </div>
             </div>
             
             <div id="suiteInfo" style="display: none;">
-                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                    <p class="font-semibold text-blue-800 mb-2">Suite Booking Information</p>
-                    <div class="text-sm text-blue-700 space-y-1">
+                <div class="bg-info/10 border border-info/30 rounded-lg p-4">
+                    <p class="font-semibold text-info mb-2">Suite Booking Information</p>
+                    <div class="text-sm text-accent space-y-1">
                         <p><x-hi name="clock" class="mr-2" /><strong>Check-in:</strong> 2:00 PM</p>
                         <p><x-hi name="clock" class="mr-2" /><strong>Check-out:</strong> 12:00 PM (next day)</p>
                         <p><x-hi name="user" class="mr-2" /><strong>Walk-in:</strong> Same-day booking allowed if available</p>
@@ -208,15 +208,15 @@
 
             <!-- Price Summary -->
             <div class="md:col-span-2">
-                <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                <div class="bg-accent/10 border border-accent/30 rounded-lg p-4">
                     <div class="flex items-center justify-between">
                         <div>
-                            <p class="text-sm font-medium text-purple-700" id="priceSummaryLabel">Booking Duration</p>
-                            <p class="text-xs text-gray-500" id="priceSummaryDetail"></p>
+                            <p class="text-sm font-medium text-accent" id="priceSummaryLabel">Booking Duration</p>
+                            <p class="text-xs text-fg-muted" id="priceSummaryDetail"></p>
                         </div>
                         <div class="text-right">
-                            <p class="text-2xl font-bold text-purple-700" id="priceSummaryTotal">₱{{ number_format($booking->total_amount, 2) }}</p>
-                            <p class="text-xs text-gray-500">Total Amount</p>
+                            <p class="text-2xl font-bold text-accent" id="priceSummaryTotal">₱{{ number_format($booking->total_amount, 2) }}</p>
+                            <p class="text-xs text-fg-muted">Total Amount</p>
                         </div>
                     </div>
                 </div>
@@ -427,10 +427,10 @@
 
                     cb.checked = !cb.checked;
                     if (cb.checked) {
-                        box.classList.add('bg-purple-600', 'border-purple-600');
+                        box.classList.add('bg-accent', 'border-accent');
                         if (icon) icon.classList.replace('opacity-0', 'opacity-100');
                     } else {
-                        box.classList.remove('bg-purple-600', 'border-purple-600');
+                        box.classList.remove('bg-accent', 'border-accent');
                         if (icon) icon.classList.replace('opacity-100', 'opacity-0');
                     }
                     updatePriceSummary();
@@ -477,31 +477,31 @@
 
         <style>
         .venue-filter-tab.active {
-            background-color: #8B5CF6;
-            color: white;
+            background-color: rgb(var(--accent));
+            color: rgb(var(--on-accent));
             box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
         }
         .venue-filter-tab.inactive {
             background-color: transparent;
-            color: #6B7280;
+            color: rgb(var(--fg-muted));
         }
-        .venue-filter-tab:hover { background-color: #7C3AED; color: white; }
-        .venue-filter-tab.inactive:hover { background-color: #F3F4F6; color: #374151; }
-        .time-slot-option:hover .time-slot-radio-custom { border-color: #7C3AED; }
-        .time-slot-checkbox-option:hover .time-slot-checkbox-custom { border-color: #7C3AED; }
+        .venue-filter-tab:hover { background-color: rgb(var(--accent-hover)); color: rgb(var(--on-accent)); }
+        .venue-filter-tab.inactive:hover { background-color: rgb(var(--surface-raised)); color: rgb(var(--fg)); }
+        .time-slot-option:hover .time-slot-radio-custom { border-color: rgb(var(--accent-hover)); }
+        .time-slot-checkbox-option:hover .time-slot-checkbox-custom { border-color: rgb(var(--accent-hover)); }
         </style>
 
         <div class="mt-6">
-            <label class="block text-gray-700 font-semibold mb-2">Notes</label>
+            <label class="block text-fg font-semibold mb-2">Notes</label>
             <textarea name="notes" rows="4" dusk="booking-notes-input"
-                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">{{ old('notes', $booking->notes) }}</textarea>
+                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">{{ old('notes', $booking->notes) }}</textarea>
         </div>
 
         <div class="mt-8 flex space-x-4">
-            <button type="submit" dusk="booking-update" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
+            <button type="submit" dusk="booking-update" class="bg-accent text-on-accent px-6 py-3 rounded-lg hover:bg-accent-hover transition">
                 Update Booking
             </button>
-            <a href="{{ route('admin.bookings.show', $booking) }}" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
+            <a href="{{ route('admin.bookings.show', $booking) }}" class="bg-surface-raised text-fg px-6 py-3 rounded-lg hover:bg-surface-raised transition">
                 Cancel
             </a>
         </div>

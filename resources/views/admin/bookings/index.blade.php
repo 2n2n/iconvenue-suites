@@ -11,12 +11,12 @@
                    name="search" 
                    value="{{ request('search') }}" 
                    placeholder="Search by reference, name, email..." 
-                   class="px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-purple-600 w-64">
-            <button type="submit" class="bg-gray-600 text-white px-4 py-2 rounded-r-lg hover:bg-gray-700 transition">
+                   class="px-4 py-2 border border-line-strong rounded-l-lg focus:outline-none focus:ring-2 focus:ring-accent/40 w-64">
+            <button type="submit" class="bg-surface-raised text-fg px-4 py-2 rounded-r-lg hover:bg-surface-raised transition">
                 <x-hi name="magnifying-glass" />
             </button>
             @if(request('search'))
-            <a href="{{ route('admin.bookings.index') }}" class="ml-2 bg-gray-300 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-400 transition">
+            <a href="{{ route('admin.bookings.index') }}" class="ml-2 bg-surface-raised text-fg px-3 py-2 rounded-lg hover:bg-surface-raised transition">
                 <x-hi name="x-mark" />
             </a>
             @endif
@@ -24,14 +24,14 @@
         
         <!-- Status Filters -->
         <div class="flex space-x-2">
-            <a href="{{ route('admin.bookings.index') }}" class="px-4 py-2 rounded-lg {{ !request('status') && !request('approval') ? 'bg-purple-600 text-white' : 'bg-gray-200' }}">All</a>
-            <a href="{{ route('admin.bookings.index', ['status' => 'confirmed']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'confirmed' ? 'bg-green-600 text-white' : 'bg-gray-200' }}">Confirmed</a>
-            <a href="{{ route('admin.bookings.index', ['status' => 'completed']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'completed' ? 'bg-purple-600 text-white' : 'bg-gray-200' }}">Done</a>
-            <a href="{{ route('admin.bookings.index', ['status' => 'cancelled']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'cancelled' ? 'bg-red-600 text-white' : 'bg-gray-200' }}">Cancelled</a>
+            <a href="{{ route('admin.bookings.index') }}" class="px-4 py-2 rounded-lg {{ !request('status') && !request('approval') ? 'bg-accent text-on-accent' : 'bg-surface-raised' }}">All</a>
+            <a href="{{ route('admin.bookings.index', ['status' => 'confirmed']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'confirmed' ? 'bg-success/15 border border-success/30 text-success' : 'bg-surface-raised' }}">Confirmed</a>
+            <a href="{{ route('admin.bookings.index', ['status' => 'completed']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'completed' ? 'bg-accent text-on-accent' : 'bg-surface-raised' }}">Done</a>
+            <a href="{{ route('admin.bookings.index', ['status' => 'cancelled']) }}" class="px-4 py-2 rounded-lg {{ request('status') == 'cancelled' ? 'bg-danger/15 border border-danger/30 text-danger' : 'bg-surface-raised' }}">Cancelled</a>
             @if(auth()->user()->isAdmin())
             {{-- Past events encoded by staff (docs/decisions/2026-12-07-encode-past-events.md) --}}
             <a href="{{ route('admin.bookings.index', ['approval' => 'pending']) }}" dusk="awaiting-approval-tab"
-               class="px-4 py-2 rounded-lg {{ request('approval') == 'pending' ? 'bg-amber-500 text-white' : 'bg-gray-200' }}">
+               class="px-4 py-2 rounded-lg {{ request('approval') == 'pending' ? 'bg-warning/15 border border-warning/30 text-warning' : 'bg-surface-raised' }}">
                 Awaiting approval ({{ $awaitingApprovalCount }})
             </a>
             @endif
@@ -39,70 +39,70 @@
     </div>
 </div>
 
-<div class="bg-white rounded-lg shadow overflow-hidden">
+<div class="bg-surface border border-line rounded-lg shadow overflow-hidden">
     <table class="min-w-full">
-        <thead class="bg-gray-50">
+        <thead class="bg-surface-sunken">
             <tr>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Reference</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Client</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Venue</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Payment</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-fg-muted uppercase">Reference</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-fg-muted uppercase">Client</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-fg-muted uppercase">Venue</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-fg-muted uppercase">Date</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-fg-muted uppercase">Amount</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-fg-muted uppercase">Status</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-fg-muted uppercase">Payment</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-fg-muted uppercase">Actions</th>
             </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200">
+        <tbody class="divide-y divide-line">
             @forelse($bookings as $booking)
             <tr>
                 <td class="px-6 py-4">
-                    <div class="font-mono text-sm font-semibold text-purple-600 bg-purple-50 px-2 py-1 rounded">
+                    <div class="font-mono text-sm font-semibold text-accent bg-accent/10 px-2 py-1 rounded">
                         {{ $booking->booking_reference ?? 'IVS-' . date('Y') . '-' . str_pad($booking->id, 4, '0', STR_PAD_LEFT) }}
                     </div>
                 </td>
                 <td class="px-6 py-4">
-                    <div class="font-semibold text-gray-800">{{ $booking->client_name }}</div>
-                    <div class="text-sm text-gray-600">{{ $booking->client_phone }}</div>
+                    <div class="font-semibold text-fg">{{ $booking->client_name }}</div>
+                    <div class="text-sm text-fg-muted">{{ $booking->client_phone }}</div>
                 </td>
-                <td class="px-6 py-4 text-gray-600">
+                <td class="px-6 py-4 text-fg-muted">
                     <div>{{ $booking->venue->name }}</div>
                     @if($booking->package)
-                    <div class="text-xs text-purple-600 mt-1">
+                    <div class="text-xs text-accent mt-1">
                         <x-hi name="cube" class="mr-1" />{{ $booking->package->name }}
                     </div>
                     @endif
                 </td>
-                <td class="px-6 py-4 text-gray-600">{{ $booking->booking_date->format('M d, Y') }}</td>
-                <td class="px-6 py-4 text-gray-600">
+                <td class="px-6 py-4 text-fg-muted">{{ $booking->booking_date->format('M d, Y') }}</td>
+                <td class="px-6 py-4 text-fg-muted">
                     <div>₱{{ number_format($booking->total_amount, 2) }}</div>
                     @if($booking->hasDiscount())
-                    <div class="text-xs text-red-600 mt-1">
+                    <div class="text-xs text-danger mt-1">
                         <x-hi name="receipt-percent" class="mr-1" />Discount applied
                     </div>
                     @endif
                 </td>
                 <td class="px-6 py-4">
                     <span class="px-3 py-1 rounded-full text-xs font-semibold
-                        @if($booking->status == 'confirmed') bg-green-100 text-green-800
-                        @elseif($booking->status == 'pending') bg-yellow-100 text-yellow-800
-                        @elseif($booking->status == 'cancelled') bg-red-100 text-red-800
-                        @elseif($booking->status == 'completed') bg-purple-100 text-purple-800
-                        @else bg-blue-100 text-blue-800
+                        @if($booking->status == 'confirmed') bg-success/10 text-success
+                        @elseif($booking->status == 'pending') bg-warning/10 text-warning
+                        @elseif($booking->status == 'cancelled') bg-danger/10 text-danger
+                        @elseif($booking->status == 'completed') bg-accent/10 text-accent-hover
+                        @else bg-info/10 text-info
                         @endif">
                         {{ ucfirst($booking->status) }}
                     </span>
                     @if($booking->isAwaitingApproval())
-                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800" dusk="past-entry-badge-{{ $booking->id }}"><x-hi name="arrow-uturn-left" class="mr-1" />Past event – awaiting approval</span></div>
+                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-warning/10 text-warning" dusk="past-entry-badge-{{ $booking->id }}"><x-hi name="arrow-uturn-left" class="mr-1" />Past event – awaiting approval</span></div>
                     @elseif($booking->isPastEntry())
-                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700" dusk="past-entry-badge-{{ $booking->id }}"><x-hi name="arrow-uturn-left" class="mr-1" />Past event</span></div>
+                    <div class="mt-1"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-surface-sunken text-fg" dusk="past-entry-badge-{{ $booking->id }}"><x-hi name="arrow-uturn-left" class="mr-1" />Past event</span></div>
                     @endif
                 </td>
                 <td class="px-6 py-4">
                     <span class="px-3 py-1 rounded-full text-xs font-semibold
-                        @if($booking->payment_status == 'paid') bg-green-100 text-green-800
-                        @elseif($booking->payment_status == 'partial') bg-yellow-100 text-yellow-800
-                        @else bg-red-100 text-red-800
+                        @if($booking->payment_status == 'paid') bg-success/10 text-success
+                        @elseif($booking->payment_status == 'partial') bg-warning/10 text-warning
+                        @else bg-danger/10 text-danger
                         @endif">
                         {{ ucfirst($booking->payment_status) }}
                     </span>
@@ -111,7 +111,7 @@
                     <div class="flex flex-wrap gap-2">
                         <!-- View Button -->
                         <a href="{{ route('admin.bookings.show', $booking) }}" 
-                           class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
+                           class="inline-flex items-center px-3 py-2 bg-info/15 border border-info/30 text-info text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="View Details">
                             <x-hi name="eye" class="mr-1" />View
                         </a>
@@ -119,7 +119,7 @@
                         <!-- Edit Button (past events: admins only) -->
                         @if(! $booking->isPastEntry() || auth()->user()->isAdmin())
                         <a href="{{ route('admin.bookings.edit', $booking) }}" 
-                           class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-gray-600 to-gray-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
+                           class="inline-flex items-center px-3 py-2 bg-surface-raised text-fg text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                            title="Edit Booking">
                             <x-hi name="pencil-square" class="mr-1" />Edit
                         </a>
@@ -131,7 +131,7 @@
                             @csrf
                             @method('PATCH')
                             <button type="submit" 
-                                    class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
+                                    class="inline-flex items-center px-3 py-2 bg-accent text-on-accent text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Mark as Done" 
                                     onclick="return confirm('Mark this booking as done?')">
                                 <x-hi name="check-badge" class="mr-1" />Done
@@ -144,7 +144,7 @@
                             @csrf
                             @method('PATCH')
                             <button type="submit" 
-                                    class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
+                                    class="inline-flex items-center px-3 py-2 bg-warning/15 border border-warning/30 text-warning text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Cancel Booking" 
                                     onclick="return confirm('Cancel this booking?')">
                                 <x-hi name="no-symbol" class="mr-1" />Cancel
@@ -158,7 +158,7 @@
                             @csrf
                             @method('DELETE')
                             <button type="submit" 
-                                    class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
+                                    class="inline-flex items-center px-3 py-2 bg-danger/15 border border-danger/30 text-danger text-xs font-semibold rounded-lg hover:shadow-lg transition-all duration-200" 
                                     title="Delete Booking" 
                                     onclick="return confirm('Permanently delete this booking? This action cannot be undone.')">
                                 <x-hi name="trash" class="mr-1" />Delete
@@ -170,7 +170,7 @@
             </tr>
             @empty
             <tr>
-                <td colspan="8" class="px-6 py-4 text-center text-gray-600">No bookings found</td>
+                <td colspan="8" class="px-6 py-4 text-center text-fg-muted">No bookings found</td>
             </tr>
             @endforelse
         </tbody>

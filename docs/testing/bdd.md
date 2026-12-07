@@ -35,6 +35,14 @@ Feature: Sign in to manage bookings
 public function test_admin_signs_in_to_access_the_dashboard(): void
 ```
 
+## Asserting UI state
+
+- **Assert behaviour and state, never a color class.** For example, don't check that an edited cell has
+  `bg-yellow-50`.
+- **When the page signals state visually, add a marker class** that the script toggles next to the styling, such as
+  `is-edited`, and assert that marker. The theme can then change without breaking tests
+  (see [2026-12-07-token-class-migration](../decisions/2026-12-07-token-class-migration.md)).
+
 ## Layout
 ```
 tests/Browser/

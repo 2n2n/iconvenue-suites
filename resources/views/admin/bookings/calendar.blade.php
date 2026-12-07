@@ -3,18 +3,18 @@
 @section('main-content')
 
 {{-- Header --}}
-<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 mb-4">
+<div class="bg-surface rounded-lg shadow-sm border border-line p-5 mb-4">
     <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-            <h2 class="text-xl font-bold text-gray-900">
+            <h2 class="text-xl font-bold text-fg">
                 {{ ($isBookingEntry ?? false) ? 'Select Date to Book' : 'Booking Calendar' }}
             </h2>
-            <p class="text-sm text-gray-500 mt-1">
+            <p class="text-sm text-fg-muted mt-1">
                 Click an open date to create a booking. Click a free past date to encode a past event. Click a client name to view booking status and details.
             </p>
         </div>
         @if($isBookingEntry ?? false)
-        <a href="{{ route('admin.bookings.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition text-sm font-medium">
+        <a href="{{ route('admin.bookings.index') }}" class="inline-flex items-center px-4 py-2 bg-surface-sunken text-fg rounded-lg hover:bg-surface-raised transition text-sm font-medium">
             <x-hi name="list-bullet" class="mr-2" />All Bookings
         </a>
         @endif
@@ -24,32 +24,32 @@
 {{-- Controls --}}
 <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
     <div class="flex items-center gap-2">
-        <button id="prevMonth" class="px-3 py-2 bg-white border rounded-lg hover:bg-gray-50 transition">
+        <button id="prevMonth" class="px-3 py-2 bg-surface border rounded-lg hover:bg-surface-sunken transition">
             <x-hi name="chevron-left" />
         </button>
-        <h3 id="monthLabel" class="text-xl font-bold text-gray-800 w-44 text-center"></h3>
-        <button id="nextMonth" class="px-3 py-2 bg-white border rounded-lg hover:bg-gray-50 transition">
+        <h3 id="monthLabel" class="text-xl font-bold text-fg w-44 text-center"></h3>
+        <button id="nextMonth" class="px-3 py-2 bg-surface border rounded-lg hover:bg-surface-sunken transition">
             <x-hi name="chevron-right" />
         </button>
-        <button id="todayBtn" class="px-3 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition text-sm">Today</button>
+        <button id="todayBtn" class="px-3 py-2 bg-accent text-on-accent rounded-lg hover:bg-accent-hover transition text-sm">Today</button>
     </div>
 
     <div class="flex items-center gap-3 flex-wrap">
-        <select id="statusFilter" class="px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+        <select id="statusFilter" class="px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-accent/40">
             <option value="">All Statuses</option>
             <option value="confirmed">Confirmed</option>
             <option value="completed">Completed</option>
             <option value="pending">Pending</option>
         </select>
-        <select id="sectionFilter" class="px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+        <select id="sectionFilter" class="px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-accent/40">
             <option value="">All Sections</option>
             <option value="venue">Venues Only</option>
             <option value="suite">Suites Only</option>
         </select>
-        <button onclick="printCalendar()" class="px-3 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition text-sm">
+        <button onclick="printCalendar()" class="px-3 py-2 bg-surface-raised text-fg rounded-lg hover:bg-surface-raised transition text-sm">
             <x-hi name="printer" class="mr-1" />Print
         </button>
-        <button onclick="exportCSV()" class="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-sm">
+        <button onclick="exportCSV()" class="px-3 py-2 bg-success/15 border border-success/30 text-success rounded-lg hover:bg-success/25 transition text-sm">
             <x-hi name="document-arrow-down" class="mr-1" />Export
         </button>
     </div>
@@ -57,72 +57,72 @@
 
 {{-- Stats --}}
 <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4" id="statsBar">
-    <div class="bg-white rounded-lg shadow p-4 text-center">
-        <div class="text-2xl font-bold text-purple-600" id="statTotal">-</div>
-        <div class="text-xs text-gray-500 mt-1">Total Locations</div>
+    <div class="bg-surface border border-line rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-accent" id="statTotal">-</div>
+        <div class="text-xs text-fg-muted mt-1">Total Locations</div>
     </div>
-    <div class="bg-white rounded-lg shadow p-4 text-center">
-        <div class="text-2xl font-bold text-green-500" id="statAvailable">-</div>
-        <div class="text-xs text-gray-500 mt-1">Open Days</div>
+    <div class="bg-surface border border-line rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-success" id="statAvailable">-</div>
+        <div class="text-xs text-fg-muted mt-1">Open Days</div>
     </div>
-    <div class="bg-white rounded-lg shadow p-4 text-center">
-        <div class="text-2xl font-bold text-yellow-500" id="statPartial">-</div>
-        <div class="text-xs text-gray-500 mt-1">Partial Days</div>
+    <div class="bg-surface border border-line rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-warning" id="statPartial">-</div>
+        <div class="text-xs text-fg-muted mt-1">Partial Days</div>
     </div>
-    <div class="bg-white rounded-lg shadow p-4 text-center">
-        <div class="text-2xl font-bold text-red-500" id="statOccupied">-</div>
-        <div class="text-xs text-gray-500 mt-1">Fully Booked</div>
+    <div class="bg-surface border border-line rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-danger" id="statOccupied">-</div>
+        <div class="text-xs text-fg-muted mt-1">Fully Booked</div>
     </div>
-    <div class="bg-white rounded-lg shadow p-4 text-center">
-        <div class="text-2xl font-bold text-blue-500" id="statRate">-</div>
-        <div class="text-xs text-gray-500 mt-1">Occupancy Rate</div>
+    <div class="bg-surface border border-line rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-info" id="statRate">-</div>
+        <div class="text-xs text-fg-muted mt-1">Occupancy Rate</div>
     </div>
 </div>
 
 {{-- Legend --}}
-<div class="flex flex-wrap gap-3 mb-4 bg-white rounded-lg shadow px-4 py-3">
-    <span class="text-xs font-semibold text-gray-500 mr-2 self-center">Legend:</span>
-    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-green-600 inline-block"></span> Confirmed</span>
-    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-purple-600 inline-block"></span> Completed</span>
-    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-orange-600 inline-block"></span> Pending</span>
-    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-green-50 border border-green-200 inline-block"></span> Available</span>
-    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-amber-50 border border-amber-300 inline-block"></span> Partially Booked</span>
-    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-red-50 border border-red-200 inline-block"></span> Fully Booked</span>
-    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-blue-100 border border-blue-300 inline-block"></span> Today</span>
-    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-gray-100 border border-gray-300 inline-block"></span> Past date: click to encode{{ auth()->user()->isAdmin() ? '' : ' (needs admin approval)' }}</span>
+<div class="flex flex-wrap gap-3 mb-4 bg-surface border border-line rounded-lg shadow px-4 py-3">
+    <span class="text-xs font-semibold text-fg-muted mr-2 self-center">Legend:</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-success inline-block"></span> Confirmed</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-accent inline-block"></span> Completed</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-warning inline-block"></span> Pending</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-success/10 border border-success/30 inline-block"></span> Available</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-warning/10 border border-warning/30 inline-block"></span> Partially Booked</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-danger/10 border border-danger/30 inline-block"></span> Fully Booked</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-info/10 border border-info/30 inline-block"></span> Today</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-surface-sunken border border-line-strong inline-block"></span> Past date: click to encode{{ auth()->user()->isAdmin() ? '' : ' (needs admin approval)' }}</span>
 </div>
 
 <div id="notification" class="hidden mb-3 px-4 py-2 rounded-lg text-sm font-medium"></div>
 
 {{-- Calendar --}}
-<div class="bg-white rounded-lg shadow overflow-x-auto" id="calendarWrap">
-    <div id="calendarLoading" class="py-20 text-center text-gray-400">
+<div class="bg-surface border border-line rounded-lg shadow overflow-x-auto" id="calendarWrap">
+    <div id="calendarLoading" class="py-20 text-center text-fg-subtle">
         <x-hi name="arrow-path" class="animate-spin text-3xl mb-2" />
         <p>Loading calendar...</p>
     </div>
     <table id="calendarTable" class="min-w-full hidden text-xs border-collapse">
-        <thead id="calendarHead" class="bg-gray-50 sticky top-0 z-10"></thead>
+        <thead id="calendarHead" class="bg-surface-sunken sticky top-0 z-10"></thead>
         <tbody id="calendarBody"></tbody>
     </table>
 </div>
 
 {{-- Booking Detail Card Modal --}}
 <div id="bookingModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-    <div id="bookingModalCard" class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border-l-4 border-gray-300">
-        <div class="flex items-start justify-between px-6 py-4 border-b bg-gray-50">
+    <div id="bookingModalCard" class="bg-surface rounded-xl shadow-2xl w-full max-w-md overflow-hidden border-l-4 border-line-strong">
+        <div class="flex items-start justify-between px-6 py-4 border-b bg-surface-sunken">
             <div>
-                <p class="text-xs text-gray-500 mb-1" id="modalReference">—</p>
-                <h3 class="font-bold text-gray-900 text-lg" id="modalClientName">Booking Details</h3>
+                <p class="text-xs text-fg-muted mb-1" id="modalReference">—</p>
+                <h3 class="font-bold text-fg text-lg" id="modalClientName">Booking Details</h3>
             </div>
-            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-xl leading-none mt-1">&times;</button>
+            <button onclick="closeModal()" class="text-fg-subtle hover:text-fg-muted text-xl leading-none mt-1">&times;</button>
         </div>
         <div class="px-6 py-4">
             <div class="flex flex-wrap gap-2 mb-4" id="modalStatusRow"></div>
             <div id="modalBody" class="space-y-3 text-sm"></div>
         </div>
-        <div class="px-6 py-4 border-t bg-gray-50 flex justify-end gap-2">
-            <button onclick="closeModal()" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 text-sm">Close</button>
-            <a id="modalViewBtn" href="#" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 text-sm">
+        <div class="px-6 py-4 border-t bg-surface-sunken flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 bg-surface border border-line-strong text-fg rounded-lg hover:bg-surface-sunken text-sm">Close</button>
+            <a id="modalViewBtn" href="#" class="px-4 py-2 bg-accent text-on-accent rounded-lg hover:bg-accent-hover text-sm">
                 <x-hi name="arrow-top-right-on-square" class="mr-1" />View Full Booking
             </a>
         </div>
@@ -131,15 +131,15 @@
 
 {{-- Past-date warning (docs/decisions/2026-12-07-encode-past-events.md) --}}
 <div id="pastDateWarning" dusk="past-date-warning" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border-l-4 border-amber-500">
-        <div class="flex items-start justify-between px-6 py-4 border-b bg-amber-50">
+    <div class="bg-surface rounded-xl shadow-2xl w-full max-w-md overflow-hidden border-l-4 border-warning">
+        <div class="flex items-start justify-between px-6 py-4 border-b bg-warning/10">
             <div>
-                <p class="text-xs text-amber-700 mb-1" id="pastDateWarningTarget">—</p>
-                <h3 class="font-bold text-amber-900 text-lg"><x-hi name="exclamation-triangle" class="mr-2" />This date has already passed</h3>
+                <p class="text-xs text-warning mb-1" id="pastDateWarningTarget">—</p>
+                <h3 class="font-bold text-warning text-lg"><x-hi name="exclamation-triangle" class="mr-2" />This date has already passed</h3>
             </div>
-            <button type="button" onclick="closePastDateWarning()" class="text-gray-400 hover:text-gray-600 text-xl leading-none mt-1">&times;</button>
+            <button type="button" onclick="closePastDateWarning()" class="text-fg-subtle hover:text-fg-muted text-xl leading-none mt-1">&times;</button>
         </div>
-        <div class="px-6 py-4 space-y-3 text-sm text-gray-700">
+        <div class="px-6 py-4 space-y-3 text-sm text-fg">
             <p>You are encoding a <strong>past event</strong>.</p>
             @if(auth()->user()->isAdmin())
             <p>It will be recorded as <strong>Completed</strong> and approved under your name ({{ auth()->user()->name }}).</p>
@@ -148,9 +148,9 @@
             @endif
             <p>No emails are sent to the client and no add-on stock is used. The event must have ended before today.</p>
         </div>
-        <div class="px-6 py-4 border-t bg-gray-50 flex justify-end gap-2">
-            <button type="button" dusk="past-date-cancel" onclick="closePastDateWarning()" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 text-sm">Cancel</button>
-            <a id="pastDateContinue" dusk="past-date-continue" href="#" class="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 text-sm font-semibold">
+        <div class="px-6 py-4 border-t bg-surface-sunken flex justify-end gap-2">
+            <button type="button" dusk="past-date-cancel" onclick="closePastDateWarning()" class="px-4 py-2 bg-surface border border-line-strong text-fg rounded-lg hover:bg-surface-sunken text-sm">Cancel</button>
+            <a id="pastDateContinue" dusk="past-date-continue" href="#" class="px-4 py-2 bg-warning/15 border border-warning/30 text-warning rounded-lg hover:bg-warning/25 text-sm font-semibold">
                 Continue<x-hi name="arrow-right" class="ml-1" />
             </a>
         </div>
@@ -171,29 +171,29 @@ const bookingCache = {};
 
 const statusConfig = {
     confirmed: {
-        chip: 'bg-green-600 text-white',
-        badge: 'bg-green-100 text-green-800',
-        border: 'border-green-600',
+        chip: 'bg-success/15 border border-success/30 text-success',
+        badge: 'bg-success/10 text-success',
+        border: 'border-success',
         label: 'Confirmed',
     },
     completed: {
-        chip: 'bg-purple-600 text-white',
-        badge: 'bg-purple-100 text-purple-800',
-        border: 'border-purple-600',
+        chip: 'bg-accent text-on-accent',
+        badge: 'bg-accent/10 text-accent-hover',
+        border: 'border-accent',
         label: 'Completed',
     },
     pending: {
-        chip: 'bg-orange-600 text-white',
-        badge: 'bg-orange-100 text-orange-800',
-        border: 'border-orange-600',
+        chip: 'bg-warning/15 border border-warning/30 text-warning',
+        badge: 'bg-warning/10 text-warning',
+        border: 'border-warning',
         label: 'Pending',
     },
 };
 
 const payConfig = {
-    paid:    { badge: 'bg-green-100 text-green-800', label: 'Paid' },
-    partial: { badge: 'bg-yellow-100 text-yellow-800', label: 'Partial' },
-    unpaid:  { badge: 'bg-red-100 text-red-800', label: 'Unpaid' },
+    paid:    { badge: 'bg-success/10 text-success', label: 'Paid' },
+    partial: { badge: 'bg-warning/10 text-warning', label: 'Partial' },
+    unpaid:  { badge: 'bg-danger/10 text-danger', label: 'Unpaid' },
 };
 
 const slotLabels = {
@@ -227,7 +227,7 @@ function getBookingSlotLabel(booking, venueType) {
 
 function showNotification(msg, type = 'info') {
     const el = document.getElementById('notification');
-    el.className = `mb-3 px-4 py-2 rounded-lg text-sm font-medium ${type === 'error' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'}`;
+    el.className = `mb-3 px-4 py-2 rounded-lg text-sm font-medium ${type === 'error' ? 'bg-danger/10 text-danger' : 'bg-info/10 text-accent'}`;
     el.textContent = msg;
     el.classList.remove('hidden');
     setTimeout(() => el.classList.add('hidden'), 3000);
@@ -271,12 +271,12 @@ function renderCalendar() {
 
     const head = document.getElementById('calendarHead');
     head.innerHTML = '';
-    let hRow = '<tr><th class="px-3 py-2 text-left text-gray-600 font-semibold border-b border-r bg-gray-50 sticky left-0 z-20 min-w-36">Location</th>';
+    let hRow = '<tr><th class="px-3 py-2 text-left text-fg-muted font-semibold border-b border-r bg-surface-sunken sticky left-0 z-20 min-w-36">Location</th>';
     data.days.forEach(d => {
-        const todayCls = d.is_today ? 'bg-blue-50 text-blue-700' : d.is_weekend ? 'bg-gray-100' : '';
+        const todayCls = d.is_today ? 'bg-info/10 text-accent' : d.is_weekend ? 'bg-surface-sunken' : '';
         hRow += `<th class="px-2 py-2 text-center border-b border-r min-w-20 ${todayCls}">
             <div class="font-bold">${d.day}</div>
-            <div class="text-gray-400 font-normal">${d.day_name}</div>
+            <div class="text-fg-subtle font-normal">${d.day_name}</div>
         </th>`;
     });
     head.innerHTML = hRow + '</tr>';
@@ -299,20 +299,20 @@ function renderCalendar() {
 function renderSection(body, title, icon, type, venues, data, dayCount) {
     if (venues.length === 0) return;
 
-    const sectionIconCls = type === 'venue' ? 'text-purple-600' : 'text-indigo-600';
+    const sectionIconCls = type === 'venue' ? 'text-accent' : 'text-accent';
     body.innerHTML += `<tr class="section-row">
-        <td colspan="${dayCount + 1}" class="px-4 py-2 border-b bg-indigo-50 text-indigo-800 font-bold text-sm sticky left-0">
+        <td colspan="${dayCount + 1}" class="px-4 py-2 border-b bg-accent/10 text-accent-hover font-bold text-sm sticky left-0">
             ${heroIcon(icon, 'mr-2 ' + sectionIconCls)}${title}
             <span class="ml-2 text-xs font-normal opacity-75">(${venues.length})</span>
         </td>
     </tr>`;
 
     venues.forEach(venue => {
-        const highlightCls = HIGHLIGHT_VENUE_ID && Number(HIGHLIGHT_VENUE_ID) === venue.id ? 'ring-2 ring-purple-400 ring-inset bg-purple-50' : '';
-        let row = `<tr class="hover:bg-gray-50 transition venue-row ${highlightCls}" data-venue-id="${venue.id}">
-            <td class="px-3 py-2 border-b border-r sticky left-0 bg-white z-10 min-w-36">
-                <div class="font-semibold text-gray-800 text-xs">${escapeHtml(venue.name)}</div>
-                <div class="text-gray-400 text-xs capitalize">${venue.type}${venue.room_number ? ' · Room ' + escapeHtml(venue.room_number) : ''} · ${venue.capacity} pax</div>
+        const highlightCls = HIGHLIGHT_VENUE_ID && Number(HIGHLIGHT_VENUE_ID) === venue.id ? 'ring-2 ring-accent/40 ring-inset bg-accent/10' : '';
+        let row = `<tr class="hover:bg-surface-sunken transition venue-row ${highlightCls}" data-venue-id="${venue.id}">
+            <td class="px-3 py-2 border-b border-r sticky left-0 bg-surface z-10 min-w-36">
+                <div class="font-semibold text-fg text-xs">${escapeHtml(venue.name)}</div>
+                <div class="text-fg-subtle text-xs capitalize">${venue.type}${venue.room_number ? ' · Room ' + escapeHtml(venue.room_number) : ''} · ${venue.capacity} pax</div>
             </td>`;
 
         data.days.forEach(d => {
@@ -327,16 +327,16 @@ function renderSection(body, title, icon, type, venues, data, dayCount) {
 }
 
 function renderDayCell(day, venue, bookings, availability) {
-    const todayCls = day.is_today ? 'bg-blue-50' : day.is_past ? 'bg-gray-50' : '';
+    const todayCls = day.is_today ? 'bg-info/10' : day.is_past ? 'bg-surface-sunken' : '';
     const status = availability.status || 'available';
     // Free past dates are clickable too: they open the past-event warning (docs/decisions/2026-12-07-encode-past-events.md)
     const canBook = !!availability.can_book;
     const isPast = !!day.is_past;
 
     let bgCls = '';
-    if (status === 'partially-booked') bgCls = 'bg-amber-50';
-    else if (status === 'fully-booked') bgCls = 'bg-red-50';
-    else if (status === 'available' && canBook) bgCls = isPast ? 'hover:bg-amber-50' : 'hover:bg-green-50';
+    if (status === 'partially-booked') bgCls = 'bg-warning/10';
+    else if (status === 'fully-booked') bgCls = 'bg-danger/10';
+    else if (status === 'available' && canBook) bgCls = isPast ? 'hover:bg-warning/10' : 'hover:bg-success/10';
 
     let html = `<td dusk="day-${venue.id}-${day.date}" class="px-1 py-1 border-b border-r align-top min-h-12 ${todayCls} ${bgCls} ${canBook ? 'group cursor-pointer' : ''}"`;
 
@@ -350,7 +350,7 @@ function renderDayCell(day, venue, bookings, availability) {
         html += bookings.map(b => {
             const cacheKey = `b-${b.id}-${day.date}-${venue.id}`;
             bookingCache[cacheKey] = { ...b, venue_name: venue.name, cell_date: day.date };
-            const cfg = statusConfig[b.status] || { chip: 'bg-gray-500 text-white', label: b.status };
+            const cfg = statusConfig[b.status] || { chip: 'bg-surface-raised text-fg', label: b.status };
             const slotLabel = getBookingSlotLabel(b, venue.type);
             const slotHint = b.time_slots ? ` · ${b.time_slots}` : '';
             const firstName = escapeHtml(b.client_name.split(' ')[0]);
@@ -367,26 +367,26 @@ function renderDayCell(day, venue, bookings, availability) {
     if (canBook) {
         if (status === 'available' && bookings.length === 0) {
             html += `<div class="text-center py-1">
-                <span class="text-gray-200 group-hover:hidden text-xs">—</span>
+                <span class="text-fg-subtle group-hover:hidden text-xs">—</span>
                 <span class="hidden group-hover:inline-flex items-center justify-center w-full">
                     ${isPast
-                        ? `<span class="bg-amber-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap">${heroIcon('arrow-uturn-left', 'text-xs mr-0.5')}Encode</span>`
-                        : `<span class="bg-green-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap">${heroIcon('plus', 'text-xs mr-0.5')}Book</span>`}
+                        ? `<span class="bg-warning/15 border border-warning/30 text-warning text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap">${heroIcon('arrow-uturn-left', 'text-xs mr-0.5')}Encode</span>`
+                        : `<span class="bg-success/15 border border-success/30 text-success text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap">${heroIcon('plus', 'text-xs mr-0.5')}Book</span>`}
                 </span>
             </div>`;
         } else if (status === 'partially-booked') {
             const slots = (availability.available_slots || []).map(s => slotLabels[s] || s).join(', ');
             html += `<div class="text-center mt-0.5">
                 <span class="hidden group-hover:inline-flex items-center justify-center w-full">
-                    <span class="${isPast ? 'bg-amber-500' : 'bg-green-600'} text-white text-xs rounded px-1 py-0.5 font-semibold whitespace-nowrap" title="Available: ${slots}">
+                    <span class="${isPast ? 'bg-warning/15 border border-warning/30' : 'bg-success/15 border border-success/30'} text-fg text-xs rounded px-1 py-0.5 font-semibold whitespace-nowrap" title="Available: ${slots}">
                         ${heroIcon(isPast ? 'arrow-uturn-left' : 'plus', 'text-xs mr-0.5')}${isPast ? 'Encode' : 'Book'}
                     </span>
                 </span>
-                <span class="text-amber-600 text-[10px] group-hover:hidden">${slots ? '+' + slots : ''}</span>
+                <span class="text-warning text-[10px] group-hover:hidden">${slots ? '+' + slots : ''}</span>
             </div>`;
         }
     } else if (bookings.length === 0) {
-        html += `<div class="text-center py-1"><span class="text-gray-300 text-xs">—</span></div>`;
+        html += `<div class="text-center py-1"><span class="text-fg-subtle text-xs">—</span></div>`;
     }
 
     html += '</td>';
@@ -394,15 +394,15 @@ function renderDayCell(day, venue, bookings, availability) {
 }
 
 function openModal(b) {
-    const status = statusConfig[b.status] || { badge: 'bg-gray-100 text-gray-800', border: 'border-gray-400', label: b.status || 'Unknown' };
-    const payment = payConfig[b.payment_status] || { badge: 'bg-gray-100 text-gray-800', label: b.payment_status || 'Unknown' };
+    const status = statusConfig[b.status] || { badge: 'bg-surface-sunken text-fg', border: 'border-line-strong', label: b.status || 'Unknown' };
+    const payment = payConfig[b.payment_status] || { badge: 'bg-surface-sunken text-fg', label: b.payment_status || 'Unknown' };
 
     document.getElementById('modalReference').textContent = b.reference || '—';
     document.getElementById('modalClientName').textContent = b.client_name || 'Booking Details';
     document.getElementById('modalViewBtn').href = `/admin/bookings/${b.id}`;
 
     const modalCard = document.getElementById('bookingModalCard');
-    modalCard.className = `bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border-l-4 ${status.border}`;
+    modalCard.className = `bg-surface rounded-xl shadow-2xl w-full max-w-md overflow-hidden border-l-4 ${status.border}`;
 
     document.getElementById('modalStatusRow').innerHTML = `
         <span class="px-3 py-1 rounded-full text-xs font-semibold ${status.badge}">
@@ -414,13 +414,13 @@ function openModal(b) {
     `;
 
     document.getElementById('modalBody').innerHTML = `
-        <div class="flex justify-between gap-4"><span class="text-gray-500 shrink-0">Location</span><span class="font-semibold text-right">${escapeHtml(b.venue_name || '—')}</span></div>
-        <div class="flex justify-between gap-4"><span class="text-gray-500 shrink-0">Email</span><span class="text-right break-all">${escapeHtml(b.client_email || '—')}</span></div>
-        <div class="flex justify-between gap-4"><span class="text-gray-500 shrink-0">Phone</span><span class="text-right">${escapeHtml(b.client_phone)}</span></div>
-        <div class="flex justify-between gap-4"><span class="text-gray-500 shrink-0">Date</span><span class="text-right">${escapeHtml(b.booking_date)}${b.number_of_days > 1 ? ' → ' + escapeHtml(b.end_date) : ''}</span></div>
-        <div class="flex justify-between gap-4"><span class="text-gray-500 shrink-0">Time Slot</span><span class="text-right">${escapeHtml(b.time_slots || 'Full Day')}</span></div>
-        ${b.package ? `<div class="flex justify-between gap-4"><span class="text-gray-500 shrink-0">Package</span><span class="text-right">${escapeHtml(b.package)}</span></div>` : ''}
-        <div class="flex justify-between gap-4 pt-2 border-t"><span class="text-gray-500 shrink-0">Amount</span><span class="font-bold text-purple-700 text-right">₱${parseFloat(b.total_amount).toLocaleString('en-PH', {minimumFractionDigits:2})}</span></div>
+        <div class="flex justify-between gap-4"><span class="text-fg-muted shrink-0">Location</span><span class="font-semibold text-right">${escapeHtml(b.venue_name || '—')}</span></div>
+        <div class="flex justify-between gap-4"><span class="text-fg-muted shrink-0">Email</span><span class="text-right break-all">${escapeHtml(b.client_email || '—')}</span></div>
+        <div class="flex justify-between gap-4"><span class="text-fg-muted shrink-0">Phone</span><span class="text-right">${escapeHtml(b.client_phone)}</span></div>
+        <div class="flex justify-between gap-4"><span class="text-fg-muted shrink-0">Date</span><span class="text-right">${escapeHtml(b.booking_date)}${b.number_of_days > 1 ? ' → ' + escapeHtml(b.end_date) : ''}</span></div>
+        <div class="flex justify-between gap-4"><span class="text-fg-muted shrink-0">Time Slot</span><span class="text-right">${escapeHtml(b.time_slots || 'Full Day')}</span></div>
+        ${b.package ? `<div class="flex justify-between gap-4"><span class="text-fg-muted shrink-0">Package</span><span class="text-right">${escapeHtml(b.package)}</span></div>` : ''}
+        <div class="flex justify-between gap-4 pt-2 border-t"><span class="text-fg-muted shrink-0">Amount</span><span class="font-bold text-accent text-right">₱${parseFloat(b.total_amount).toLocaleString('en-PH', {minimumFractionDigits:2})}</span></div>
     `;
     document.getElementById('bookingModal').classList.remove('hidden');
 }

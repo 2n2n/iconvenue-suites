@@ -77,7 +77,7 @@ iconvenue-db: nightly mariadb-dump → gs://icon-events-513902-db-backups (via P
 
 ## Frontend design system (as of 2026-12-07)
 
-Decisions: [2026-12-07-saas-design-tokens](decisions/2026-12-07-saas-design-tokens.md), [2026-12-07-heroicons-sweep](decisions/2026-12-07-heroicons-sweep.md). Mockup: https://claude.ai/artifact/6GqpRaT3CeteJz4YNgVe1i
+Decisions: [2026-12-07-saas-design-tokens](decisions/2026-12-07-saas-design-tokens.md), [2026-12-07-heroicons-sweep](decisions/2026-12-07-heroicons-sweep.md), [2026-12-07-token-class-migration](decisions/2026-12-07-token-class-migration.md). Mockup: https://claude.ai/artifact/6GqpRaT3CeteJz4YNgVe1i
 
 - **Tokens live in one place:** `resources/views/layouts/app.blade.php`.
   - `:root` holds the CSS variables as RGB channels. The inline `tailwind.config` maps them to Tailwind colors.
@@ -114,11 +114,22 @@ Decisions: [2026-12-07-saas-design-tokens](decisions/2026-12-07-saas-design-toke
     Blade compiles it.
   - Font Awesome has been removed from the admin (Phase 2). Don't add `fa-` icons.
 - **Rules for new markup:**
-  - No raw hex values or inline `style` colors.
-  - No `purple`/`pink`/`indigo`/`gray` color classes.
-  - Use the token classes and component classes.
-- **Legacy overrides.** The `!important` override block in `app.blade.php` repaints those legacy classes for pages that
-  haven't been migrated. It shrinks as modules migrate in Phase 3.
+  - No raw hex values or inline `style` colors. In a `<style>` block, use `rgb(var(--token))`.
+  - No Tailwind palette colors (`gray`, `purple`, `blue`, `green`, `red`, `yellow`, …). Use the token classes and
+    component classes. Map a color by its meaning:
+    - primary → `accent`
+    - informational → `info`
+    - positive → `success`
+    - destructive or error → `danger`
+    - caution or pending → `warning`
+  - Status buttons and badges are tinted: `bg-success/15 text-success border border-success/30`. Only the primary
+    action is solid gold: `bg-accent text-on-accent`. Dots, bars and swatches stay solid (`bg-success`).
+  - A bare `border` or `divide-y` already uses the gold hairline, because the theme's default border color is `line`.
+  - Don't build class names from pieces (`text-{{ $x }}-600`). Choose whole token classes in the condition instead.
+- **No legacy overrides remain.** Phase 3 moved every admin view onto token classes and removed the `!important`
+  repaint ([2026-12-07-token-class-migration](decisions/2026-12-07-token-class-migration.md)).
+  - `app.blade.php` keeps only base element styles: form controls, `th`, row hover, links, scrollbar.
+  - The unrouted `public/*` pages were not migrated.
 
 ## Legacy policy
 **New code only.** Existing fat controllers are left as they are unless a refactor is explicitly requested and approved. New actions — even inside a legacy controller — follow the target architecture.

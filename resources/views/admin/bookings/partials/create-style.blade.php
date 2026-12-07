@@ -1,23 +1,23 @@
         <style>
         .venue-filter-tab.active {
-            background-color: #8B5CF6;
-            color: white;
+            background-color: rgb(var(--accent));
+            color: rgb(var(--on-accent));
             box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
         }
         
         .venue-filter-tab.inactive {
             background-color: transparent;
-            color: #6B7280;
+            color: rgb(var(--fg-muted));
         }
         
         .venue-filter-tab:hover {
-            background-color: #7C3AED;
-            color: white;
+            background-color: rgb(var(--accent-hover));
+            color: rgb(var(--on-accent));
         }
         
         .venue-filter-tab.inactive:hover {
-            background-color: #F3F4F6;
-            color: #374151;
+            background-color: rgb(var(--surface-raised));
+            color: rgb(var(--fg));
         }
         
         /* Add-ons Styles */
@@ -26,8 +26,8 @@
         }
 
         .addon-checkbox:checked + .addon-checkbox-custom {
-            background-color: #EA580C;
-            border-color: #EA580C;
+            background-color: rgb(var(--accent));
+            border-color: rgb(var(--accent));
         }
 
         .addon-item {
@@ -36,7 +36,7 @@
         }
 
         .addon-item:hover:not(.opacity-60) {
-            border-color: #FB923C;
+            border-color: rgb(var(--accent) / 0.6);
         }
 
         .addon-item.opacity-60 {
@@ -63,8 +63,8 @@
         }
 
         .quantity-btn:hover:not(:disabled) {
-            background-color: #EA580C;
-            color: white;
+            background-color: rgb(var(--accent));
+            color: rgb(var(--on-accent));
         }
 
         .quantity-btn:disabled {
@@ -73,23 +73,23 @@
 
         .addon-quantity-input:focus {
             outline: none;
-            border-color: #EA580C;
-            box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.1);
+            border-color: rgb(var(--accent));
+            box-shadow: 0 0 0 2px rgb(var(--accent) / 0.15);
         }
 
         .quantity-btn:read-only {
-            background-color: #f3f4f6;
+            background-color: rgb(var(--surface-raised));
             cursor: not-allowed;
         }
         
         /* Prevent button from submitting form */
         .quantity-btn[type="button"] {
-            background: #e5e7eb;
+            background: rgb(var(--surface-raised));
         }
         
         .quantity-btn[type="button"]:hover:not(:disabled) {
-            background-color: #EA580C;
-            color: white;
+            background-color: rgb(var(--accent));
+            color: rgb(var(--on-accent));
         }
         
         /* Discount Styles */
@@ -99,7 +99,7 @@
         }
 
         .discount-type-radio:checked + .discount-radio-custom {
-            border-color: #DC2626;
+            border-color: rgb(var(--danger));
         }
 
         .discount-type-radio:checked + .discount-radio-custom div {
@@ -108,7 +108,7 @@
         
         /* Prevent layout shifts and page jumps */
         .discount-radio-custom:hover {
-            border-color: #F87171;
+            border-color: rgb(var(--danger) / 0.7);
             transform: scale(1.02);
         }
         
@@ -132,11 +132,11 @@
         }
         
         .discount-option:hover {
-            background-color: #FEF2F2;
+            background-color: rgb(239 68 68 / 0.10);
         }
         
         .discount-option:active {
-            background-color: #FEE2E2;
+            background-color: rgb(239 68 68 / 0.16);
             transform: translateY(1px);
         }
         
@@ -151,7 +151,7 @@
         
         /* Smooth focus states */
         .discount-option:focus-within {
-            outline: 2px solid #DC2626;
+            outline: 2px solid rgb(var(--danger));
             outline-offset: 2px;
         }
         
@@ -206,7 +206,7 @@
         }
 
         .time-slot-radio:checked + .time-slot-radio-custom {
-            border-color: #8B5CF6;
+            border-color: rgb(var(--accent));
         }
 
         .time-slot-radio:checked + .time-slot-radio-custom div {
@@ -229,7 +229,7 @@
         }
         
         .time-slot-option:hover {
-            background-color: #F3F4F6;
+            background-color: rgb(var(--surface-raised));
         }
         
         .time-slot-checkbox-custom {
@@ -238,8 +238,8 @@
         }
 
         .time-slot-checkbox:checked + .time-slot-checkbox-custom {
-            background-color: #8B5CF6;
-            border-color: #8B5CF6;
+            background-color: rgb(var(--accent));
+            border-color: rgb(var(--accent));
         }
 
         .time-slot-checkbox:checked + .time-slot-checkbox-custom i {
@@ -260,7 +260,7 @@
         }
         
         .time-slot-checkbox-option:hover {
-            background-color: #F9FAFB;
+            background-color: rgb(var(--surface-sunken));
         }
         
         /* Booking form layout adjustments for floating price widget */

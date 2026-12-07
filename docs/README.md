@@ -12,6 +12,7 @@ The written record of what we planned, discussed and agreed. Every approved plan
 - `modules/<module>.md` — living docs per module (create when a module first changes)
 
 ### Decisions (newest first)
+- [2026-12-07 — Move admin views onto design-token classes (Phase 3)](decisions/2026-12-07-token-class-migration.md)
 - [2026-12-07 — Replace Font Awesome with Heroicons across the admin (Phase 2)](decisions/2026-12-07-heroicons-sweep.md)
 - [2026-12-07 — Design tokens and a compact SaaS shell (Phase 1: tokens, Heroicons, flat gold)](decisions/2026-12-07-saas-design-tokens.md)
 - [2026-12-07 — Activity Log (admin only, spatie/laravel-activitylog)](decisions/2026-12-07-activity-log.md)

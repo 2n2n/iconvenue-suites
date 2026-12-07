@@ -3,100 +3,100 @@
 @section('page-title', 'Record Payment')
 
 @section('main-content')
-<div class="bg-white rounded-lg shadow p-6 mb-6">
-    <h3 class="text-xl font-bold mb-4 text-gray-800">Booking Information</h3>
-    <div class="grid md:grid-cols-3 gap-4 bg-gray-50 p-4 rounded-lg">
+<div class="bg-surface border border-line rounded-lg shadow p-6 mb-6">
+    <h3 class="text-xl font-bold mb-4 text-fg">Booking Information</h3>
+    <div class="grid md:grid-cols-3 gap-4 bg-surface-sunken p-4 rounded-lg">
         <div>
-            <p class="text-gray-600 text-sm">Client</p>
-            <p class="font-semibold text-gray-800">{{ $booking->client_name }}</p>
+            <p class="text-fg-muted text-sm">Client</p>
+            <p class="font-semibold text-fg">{{ $booking->client_name }}</p>
         </div>
         <div>
-            <p class="text-gray-600 text-sm">Venue</p>
-            <p class="font-semibold text-gray-800">{{ $booking->venue->name }}</p>
+            <p class="text-fg-muted text-sm">Venue</p>
+            <p class="font-semibold text-fg">{{ $booking->venue->name }}</p>
         </div>
         <div>
-            <p class="text-gray-600 text-sm">Total Amount</p>
-            <p class="font-semibold text-gray-800">₱{{ number_format($booking->total_amount, 2) }}</p>
+            <p class="text-fg-muted text-sm">Total Amount</p>
+            <p class="font-semibold text-fg">₱{{ number_format($booking->total_amount, 2) }}</p>
         </div>
         <div>
-            <p class="text-gray-600 text-sm">Paid Amount</p>
-            <p class="font-semibold text-green-600">₱{{ number_format($paidAmount, 2) }}</p>
+            <p class="text-fg-muted text-sm">Paid Amount</p>
+            <p class="font-semibold text-success">₱{{ number_format($paidAmount, 2) }}</p>
         </div>
         <div>
-            <p class="text-gray-600 text-sm">Balance</p>
-            <p class="font-semibold text-red-600">₱{{ number_format($balance, 2) }}</p>
+            <p class="text-fg-muted text-sm">Balance</p>
+            <p class="font-semibold text-danger">₱{{ number_format($balance, 2) }}</p>
         </div>
     </div>
 </div>
 
 @if($balance <= 0)
-<div class="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
-    <x-hi name="check-circle" class="text-green-600 text-3xl mb-3" />
-    <p class="font-semibold text-green-800 text-lg">This booking is fully paid.</p>
-    <a href="{{ route('admin.bookings.show', $booking) }}" class="inline-block mt-4 bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
+<div class="bg-success/10 border border-success/30 rounded-lg p-6 text-center">
+    <x-hi name="check-circle" class="text-success text-3xl mb-3" />
+    <p class="font-semibold text-success text-lg">This booking is fully paid.</p>
+    <a href="{{ route('admin.bookings.show', $booking) }}" class="inline-block mt-4 bg-surface-raised text-fg px-6 py-3 rounded-lg hover:bg-surface-raised transition">
         Back to Booking
     </a>
 </div>
 @else
-<div class="bg-white rounded-lg shadow p-6">
-    <h3 class="text-xl font-bold mb-4 text-gray-800">Payment Details</h3>
+<div class="bg-surface border border-line rounded-lg shadow p-6">
+    <h3 class="text-xl font-bold mb-4 text-fg">Payment Details</h3>
     
     <form action="{{ route('admin.payments.store') }}" method="POST" enctype="multipart/form-data" id="paymentForm">
         @csrf
         <input type="hidden" name="booking_id" value="{{ $booking->id }}">
         
         <div class="mb-6">
-            <label class="block text-gray-700 font-semibold mb-3">Payment Type *</label>
+            <label class="block text-fg font-semibold mb-3">Payment Type *</label>
             <div class="grid md:grid-cols-2 gap-4">
-                <label class="payment-type-option cursor-pointer border-2 rounded-lg p-4 transition-all {{ old('payment_type', 'full') === 'full' ? 'border-green-500 bg-green-50' : 'border-gray-200 hover:border-green-300' }}" data-type="full">
+                <label class="payment-type-option cursor-pointer border-2 rounded-lg p-4 transition-all {{ old('payment_type', 'full') === 'full' ? 'border-success bg-success/10' : 'border-line hover:border-success/30' }}" data-type="full">
                     <input type="radio" name="payment_type" value="full" class="sr-only payment-type-radio" {{ old('payment_type', 'full') === 'full' ? 'checked' : '' }}>
                     <div class="flex items-start">
-                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                            <x-hi name="bolt" class="text-green-600" />
+                        <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <x-hi name="bolt" class="text-success" />
                         </div>
                         <div>
-                            <p class="font-semibold text-gray-800">Full Payment</p>
-                            <p class="text-sm text-gray-600 mt-1">Pay remaining balance in one step</p>
-                            <p class="text-sm font-semibold text-green-700 mt-2">₱{{ number_format($balance, 2) }}</p>
-                            <span class="inline-block mt-2 px-2 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">Fast transaction — auto-verified</span>
+                            <p class="font-semibold text-fg">Full Payment</p>
+                            <p class="text-sm text-fg-muted mt-1">Pay remaining balance in one step</p>
+                            <p class="text-sm font-semibold text-success mt-2">₱{{ number_format($balance, 2) }}</p>
+                            <span class="inline-block mt-2 px-2 py-1 bg-success/10 text-success text-xs font-semibold rounded-full">Fast transaction — auto-verified</span>
                         </div>
                     </div>
                 </label>
 
-                <label class="payment-type-option cursor-pointer border-2 rounded-lg p-4 transition-all {{ old('payment_type') === 'partial' ? 'border-purple-500 bg-purple-50' : 'border-gray-200 hover:border-purple-300' }}" data-type="partial">
+                <label class="payment-type-option cursor-pointer border-2 rounded-lg p-4 transition-all {{ old('payment_type') === 'partial' ? 'border-accent bg-accent/10' : 'border-line hover:border-accent/30' }}" data-type="partial">
                     <input type="radio" name="payment_type" value="partial" class="sr-only payment-type-radio" {{ old('payment_type') === 'partial' ? 'checked' : '' }}>
                     <div class="flex items-start">
-                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
-                            <x-hi name="circle-stack" class="text-purple-600" />
+                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <x-hi name="circle-stack" class="text-accent" />
                         </div>
                         <div>
-                            <p class="font-semibold text-gray-800">Partial Payment</p>
-                            <p class="text-sm text-gray-600 mt-1">Record a custom amount</p>
-                            <p class="text-sm text-gray-500 mt-2">Pending until manually verified</p>
+                            <p class="font-semibold text-fg">Partial Payment</p>
+                            <p class="text-sm text-fg-muted mt-1">Record a custom amount</p>
+                            <p class="text-sm text-fg-muted mt-2">Pending until manually verified</p>
                         </div>
                     </div>
                 </label>
             </div>
             @error('payment_type')
-            <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+            <p class="text-danger text-sm mt-2">{{ $message }}</p>
             @enderror
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Amount *</label>
+                <label class="block text-fg font-semibold mb-2">Amount *</label>
                 <input type="number" name="amount" id="paymentAmount" dusk="payment-amount" value="{{ old('amount', old('payment_type', 'full') === 'partial' ? '' : number_format($balance, 2, '.', '')) }}" required min="0.01" max="{{ number_format($balance, 2, '.', '') }}" step="0.01"
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40"
                     placeholder="0.00">
                 @error('amount')
-                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                <p class="text-danger text-sm mt-1">{{ $message }}</p>
                 @enderror
-                <p id="amountHint" class="text-sm text-gray-500 mt-1">Full balance will be paid and verified immediately.</p>
+                <p id="amountHint" class="text-sm text-fg-muted mt-1">Full balance will be paid and verified immediately.</p>
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Payment Method</label>
-                <select name="payment_method" dusk="payment-method" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                <label class="block text-fg font-semibold mb-2">Payment Method</label>
+                <select name="payment_method" dusk="payment-method" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
                     <option value="">Select Method</option>
                     <option value="Cash" {{ old('payment_method') === 'Cash' ? 'selected' : '' }}>Cash</option>
                     <option value="Bank Transfer" {{ old('payment_method') === 'Bank Transfer' ? 'selected' : '' }}>Bank Transfer</option>
@@ -108,53 +108,53 @@
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Reference Number</label>
+                <label class="block text-fg font-semibold mb-2">Reference Number</label>
                 <input type="text" name="reference_number" value="{{ old('reference_number') }}"
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40"
                     placeholder="Transaction/Reference Number">
             </div>
 
             <div>
-                <label class="block text-gray-700 font-semibold mb-2">Payment Proof (Image)</label>
+                <label class="block text-fg font-semibold mb-2">Payment Proof (Image)</label>
                 <input type="file" name="proof_image" accept="image/*" id="proofImageInput"
-                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40"
                     onchange="previewPaymentImage(event)">
                 @error('proof_image')
-                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                <p class="text-danger text-sm mt-1">{{ $message }}</p>
                 @enderror
-                <p class="text-sm text-gray-500 mt-1">Upload receipt, screenshot, or payment confirmation (Max: 2MB)</p>
+                <p class="text-sm text-fg-muted mt-1">Upload receipt, screenshot, or payment confirmation (Max: 2MB)</p>
                 
                 <div id="paymentImagePreview" class="mt-4 hidden">
-                    <p class="text-sm text-gray-600 mb-2">Preview:</p>
+                    <p class="text-sm text-fg-muted mb-2">Preview:</p>
                     <img id="paymentPreview" class="max-w-full h-48 object-contain rounded-lg shadow border">
                 </div>
             </div>
         </div>
 
         <div class="mt-6">
-            <label class="block text-gray-700 font-semibold mb-2">Notes</label>
+            <label class="block text-fg font-semibold mb-2">Notes</label>
             <textarea name="notes" rows="4" 
-                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40"
                 placeholder="Additional notes about this payment...">{{ old('notes') }}</textarea>
         </div>
 
         <div class="mt-8 flex space-x-4">
-            <button type="submit" id="submitPaymentBtn" dusk="payment-submit" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+            <button type="submit" id="submitPaymentBtn" dusk="payment-submit" class="bg-success/15 border border-success/30 text-success px-6 py-3 rounded-lg hover:bg-success/25 transition">
                 <x-hi name="bolt" class="mr-2" />Record Full Payment
             </button>
-            <a href="{{ route('admin.bookings.show', $booking) }}" class="bg-gray-300 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-400 transition">
+            <a href="{{ route('admin.bookings.show', $booking) }}" class="bg-surface-raised text-fg px-6 py-3 rounded-lg hover:bg-surface-raised transition">
                 Cancel
             </a>
         </div>
     </form>
 </div>
 
-<div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
+<div class="bg-info/10 border border-info/30 rounded-lg p-4 mt-6">
     <div class="flex items-start">
-        <x-hi name="information-circle" class="text-blue-600 text-xl mr-3 mt-1" />
+        <x-hi name="information-circle" class="text-accent text-xl mr-3 mt-1" />
         <div>
-            <p class="font-semibold text-blue-800 mb-2">Payment Recording Tips:</p>
-            <ul class="text-blue-700 text-sm space-y-1">
+            <p class="font-semibold text-info mb-2">Payment Recording Tips:</p>
+            <ul class="text-accent text-sm space-y-1">
                 <li>• Use <strong>Full Payment</strong> for walk-in or on-the-spot payments — it verifies and confirms the booking in one step</li>
                 <li>• Use <strong>Partial Payment</strong> when the client pays in installments — verify each payment after review</li>
                 <li>• Upload a clear image of the payment proof when available</li>
@@ -203,30 +203,30 @@ function updatePaymentTypeUI(type) {
 
     options.forEach(option => {
         const isActive = option.dataset.type === type;
-        option.classList.remove('border-green-500', 'bg-green-50', 'border-purple-500', 'bg-purple-50', 'border-gray-200');
+        option.classList.remove('border-success', 'bg-success/10', 'border-accent', 'bg-accent/10', 'border-line');
         if (isActive) {
-            option.classList.add(type === 'full' ? 'border-green-500' : 'border-purple-500');
-            option.classList.add(type === 'full' ? 'bg-green-50' : 'bg-purple-50');
+            option.classList.add(type === 'full' ? 'border-success' : 'border-accent');
+            option.classList.add(type === 'full' ? 'bg-success/10' : 'bg-accent/10');
         } else {
-            option.classList.add('border-gray-200');
+            option.classList.add('border-line');
         }
     });
 
     if (type === 'full') {
         amountInput.value = paymentBalance.toFixed(2);
         amountInput.readOnly = true;
-        amountInput.classList.add('bg-gray-100');
+        amountInput.classList.add('bg-surface-sunken');
         amountHint.textContent = 'Full balance will be paid and verified immediately.';
-        submitBtn.className = 'bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition';
+        submitBtn.className = 'bg-success/15 border border-success/30 text-success px-6 py-3 rounded-lg hover:bg-success/25 transition';
         submitBtn.innerHTML = heroIcon('bolt', 'mr-2') + 'Record Full Payment';
     } else {
         amountInput.readOnly = false;
-        amountInput.classList.remove('bg-gray-100');
+        amountInput.classList.remove('bg-surface-sunken');
         if (parseFloat(amountInput.value) === paymentBalance) {
             amountInput.value = '';
         }
         amountHint.textContent = 'Enter the amount received. Payment stays pending until verified.';
-        submitBtn.className = 'bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition';
+        submitBtn.className = 'bg-accent text-on-accent px-6 py-3 rounded-lg hover:bg-accent-hover transition';
         submitBtn.innerHTML = heroIcon('check', 'mr-2') + 'Record Payment';
     }
 }
