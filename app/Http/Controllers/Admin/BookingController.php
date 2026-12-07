@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\BookingStatusNotification;
 use App\Models\Booking;
 use App\Models\Venue;
+use App\Services\Booking\PastEntryService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +22,11 @@ class BookingController extends Controller
             $query->where('status', $request->status);
         }
 
+        // Past events waiting for an admin (docs/decisions/2026-12-07-encode-past-events.md)
+        if ($request->approval === Booking::APPROVAL_PENDING) {
+            $query->awaitingApproval();
+        }
+
         if ($request->search) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -31,11 +37,18 @@ class BookingController extends Controller
             });
         }
 
-        $bookings = $query->latest()->paginate(15);
+        $bookings = $query->latest()->paginate(15)->withQueryString();
+        $awaitingApprovalCount = auth()->user()->isAdmin() ? Booking::awaitingApproval()->count() : 0;
 
-        return view('admin.bookings.index', compact('bookings'));
+        return view('admin.bookings.index', compact('bookings', 'awaitingApprovalCount'));
     }
 
+    /**
+     * Shows the calendar until a venue and date are picked, then the booking form.
+     * A date before today opens the form in past-event mode (the calendar warns first).
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
     public function create(Request $request)
     {
         if (! $request->filled('venue_id') || ! $request->filled('booking_date')) {
@@ -49,6 +62,7 @@ class BookingController extends Controller
         $platforms = \App\Models\BookingPlatform::active()->ordered()->get();
         $addons = \App\Models\VenueAddon::active()->orderBy('category')->orderBy('sort_order')->get()->groupBy('category');
         $selectedVenueId = $request->get('venue_id');
+        $isPastEntry = rescue(fn () => Carbon::parse($request->get('booking_date'))->lt(Carbon::today()), false, false);
 
         $venuePackages = $venues->mapWithKeys(function ($venue) {
             return [$venue->id => $venue->activePackages->map(function ($package) {
@@ -64,17 +78,28 @@ class BookingController extends Controller
             })];
         });
 
-        return view('admin.bookings.create', compact('venues', 'addons', 'selectedVenueId', 'venuePackages', 'platforms'));
+        return view('admin.bookings.create', compact('venues', 'addons', 'selectedVenueId', 'venuePackages', 'platforms', 'isPastEntry'));
     }
 
-    public function store(Request $request)
+    /**
+     * Creates a booking. In past-event mode (`is_past_entry`) it records an event that already ended.
+     *
+     * - Past events: the date is before today and the booking ended before today.
+     * - Past events take no add-on stock and send no client email.
+     * - Staff-encoded past events wait for admin approval; admin-encoded ones are approved at once.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
+    public function store(Request $request, PastEntryService $pastEntries)
     {
+        $isPastEntry = $request->boolean('is_past_entry');
+
         $validated = $request->validate([
             'venue_id' => 'required|exists:venues_and_suites,id',
             'client_name' => 'required|string|max:255',
             'client_email' => 'nullable|email',
             'client_phone' => 'required|string',
-            'booking_date' => 'required|date|after_or_equal:today',
+            'booking_date' => $isPastEntry ? 'required|date|before:today' : 'required|date|after_or_equal:today',
             'number_of_days' => 'nullable|integer|min:1|max:365',
             'time_slot_type' => 'nullable|in:full_day,multiple',
             'time_slots' => 'nullable|array',
@@ -94,11 +119,12 @@ class BookingController extends Controller
         ], [
             'booking_platform_id.exists' => 'The selected booking platform is not available.',
             'booking_date.after_or_equal' => 'Cannot book past dates. Please select today or a future date.',
+            'booking_date.before' => 'A past event must be dated before today.',
         ]);
 
-        // Additional check for past dates
+        // Additional check for past dates (past-event mode allows them)
         $bookingDate = \Carbon\Carbon::parse($validated['booking_date']);
-        if ($bookingDate->isPast() && ! $bookingDate->isToday()) {
+        if (! $isPastEntry && $bookingDate->isPast() && ! $bookingDate->isToday()) {
             return back()->withErrors([
                 'booking_date' => 'Cannot book past dates. The selected date has already passed. Please choose today or a future date.',
             ])->withInput();
@@ -177,6 +203,12 @@ class BookingController extends Controller
         } else {
             // For single-day bookings or venues, end_date is same as booking_date
             $validated['end_date'] = $validated['booking_date'];
+        }
+
+        if ($isPastEntry && ! $pastEntries->hasEnded($validated['end_date'])) {
+            return back()->withErrors([
+                'number_of_days' => 'This stay has not ended yet, so it is not a past event. Book it from today instead.',
+            ])->withInput();
         }
 
         $requestedTimeSlots = ($request->time_slot_type === 'multiple' && ! empty($validated['time_slots']))
@@ -269,8 +301,8 @@ class BookingController extends Controller
             foreach ($addons as $addon) {
                 $quantity = $request->addon_quantities[$addon->id] ?? 1;
 
-                // Check stock availability
-                if ($addon->track_stock && $addon->stock_quantity < $quantity) {
+                // Check stock availability (past events take no stock)
+                if (! $isPastEntry && $addon->track_stock && $addon->stock_quantity < $quantity) {
                     return back()->withErrors(['addons' => "Insufficient stock for {$addon->name}. Only {$addon->stock_quantity} available."])->withInput();
                 }
 
@@ -309,13 +341,14 @@ class BookingController extends Controller
         $validated['status'] = 'pending'; // Stays pending until payment is verified
 
         // Wrap booking creation, addon attachment, and stock decrement in a transaction
-        $booking = DB::transaction(function () use ($validated, $selectedAddons) {
+        $booking = DB::transaction(function () use ($validated, $selectedAddons, $isPastEntry, $pastEntries) {
             $booking = Booking::create($validated);
 
             if (! empty($selectedAddons)) {
                 $booking->addons()->attach($selectedAddons);
 
-                foreach ($selectedAddons as $addonId => $data) {
+                // Past events record their add-ons but never take stock
+                foreach ($isPastEntry ? [] : $selectedAddons as $addonId => $data) {
                     $addon = \App\Models\VenueAddon::find($addonId);
                     if ($addon && $addon->track_stock) {
                         $addon->decrement('stock_quantity', $data['quantity']);
@@ -323,8 +356,18 @@ class BookingController extends Controller
                 }
             }
 
+            if ($isPastEntry) {
+                $pastEntries->recordEncoding($booking, auth()->user());
+            }
+
             return $booking;
         });
+
+        if ($isPastEntry) {
+            return redirect()->route('admin.bookings.show', $booking)->with('success', auth()->user()->isAdmin()
+                ? 'Past event recorded as completed and approved under your name.'
+                : 'Past event saved and sent to an admin for approval.');
+        }
 
         // Load relationships for email (outside transaction)
         $booking->load(['venue', 'package', 'addons']);
@@ -345,13 +388,20 @@ class BookingController extends Controller
 
     public function show(Booking $booking)
     {
-        $booking->load(['venue', 'package', 'platform', 'staff', 'payments.verifiedBy']);
+        $booking->load(['venue', 'package', 'platform', 'staff', 'approver', 'changeLogs.user', 'payments.verifiedBy']);
 
         return view('admin.bookings.show', compact('booking'));
     }
 
+    /**
+     * Opens the edit form. Past events can be edited by admins only.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
     public function edit(Booking $booking)
     {
+        abort_if($booking->isPastEntry() && ! auth()->user()->isAdmin(), 403, 'Only admins can edit past events.');
+
         $venues = Venue::with(['activePackages', 'platformRates'])->where('is_active', true)->get();
         // Active platforms, plus the booking's own platform if it has since been deactivated
         $platforms = \App\Models\BookingPlatform::query()
@@ -376,20 +426,30 @@ class BookingController extends Controller
         return view('admin.bookings.edit', compact('booking', 'venues', 'venuePackages', 'platforms'));
     }
 
-    public function update(Request $request, Booking $booking)
+    /**
+     * Saves an edited booking. Past events: admins only, the date stays in the past,
+     * the status is kept, and every changed field is logged under the admin's name.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
+    public function update(Request $request, Booking $booking, PastEntryService $pastEntries)
     {
+        $isPastEntry = $booking->isPastEntry();
+        abort_if($isPastEntry && ! auth()->user()->isAdmin(), 403, 'Only admins can edit past events.');
+
         $validated = $request->validate([
             'venue_id' => 'required|exists:venues_and_suites,id',
             'package_id' => 'nullable|exists:venue_packages,id',
             'client_name' => 'required|string|max:255',
             'client_email' => 'nullable|email',
             'client_phone' => 'required|string',
-            'booking_date' => 'required|date|after_or_equal:today',
+            'booking_date' => $isPastEntry ? 'required|date|before:today' : 'required|date|after_or_equal:today',
             'number_of_days' => 'nullable|integer|min:1|max:365',
             'time_slot_type' => 'nullable|in:full_day,multiple',
             'time_slots' => 'nullable|array',
             'time_slots.*' => 'in:morning,afternoon,evening',
-            'status' => 'required|in:pending,confirmed,cancelled,completed',
+            // Past events keep their status; the edit form hides the dropdown for them
+            'status' => $isPastEntry ? 'nullable' : 'required|in:pending,confirmed,cancelled,completed',
             'notes' => 'nullable|string',
             // Active platforms, or the booking's current one even if since deactivated
             'booking_platform_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('booking_platforms', 'id')
@@ -398,11 +458,16 @@ class BookingController extends Controller
         ], [
             'booking_platform_id.exists' => 'The selected booking platform is not available.',
             'booking_date.after_or_equal' => 'Cannot book past dates. Please select today or a future date.',
+            'booking_date.before' => 'A past event must stay dated before today.',
         ]);
 
-        // Additional check for past dates
+        if ($isPastEntry) {
+            $validated['status'] = $booking->status;
+        }
+
+        // Additional check for past dates (past events must stay in the past)
         $bookingDate = \Carbon\Carbon::parse($validated['booking_date']);
-        if ($bookingDate->isPast() && ! $bookingDate->isToday()) {
+        if (! $isPastEntry && $bookingDate->isPast() && ! $bookingDate->isToday()) {
             return back()->withErrors([
                 'booking_date' => 'Cannot update to a past date. The selected date has already passed. Please choose today or a future date.',
             ])->withInput();
@@ -428,6 +493,12 @@ class BookingController extends Controller
             $validated['end_date'] = $bookingDate->copy()->addDays($days - 1)->format('Y-m-d');
         } else {
             $validated['end_date'] = $validated['booking_date'];
+        }
+
+        if ($isPastEntry && ! $pastEntries->hasEnded($validated['end_date'])) {
+            return back()->withErrors([
+                'number_of_days' => 'A past event must have ended before today. Shorten the stay or move the date.',
+            ])->withInput();
         }
 
         $requestedTimeSlots = ($request->time_slot_type === 'multiple' && ! empty($validated['time_slots']))
@@ -517,6 +588,15 @@ class BookingController extends Controller
 
         $validated['total_amount'] = $venueAmount;
 
+        if ($isPastEntry) {
+            unset($validated['time_slot_type']);
+            $changes = $pastEntries->updateWithLog($booking, $validated, auth()->user());
+
+            return redirect()->route('admin.bookings.show', $booking)->with('success', $changes === []
+                ? 'No changes to save.'
+                : 'Past event updated. '.count($changes).' change(s) logged under your name.');
+        }
+
         $booking->update($validated);
 
         return redirect()->route('admin.bookings.show', $booking)
@@ -531,8 +611,17 @@ class BookingController extends Controller
             ->with('success', 'Booking deleted successfully!');
     }
 
+    /**
+     * Confirms a booking by hand. A past event awaiting approval can only be approved or rejected by an admin.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
     public function confirm(Booking $booking)
     {
+        if ($booking->isAwaitingApproval()) {
+            return back()->withErrors(['booking' => 'This past event is awaiting admin approval.']);
+        }
+
         $previousStatus = $booking->status;
         $booking->update(['status' => 'confirmed']);
 
@@ -554,13 +643,18 @@ class BookingController extends Controller
             ->with('success', 'Booking confirmed successfully! Email notification sent to client.');
     }
 
+    /**
+     * Cancels a booking and returns its add-on stock. Past events took no stock and send no email.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
     public function cancel(Booking $booking)
     {
         $previousStatus = $booking->status;
 
-        // Restore addon stock before cancelling
+        // Restore addon stock before cancelling (past events never took any)
         $booking->load('addons');
-        foreach ($booking->addons as $addon) {
+        foreach ($booking->isPastEntry() ? [] : $booking->addons as $addon) {
             if ($addon->track_stock) {
                 $quantity = $addon->pivot->quantity ?? 1;
                 $addon->increment('stock_quantity', $quantity);
@@ -568,6 +662,10 @@ class BookingController extends Controller
         }
 
         $booking->update(['status' => 'cancelled']);
+
+        if ($booking->isPastEntry()) {
+            return redirect()->route('admin.bookings.index')->with('success', 'Past event cancelled.');
+        }
 
         $booking->load(['venue', 'package']);
 
@@ -584,8 +682,17 @@ class BookingController extends Controller
             ->with('success', 'Booking cancelled successfully! Email notification sent to client.');
     }
 
+    /**
+     * Marks a booking completed by hand. A past event awaiting approval is completed only by an admin's approval.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
     public function complete(Booking $booking)
     {
+        if ($booking->isAwaitingApproval()) {
+            return back()->withErrors(['booking' => 'This past event is awaiting admin approval.']);
+        }
+
         $previousStatus = $booking->status;
         $booking->update(['status' => 'completed']);
 
@@ -735,17 +842,19 @@ class BookingController extends Controller
         ]);
     }
 
+    /**
+     * Day availability for one venue on the calendar.
+     *
+     * - Past days show their real availability, so a free past date can be clicked to encode a past event.
+     * - Today hides slots that have already started.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     *
+     * @param  list<string>  $passedSlots  Slots already started today (empty for other days).
+     * @return array{status: string, can_book: bool, booked_slots: list<string>, available_slots: list<string>}
+     */
     private function calculateVenueDayAvailability(Venue $venue, $dayBookings, bool $isPast, array $passedSlots = []): array
     {
-        if ($isPast) {
-            return [
-                'status' => 'past',
-                'can_book' => false,
-                'booked_slots' => [],
-                'available_slots' => [],
-            ];
-        }
-
         if ($venue->type === 'suite') {
             if ($dayBookings->isNotEmpty()) {
                 return [

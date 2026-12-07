@@ -6,6 +6,45 @@
 <div class="grid md:grid-cols-3 gap-6">
     <!-- Booking Information -->
     <div class="md:col-span-2 space-y-6">
+        @if($booking->isPastEntry())
+        {{-- Past-event audit panel (docs/decisions/2026-12-07-encode-past-events.md) --}}
+        <div class="rounded-lg border p-5 {{ $booking->isAwaitingApproval() ? 'bg-amber-50 border-amber-300' : 'bg-gray-50 border-gray-200' }}" dusk="past-entry-panel">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <p class="font-semibold {{ $booking->isAwaitingApproval() ? 'text-amber-800' : 'text-gray-800' }}">
+                        <i class="fas fa-history mr-2"></i>
+                        Past event{{ $booking->isAwaitingApproval() ? ' – awaiting admin approval' : '' }}
+                    </p>
+                    <p class="text-sm text-gray-700 mt-1" dusk="past-entry-encoded-by">
+                        Encoded by <strong>{{ $booking->staff?->name ?? 'Unknown user' }}</strong> on {{ $booking->created_at->format('M d, Y g:i A') }}
+                    </p>
+                    @if($booking->approval_status === \App\Models\Booking::APPROVAL_APPROVED)
+                    <p class="text-sm text-gray-700" dusk="past-entry-approved-by">
+                        Approved by <strong>{{ $booking->approver?->name ?? 'Unknown user' }}</strong> on {{ $booking->approved_at?->format('M d, Y g:i A') }}
+                    </p>
+                    @endif
+                </div>
+                @if($booking->isAwaitingApproval() && auth()->user()->isAdmin())
+                <div class="flex gap-2 shrink-0">
+                    <form action="{{ route('admin.bookings.approve-past', $booking) }}" method="POST">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" dusk="approve-past"
+                                onclick="return confirm('Approve this past event and record it as Completed under your name?')"
+                                class="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-semibold hover:bg-green-700 transition">
+                            <i class="fas fa-check mr-1"></i>Approve
+                        </button>
+                    </form>
+                    <button type="button" dusk="reject-past" onclick="showRejectPastModal()"
+                            class="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-semibold hover:bg-red-700 transition">
+                        <i class="fas fa-times mr-1"></i>Reject
+                    </button>
+                </div>
+                @endif
+            </div>
+        </div>
+        @endif
+
         <div class="bg-white rounded-lg shadow p-6">
             <h3 class="text-xl font-bold mb-4 text-gray-800">Booking Information</h3>
             
@@ -118,7 +157,7 @@
             <div class="grid md:grid-cols-2 gap-4">
                 <div>
                     <p class="text-gray-600 text-sm">Name</p>
-                    <p class="font-semibold text-gray-800">{{ $booking->client_name }}</p>
+                    <p class="font-semibold text-gray-800" dusk="booking-client-name">{{ $booking->client_name }}</p>
                 </div>
                 <div>
                     <p class="text-gray-600 text-sm">Email</p>
@@ -145,7 +184,7 @@
         <div class="bg-white rounded-lg shadow p-6">
             <div class="flex justify-between items-center mb-4">
                 <h3 class="text-xl font-bold text-gray-800">Payment Records</h3>
-                <a href="{{ route('admin.payments.create', $booking) }}" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition text-sm">
+                <a href="{{ route('admin.payments.create', $booking) }}" dusk="add-payment" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition text-sm">
                     <i class="fas fa-plus mr-2"></i>Add Payment
                 </a>
             </div>
@@ -272,7 +311,7 @@
                 </div>
                 <div class="flex justify-between">
                     <span class="text-gray-600">Payment Status</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold
+                    <span dusk="booking-payment-status" class="px-3 py-1 rounded-full text-xs font-semibold
                         @if($booking->payment_status == 'paid') bg-green-100 text-green-800
                         @elseif($booking->payment_status == 'partial') bg-yellow-100 text-yellow-800
                         @else bg-red-100 text-red-800
@@ -287,8 +326,8 @@
             <h3 class="text-xl font-bold mb-4 text-gray-800">Quick Actions</h3>
             
             <div class="space-y-3">
-                <!-- Status Actions -->
-                @if($booking->status == 'confirmed')
+                <!-- Status Actions (past events are completed by approval, not by hand) -->
+                @if($booking->status == 'confirmed' && ! $booking->isPastEntry())
                 <form action="{{ route('admin.bookings.complete', $booking) }}" method="POST">
                     @csrf
                     @method('PATCH')
@@ -309,11 +348,17 @@
                 @endif
                 
                 <!-- Management Actions -->
+                @if(! $booking->isPastEntry() || auth()->user()->isAdmin())
                 <div class="border-t pt-3 mt-3">
-                    <a href="{{ route('admin.bookings.edit', $booking) }}" class="block w-full text-center bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-800 transition-all duration-200 font-semibold">
+                    <a href="{{ route('admin.bookings.edit', $booking) }}" dusk="edit-booking" class="block w-full text-center bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-800 transition-all duration-200 font-semibold">
                         <i class="fas fa-edit mr-2"></i>Edit Details
                     </a>
                 </div>
+                @else
+                <p class="border-t pt-3 mt-3 text-sm text-gray-500" dusk="past-entry-edit-locked">
+                    <i class="fas fa-lock mr-1"></i>Only admins can edit past events.
+                </p>
+                @endif
                 
                 <!-- Delete Button (For Completed or Cancelled Bookings) -->
                 @if($booking->status == 'cancelled' || $booking->status == 'completed')
@@ -334,6 +379,59 @@
         </div>
     </div>
 </div>
+
+@if($booking->isPastEntry() && $booking->changeLogs->isNotEmpty())
+{{-- Change history of a past event (docs/decisions/2026-12-07-encode-past-events.md) --}}
+<div class="bg-white rounded-lg shadow p-6 mt-6" dusk="change-history">
+    <h3 class="text-xl font-bold mb-4 text-gray-800"><i class="fas fa-clipboard-list mr-2 text-gray-500"></i>Change history</h3>
+    <ul class="divide-y divide-gray-100">
+        @foreach($booking->changeLogs as $log)
+        <li class="py-3">
+            <p class="text-sm text-gray-800">
+                <strong>{{ $log->user?->name ?? 'Unknown user' }}</strong>
+                {{ $log->action }} this booking
+                <span class="text-gray-500">on {{ $log->created_at->format('M d, Y g:i A') }}</span>
+            </p>
+            @if($log->reason)
+            <p class="text-sm text-gray-600 mt-1">Reason: {{ $log->reason }}</p>
+            @endif
+            @foreach($log->describedChanges() as $change)
+            <p class="text-sm text-gray-600 mt-1">
+                {{ $change['label'] }}: <span class="line-through text-gray-400">{{ $change['old'] }}</span> → <span class="font-medium text-gray-800">{{ $change['new'] }}</span>
+            </p>
+            @endforeach
+        </li>
+        @endforeach
+    </ul>
+</div>
+@endif
+
+@if($booking->isAwaitingApproval() && auth()->user()->isAdmin())
+<div id="rejectPastModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+        <h3 class="text-xl font-bold mb-2 text-gray-800">Reject past event</h3>
+        <p class="text-sm text-gray-600 mb-4">The booking is removed from the records. The reason and your name are kept in the log.</p>
+        <form action="{{ route('admin.bookings.reject-past', $booking) }}" method="POST">
+            @csrf
+            @method('PATCH')
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Reason for rejection *</label>
+                <textarea name="rejection_reason" rows="4" required maxlength="500" dusk="rejection-reason"
+                    class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-600"
+                    placeholder="e.g. Duplicate entry, wrong venue, event did not happen..."></textarea>
+            </div>
+            <div class="flex space-x-4">
+                <button type="submit" dusk="confirm-reject-past" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition">
+                    Reject past event
+                </button>
+                <button type="button" onclick="closeRejectPastModal()" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-400 transition">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+@endif
 
 <!-- Reject Modals for each payment -->
 @foreach($booking->payments as $payment)
@@ -365,6 +463,21 @@
 
 @push('scripts')
 <script>
+@if($booking->isAwaitingApproval() && auth()->user()->isAdmin())
+/**
+ * Opens the reason dialog an admin fills in to reject a staff-encoded past event.
+ *
+ * @see docs/decisions/2026-12-07-encode-past-events.md
+ */
+function showRejectPastModal() {
+    document.getElementById('rejectPastModal').classList.remove('hidden');
+}
+
+/** Closes the reject-past-event dialog without rejecting. */
+function closeRejectPastModal() {
+    document.getElementById('rejectPastModal').classList.add('hidden');
+}
+@endif
 @foreach($booking->payments as $payment)
 @if($payment->status == 'pending')
 function showRejectModal{{ $payment->id }}() {

@@ -3,6 +3,14 @@
 @section('page-title', 'Dashboard')
 
 @section('main-content')
+@if($stats['awaiting_approval'] > 0)
+{{-- Past events awaiting admin approval (docs/decisions/2026-12-07-encode-past-events.md) --}}
+<a href="{{ route('admin.bookings.index', ['approval' => 'pending']) }}" dusk="awaiting-approval-alert"
+   class="flex items-center justify-between bg-amber-50 border border-amber-300 rounded-lg p-4 mb-6 text-amber-900 hover:bg-amber-100 transition">
+    <span><i class="fas fa-history mr-2"></i><strong>{{ $stats['awaiting_approval'] }}</strong> past {{ \Illuminate\Support\Str::plural('event', $stats['awaiting_approval']) }} encoded by staff {{ $stats['awaiting_approval'] === 1 ? 'is' : 'are' }} awaiting your approval</span>
+    <span class="text-sm font-semibold">Review <i class="fas fa-arrow-right ml-1"></i></span>
+</a>
+@endif
 <!-- Stats Cards -->
 <div class="grid md:grid-cols-4 gap-6 mb-8">
     <div class="bg-white rounded-lg shadow p-6">

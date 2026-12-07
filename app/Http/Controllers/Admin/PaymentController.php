@@ -116,6 +116,14 @@ class PaymentController extends Controller
         return back()->with('success', $message);
     }
 
+    /**
+     * Verifies a payment and updates the booking's payment status; a fully paid booking becomes Confirmed.
+     *
+     * - Past events never change status from a payment, only their payment status.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     * @see CLAUDE.md Domain rules
+     */
     protected function verifyPayment(Payment $payment, bool $fastTransaction = false): string
     {
         $payment->update([
@@ -127,7 +135,11 @@ class PaymentController extends Controller
         $booking = $payment->booking;
         $totalPaid = $booking->payments()->where('status', 'verified')->sum('amount');
 
-        if ($totalPaid >= $booking->total_amount) {
+        if ($booking->isPastEntry()) {
+            // Past events keep their status (Completed or awaiting approval); payments only move payment_status.
+            // docs/decisions/2026-12-07-encode-past-events.md
+            $booking->update(['payment_status' => $totalPaid >= $booking->total_amount ? 'paid' : 'partial']);
+        } elseif ($totalPaid >= $booking->total_amount) {
             $booking->update([
                 'payment_status' => 'paid',
                 'status' => 'confirmed',
@@ -145,6 +157,12 @@ class PaymentController extends Controller
             }
         } catch (\Exception $e) {
             \Log::error('Failed to send payment verified email: '.$e->getMessage());
+        }
+
+        if ($booking->isPastEntry()) {
+            return $totalPaid >= $booking->total_amount
+                ? 'Payment verified! The past event is now fully paid.'
+                : 'Payment verified! The past event is partially paid.';
         }
 
         if ($fastTransaction && $totalPaid >= $booking->total_amount) {

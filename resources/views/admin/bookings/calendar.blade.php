@@ -10,7 +10,7 @@
                 {{ ($isBookingEntry ?? false) ? 'Select Date to Book' : 'Booking Calendar' }}
             </h2>
             <p class="text-sm text-gray-500 mt-1">
-                Click an open date to create a booking. Click a client name to view booking status and details.
+                Click an open date to create a booking. Click a free past date to encode a past event. Click a client name to view booking status and details.
             </p>
         </div>
         @if($isBookingEntry ?? false)
@@ -89,6 +89,7 @@
     <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-amber-50 border border-amber-300 inline-block"></span> Partially Booked</span>
     <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-red-50 border border-red-200 inline-block"></span> Fully Booked</span>
     <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-blue-100 border border-blue-300 inline-block"></span> Today</span>
+    <span class="flex items-center gap-1 text-xs"><span class="w-3 h-3 rounded bg-gray-100 border border-gray-300 inline-block"></span> Past date: click to encode{{ auth()->user()->isAdmin() ? '' : ' (needs admin approval)' }}</span>
 </div>
 
 <div id="notification" class="hidden mb-3 px-4 py-2 rounded-lg text-sm font-medium"></div>
@@ -128,7 +129,36 @@
     </div>
 </div>
 
+{{-- Past-date warning (docs/decisions/2026-12-07-encode-past-events.md) --}}
+<div id="pastDateWarning" dusk="past-date-warning" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden border-l-4 border-amber-500">
+        <div class="flex items-start justify-between px-6 py-4 border-b bg-amber-50">
+            <div>
+                <p class="text-xs text-amber-700 mb-1" id="pastDateWarningTarget">—</p>
+                <h3 class="font-bold text-amber-900 text-lg"><i class="fas fa-exclamation-triangle mr-2"></i>This date has already passed</h3>
+            </div>
+            <button type="button" onclick="closePastDateWarning()" class="text-gray-400 hover:text-gray-600 text-xl leading-none mt-1">&times;</button>
+        </div>
+        <div class="px-6 py-4 space-y-3 text-sm text-gray-700">
+            <p>You are encoding a <strong>past event</strong>.</p>
+            @if(auth()->user()->isAdmin())
+            <p>It will be recorded as <strong>Completed</strong> and approved under your name ({{ auth()->user()->name }}).</p>
+            @else
+            <p>It will be saved under your name ({{ auth()->user()->name }}) and needs <strong>admin approval</strong> before it counts as completed.</p>
+            @endif
+            <p>No emails are sent to the client and no add-on stock is used. The event must have ended before today.</p>
+        </div>
+        <div class="px-6 py-4 border-t bg-gray-50 flex justify-end gap-2">
+            <button type="button" dusk="past-date-cancel" onclick="closePastDateWarning()" class="px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 text-sm">Cancel</button>
+            <a id="pastDateContinue" dusk="past-date-continue" href="#" class="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 text-sm font-semibold">
+                Continue<i class="fas fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
 <script>
+const TODAY = @json(now()->toDateString());
 const HIGHLIGHT_VENUE_ID = {{ $highlightVenueId ?? 'null' }};
 const CREATE_BOOKING_URL = @json(route('admin.bookings.create'));
 
@@ -286,7 +316,7 @@ function renderSection(body, title, icon, type, venues, data, dayCount) {
             </td>`;
 
         data.days.forEach(d => {
-            const venueDay = d.venues[venue.id] || { bookings: [], availability: { status: 'available', can_book: !d.is_past } };
+            const venueDay = d.venues[venue.id] || { bookings: [], availability: { status: 'available', can_book: true } };
             const bookings = (venueDay.bookings || []).filter(b => !statusFilter || b.status === statusFilter);
             const availability = venueDay.availability || {};
             row += renderDayCell(d, venue, bookings, availability);
@@ -299,14 +329,16 @@ function renderSection(body, title, icon, type, venues, data, dayCount) {
 function renderDayCell(day, venue, bookings, availability) {
     const todayCls = day.is_today ? 'bg-blue-50' : day.is_past ? 'bg-gray-50' : '';
     const status = availability.status || 'available';
-    const canBook = availability.can_book && !day.is_past;
+    // Free past dates are clickable too: they open the past-event warning (docs/decisions/2026-12-07-encode-past-events.md)
+    const canBook = !!availability.can_book;
+    const isPast = !!day.is_past;
 
     let bgCls = '';
     if (status === 'partially-booked') bgCls = 'bg-amber-50';
     else if (status === 'fully-booked') bgCls = 'bg-red-50';
-    else if (status === 'available' && canBook) bgCls = 'hover:bg-green-50';
+    else if (status === 'available' && canBook) bgCls = isPast ? 'hover:bg-amber-50' : 'hover:bg-green-50';
 
-    let html = `<td class="px-1 py-1 border-b border-r align-top min-h-12 ${todayCls} ${bgCls} ${canBook ? 'group cursor-pointer' : ''}"`;
+    let html = `<td dusk="day-${venue.id}-${day.date}" class="px-1 py-1 border-b border-r align-top min-h-12 ${todayCls} ${bgCls} ${canBook ? 'group cursor-pointer' : ''}"`;
 
     if (canBook) {
         html += ` onclick="openCreateBooking('${day.date}', ${venue.id}, '${escapeHtml(venue.name).replace(/'/g, "\\'")}')"`;
@@ -337,17 +369,17 @@ function renderDayCell(day, venue, bookings, availability) {
             html += `<div class="text-center py-1">
                 <span class="text-gray-200 group-hover:hidden text-xs">—</span>
                 <span class="hidden group-hover:inline-flex items-center justify-center w-full">
-                    <span class="bg-green-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap">
-                        <i class="fas fa-plus text-xs mr-0.5"></i>Book
-                    </span>
+                    ${isPast
+                        ? `<span class="bg-amber-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap"><i class="fas fa-history text-xs mr-0.5"></i>Encode</span>`
+                        : `<span class="bg-green-500 text-white text-xs rounded px-1.5 py-0.5 font-semibold whitespace-nowrap"><i class="fas fa-plus text-xs mr-0.5"></i>Book</span>`}
                 </span>
             </div>`;
         } else if (status === 'partially-booked') {
             const slots = (availability.available_slots || []).map(s => slotLabels[s] || s).join(', ');
             html += `<div class="text-center mt-0.5">
                 <span class="hidden group-hover:inline-flex items-center justify-center w-full">
-                    <span class="bg-green-600 text-white text-xs rounded px-1 py-0.5 font-semibold whitespace-nowrap" title="Available: ${slots}">
-                        <i class="fas fa-plus text-xs mr-0.5"></i>Book
+                    <span class="${isPast ? 'bg-amber-500' : 'bg-green-600'} text-white text-xs rounded px-1 py-0.5 font-semibold whitespace-nowrap" title="Available: ${slots}">
+                        <i class="fas ${isPast ? 'fa-history' : 'fa-plus'} text-xs mr-0.5"></i>${isPast ? 'Encode' : 'Book'}
                     </span>
                 </span>
                 <span class="text-amber-600 text-[10px] group-hover:hidden">${slots ? '+' + slots : ''}</span>
@@ -427,8 +459,29 @@ function exportCSV() {
     showNotification('CSV exported successfully.');
 }
 
+/**
+ * Opens the booking form for a clicked day. A past date first shows a warning that the entry is a past event:
+ * staff entries need admin approval, admin entries are recorded as Completed under the admin's name.
+ *
+ * @see docs/decisions/2026-12-07-encode-past-events.md
+ */
 function openCreateBooking(date, venueId, venueName) {
-    window.location.href = `${CREATE_BOOKING_URL}?booking_date=${date}&venue_id=${venueId}`;
+    const url = `${CREATE_BOOKING_URL}?booking_date=${date}&venue_id=${venueId}`;
+
+    if (date < TODAY) {
+        const shown = new Date(date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        document.getElementById('pastDateWarningTarget').textContent = `${venueName} · ${shown}`;
+        document.getElementById('pastDateContinue').href = url;
+        document.getElementById('pastDateWarning').classList.remove('hidden');
+        return;
+    }
+
+    window.location.href = url;
+}
+
+/** Closes the past-date warning and stays on the calendar. */
+function closePastDateWarning() {
+    document.getElementById('pastDateWarning').classList.add('hidden');
 }
 
 document.getElementById('prevMonth').addEventListener('click', () => {

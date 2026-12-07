@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -17,7 +18,14 @@ class Booking extends Model
         'discount_amount', 'discount_percentage', 'discount_reason', 'original_amount',
         'status', 'payment_status', 'notes', 'reminder_sent_at',
         'booking_platform_id', 'rate_per_night', 'platform_reference',
+        'is_past_entry', 'approval_status', 'approved_by', 'approved_at', 'rejection_reason',
     ];
+
+    public const APPROVAL_PENDING = 'pending';
+
+    public const APPROVAL_APPROVED = 'approved';
+
+    public const APPROVAL_REJECTED = 'rejected';
 
     protected $casts = [
         'booking_date' => 'date',
@@ -29,6 +37,8 @@ class Booking extends Model
         'original_amount' => 'decimal:2',
         'rate_per_night' => 'decimal:2',
         'reminder_sent_at' => 'datetime',
+        'is_past_entry' => 'boolean',
+        'approved_at' => 'datetime',
     ];
 
     protected static function boot()
@@ -73,6 +83,48 @@ class Booking extends Model
     public function platform(): BelongsTo
     {
         return $this->belongsTo(BookingPlatform::class, 'booking_platform_id');
+    }
+
+    /** The admin who approved or rejected a past-event entry. */
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    /** Audit trail of a past-event entry, newest first. */
+    public function changeLogs(): HasMany
+    {
+        return $this->hasMany(BookingChangeLog::class)->latest('created_at')->latest('id');
+    }
+
+    /**
+     * Past-event entries encoded by staff that still wait for an admin.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
+    public function scopeAwaitingApproval(Builder $query): Builder
+    {
+        return $query->where('is_past_entry', true)->where('approval_status', self::APPROVAL_PENDING);
+    }
+
+    /**
+     * The booking was encoded after the event had ended.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
+    public function isPastEntry(): bool
+    {
+        return (bool) $this->is_past_entry;
+    }
+
+    /**
+     * A staff-encoded past event that an admin has not approved or rejected yet.
+     *
+     * @see docs/decisions/2026-12-07-encode-past-events.md
+     */
+    public function isAwaitingApproval(): bool
+    {
+        return $this->isPastEntry() && $this->approval_status === self::APPROVAL_PENDING;
     }
 
     /** Client email is optional; without it no client emails are sent. */

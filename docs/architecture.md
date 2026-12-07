@@ -33,6 +33,9 @@ Route → Controller → FormRequest (validate + authorize)
 - `Services/Venue/SuiteRateService` with `Admin/RoomRateController` and `Requests/Venue/UpdateRoomRatesRequest`.
 - `Services/Settings/BookingPlatformService` with `Admin/BookingPlatformController` and
   `Requests/Settings/*BookingPlatformRequest`.
+- `Services/Booking/PastEntryService` with `Admin/PastBookingApprovalController` and
+  `Requests/Booking/{Approve,Reject}PastBookingRequest`. The legacy `BookingController` (store/edit/update) and
+  `PaymentController::verifyPayment` call into it through targeted edits. See [modules/booking.md](modules/booking.md).
 
 The legacy `BookingController` (store/update) and `ReportController` call into `SuiteRateService` through targeted
 edits. See [modules/venue.md](modules/venue.md).
