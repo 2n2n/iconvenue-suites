@@ -8,7 +8,7 @@ Icon Venue & Suites booking system: a server-rendered **Laravel 12 / PHP 8.2+** 
 
 Currency is PHP (₱). Local development runs in **Docker** (`/run-dev`). The app was originally built on Windows/XAMPP with MariaDB, so keep the XAMPP-compatible behaviour (see Images / uploads).
 
-Rules in `.claude/rules/` load automatically: senior Laravel standards, strict MVC, modular services, the docs workflow, the Definition of Done, test naming and **production mode** (backup before every deploy, `/rollback-prod`).
+Rules in `.claude/rules/` load automatically: senior Laravel standards, strict MVC, modular services, the docs workflow, the Definition of Done, test naming, doc comments linked to requirements and **production mode** (backup before every deploy, `/rollback-prod`).
 
 ## Non-negotiables
 

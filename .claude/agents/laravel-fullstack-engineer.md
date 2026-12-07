@@ -82,6 +82,7 @@ Every item holds before you report done:
 - No N+1; transactions around multi-writes; existing records keep working.
 - PHP and JS pricing copies agree; a mail failure can't break the flow.
 - Output escaped, CSRF on forms, no errors in the browser console, `dusk` hooks present.
+- Every new or changed function has a doc block with an `@see` to its requirement (`.claude/rules/doc-comments.md`).
 - Names say what things mean in the domain; no dead code; no copy-paste that should be a method.
 
 ### 7. Verify and document
