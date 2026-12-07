@@ -83,9 +83,13 @@ while :; do
 done
 log "App is healthy."
 
-# 4. Every other long-running service must still be up (e.g. vite can crash on a broken node_modules volume)
+# 4. Every other long-running service must still be up (e.g. vite can crash on a broken node_modules volume).
+#    Only services this run started count: a stopped dusk-app/selenium left over from an earlier
+#    --testing run is not a failure of a run without --testing.
 sleep 5
-exited="$(docker compose "${profiles[@]+"${profiles[@]}"}" ps -a --status exited --status dead --format '{{.Service}}')"
+started="$(docker compose "${profiles[@]+"${profiles[@]}"}" config --services)"
+exited="$(docker compose "${profiles[@]+"${profiles[@]}"}" ps -a --status exited --status dead --format '{{.Service}}' \
+  | grep -Fxf <(printf '%s\n' "$started") || true)"
 if [ -n "$exited" ]; then
   for svc in $exited; do
     printf '\033[1;31m[run-dev]\033[0m service %s exited. Last log lines:\n' "$svc" >&2
