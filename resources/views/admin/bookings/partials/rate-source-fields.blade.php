@@ -4,9 +4,9 @@
     Prices come from the selected suite <option data-platform-rates='{"id":price}'>; see getSuiteNightlyRate() in the page script.
 --}}
 <div class="mt-4" id="rateSourceField">
-    <label for="booking_platform_id" class="block text-sm font-medium text-gray-700 mb-2">Rate *</label>
+    <label for="booking_platform_id" class="block text-sm font-medium text-fg mb-2">Rate *</label>
     <select name="booking_platform_id" id="booking_platform_id" dusk="rate-source"
-        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors">
+        class="w-full px-4 py-3 border border-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-info/40 focus:border-info transition-colors">
         <option value="" data-name="Regular rate">Regular rate</option>
         @foreach($platforms as $platform)
         <option value="{{ $platform->id }}" data-name="{{ $platform->name }}" {{ (string) $selectedPlatformId === (string) $platform->id ? 'selected' : '' }}>
@@ -14,15 +14,15 @@
         </option>
         @endforeach
     </select>
-    <p class="text-xs text-amber-700 mt-1" id="rateFallbackNote" dusk="rate-fallback-note" style="display: none;"></p>
-    @error('booking_platform_id')<p class="text-xs text-red-600 mt-1">{{ $message }}</p>@enderror
+    <p class="text-xs text-warning mt-1" id="rateFallbackNote" dusk="rate-fallback-note" style="display: none;"></p>
+    @error('booking_platform_id')<p class="text-xs text-danger mt-1">{{ $message }}</p>@enderror
 
     <div class="mt-4" id="platformReferenceField" style="{{ $selectedPlatformId ? '' : 'display: none;' }}">
-        <label for="platform_reference" class="block text-sm font-medium text-gray-700 mb-2">Platform reference (optional)</label>
+        <label for="platform_reference" class="block text-sm font-medium text-fg mb-2">Platform reference (optional)</label>
         <input type="text" name="platform_reference" id="platform_reference" maxlength="100" dusk="platform-reference"
             value="{{ $platformReference }}" placeholder="e.g. Agoda booking ID"
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors">
-        @error('platform_reference')<p class="text-xs text-red-600 mt-1">{{ $message }}</p>@enderror
+            class="w-full px-4 py-3 border border-line-strong rounded-lg focus:outline-none focus:ring-2 focus:ring-info/40 focus:border-info transition-colors">
+        @error('platform_reference')<p class="text-xs text-danger mt-1">{{ $message }}</p>@enderror
     </div>
 </div>
 

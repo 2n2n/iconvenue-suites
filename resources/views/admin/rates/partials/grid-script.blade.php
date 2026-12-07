@@ -27,8 +27,10 @@
         let dirty = 0;
         cells.forEach((input) => {
             const changed = isDirty(input);
-            input.classList.toggle('bg-yellow-50', changed);
-            input.classList.toggle('border-yellow-400', changed);
+            // is-edited marks the state (tests read it); the color classes draw it.
+            input.classList.toggle('is-edited', changed);
+            input.classList.toggle('bg-warning/10', changed);
+            input.classList.toggle('border-warning', changed);
             input.title = changed
                 ? 'Was ' + peso(input.dataset.original)
                 : (input.dataset.platform ? 'Empty = uses the regular rate' : 'Regular rate');
@@ -138,7 +140,7 @@
         const row = document.querySelector(location.hash);
         if (row) {
             row.dataset.highlighted = '1';
-            // Inline style so it wins over the sticky cells' bg-white
+            // Inline style so it wins over the sticky cells' bg-surface border border-line
             row.querySelectorAll('td').forEach((td) => { td.style.backgroundColor = '#faf5ff'; });
             row.scrollIntoView({ block: 'center' });
         }

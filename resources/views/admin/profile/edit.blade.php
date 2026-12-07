@@ -4,24 +4,24 @@
 
 @section('main-content')
 <div class="max-w-4xl mx-auto">
-    <div class="bg-white rounded-lg shadow p-6">
+    <div class="bg-surface border border-line rounded-lg shadow p-6">
         <form action="{{ route('admin.profile.update') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             
             <!-- Profile Image Section -->
             <div class="mb-8 text-center">
-                <h3 class="text-xl font-bold mb-4 text-gray-800">Profile Picture</h3>
+                <h3 class="text-xl font-bold mb-4 text-fg">Profile Picture</h3>
                 
                 <div class="flex flex-col items-center">
                     <div class="relative mb-4">
                         @if($user->profile_image)
                         <img src="{{ asset('storage/' . $user->profile_image) }}" 
                              alt="Profile" 
-                             class="w-32 h-32 rounded-full object-cover border-4 border-purple-200 shadow-lg"
+                             class="w-32 h-32 rounded-full object-cover border-4 border-accent/30 shadow-lg"
                              id="profilePreview">
                         @else
-                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white text-4xl font-bold border-4 border-purple-200 shadow-lg"
+                        <div class="w-32 h-32 rounded-full bg-accent flex items-center justify-center text-on-accent text-4xl font-bold border-4 border-accent/30 shadow-lg"
                              id="profilePreview">
                             {{ strtoupper(substr($user->name, 0, 1)) }}
                         </div>
@@ -29,8 +29,8 @@
                     </div>
                     
                     <div class="flex gap-2">
-                        <label class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-200 cursor-pointer">
-                            <i class="fas fa-camera mr-2"></i>Change Photo
+                        <label class="inline-flex items-center px-4 py-2 bg-accent text-on-accent text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-200 cursor-pointer">
+                            <x-hi name="camera" class="mr-2" />Change Photo
                             <input type="file" name="profile_image" accept="image/*" class="hidden" id="profileImageInput">
                         </label>
                         
@@ -39,14 +39,14 @@
                             @csrf
                             @method('DELETE')
                             <button type="submit" 
-                                    class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-200"
+                                    class="inline-flex items-center px-4 py-2 bg-danger/15 border border-danger/30 text-danger text-sm font-semibold rounded-lg hover:shadow-lg transition-all duration-200"
                                     onclick="return confirm('Remove profile picture?')">
-                                <i class="fas fa-trash-alt mr-2"></i>Remove
+                                <x-hi name="trash" class="mr-2" />Remove
                             </button>
                         </form>
                         @endif
                     </div>
-                    <p class="text-sm text-gray-500 mt-2">JPG, PNG or GIF (Max 2MB)</p>
+                    <p class="text-sm text-fg-muted mt-2">JPG, PNG or GIF (Max 2MB)</p>
                 </div>
             </div>
 
@@ -54,37 +54,37 @@
 
             <!-- Basic Information -->
             <div class="mb-8">
-                <h3 class="text-xl font-bold mb-4 text-gray-800">Basic Information</h3>
+                <h3 class="text-xl font-bold mb-4 text-fg">Basic Information</h3>
                 
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-gray-700 font-semibold mb-2">Full Name *</label>
+                        <label class="block text-fg font-semibold mb-2">Full Name *</label>
                         <input type="text" name="name" value="{{ old('name', $user->name) }}" required 
-                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
                         @error('name')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        <p class="text-danger text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label class="block text-gray-700 font-semibold mb-2">Email Address *</label>
+                        <label class="block text-fg font-semibold mb-2">Email Address *</label>
                         <input type="email" name="email" value="{{ old('email', $user->email) }}" required 
-                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
                         @error('email')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        <p class="text-danger text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label class="block text-gray-700 font-semibold mb-2">Role</label>
+                        <label class="block text-fg font-semibold mb-2">Role</label>
                         <input type="text" value="{{ ucfirst($user->role->name) }}" disabled 
-                            class="w-full px-4 py-2 border rounded-lg bg-gray-100 text-gray-600">
+                            class="w-full px-4 py-2 border rounded-lg bg-surface-sunken text-fg-muted">
                     </div>
 
                     <div>
-                        <label class="block text-gray-700 font-semibold mb-2">Status</label>
+                        <label class="block text-fg font-semibold mb-2">Status</label>
                         <input type="text" value="{{ $user->is_active ? 'Active' : 'Inactive' }}" disabled 
-                            class="w-full px-4 py-2 border rounded-lg bg-gray-100 text-gray-600">
+                            class="w-full px-4 py-2 border rounded-lg bg-surface-sunken text-fg-muted">
                     </div>
                 </div>
             </div>
@@ -93,42 +93,42 @@
 
             <!-- Change Password -->
             <div class="mb-8">
-                <h3 class="text-xl font-bold mb-4 text-gray-800">Change Password</h3>
-                <p class="text-sm text-gray-600 mb-4">Leave blank if you don't want to change your password</p>
+                <h3 class="text-xl font-bold mb-4 text-fg">Change Password</h3>
+                <p class="text-sm text-fg-muted mb-4">Leave blank if you don't want to change your password</p>
                 
                 <div class="grid md:grid-cols-2 gap-6">
                     <div class="md:col-span-2">
-                        <label class="block text-gray-700 font-semibold mb-2">Current Password</label>
+                        <label class="block text-fg font-semibold mb-2">Current Password</label>
                         <input type="password" name="current_password" 
-                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
                         @error('current_password')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        <p class="text-danger text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label class="block text-gray-700 font-semibold mb-2">New Password</label>
+                        <label class="block text-fg font-semibold mb-2">New Password</label>
                         <input type="password" name="new_password" 
-                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
                         @error('new_password')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        <p class="text-danger text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label class="block text-gray-700 font-semibold mb-2">Confirm New Password</label>
+                        <label class="block text-fg font-semibold mb-2">Confirm New Password</label>
                         <input type="password" name="new_password_confirmation" 
-                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent/40">
                     </div>
                 </div>
             </div>
 
             <!-- Action Buttons -->
             <div class="flex gap-4">
-                <button type="submit" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold">
-                    <i class="fas fa-save mr-2"></i>Save Changes
+                <button type="submit" class="bg-accent text-on-accent px-8 py-3 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold">
+                    <x-hi name="check" class="mr-2" />Save Changes
                 </button>
-                <a href="{{ route('admin.dashboard') }}" class="bg-gray-300 text-gray-700 px-8 py-3 rounded-lg hover:bg-gray-400 transition font-semibold">
+                <a href="{{ route('admin.dashboard') }}" class="bg-surface-raised text-fg px-8 py-3 rounded-lg hover:bg-surface-raised transition font-semibold">
                     Cancel
                 </a>
             </div>
@@ -143,7 +143,7 @@ document.getElementById('profileImageInput').addEventListener('change', function
         const reader = new FileReader();
         reader.onload = function(e) {
             const preview = document.getElementById('profilePreview');
-            preview.innerHTML = `<img src="${e.target.result}" alt="Profile" class="w-32 h-32 rounded-full object-cover border-4 border-purple-200 shadow-lg">`;
+            preview.innerHTML = `<img src="${e.target.result}" alt="Profile" class="w-32 h-32 rounded-full object-cover border-4 border-accent/30 shadow-lg">`;
         }
         reader.readAsDataURL(file);
     }
