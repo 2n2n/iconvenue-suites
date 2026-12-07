@@ -75,5 +75,44 @@ iconvenue-db: nightly mariadb-dump → gs://icon-events-513902-db-backups (via P
 - The production entrypoint never seeds. The first admin comes from `php artisan users:create-admin --password-env=…`
   run as a one-off Cloud Run Job.
 
+## Frontend design system (as of 2026-12-07)
+
+Decision: [2026-12-07-saas-design-tokens](decisions/2026-12-07-saas-design-tokens.md). Mockup: https://claude.ai/artifact/6GqpRaT3CeteJz4YNgVe1i
+
+- **Tokens live in one place:** `resources/views/layouts/app.blade.php`.
+  - `:root` holds the CSS variables as RGB channels. The inline `tailwind.config` maps them to Tailwind colors.
+  - Tailwind comes from the CDN. There is no Vite build.
+
+| Token class | Variable | Value | Use |
+|---|---|---|---|
+| `bg-canvas` | `--canvas` | #1a0e05 | page / sidebar background |
+| `bg-surface` | `--surface` | #2d1a08 | cards, panels, header |
+| `bg-surface-sunken` | `--surface-sunken` | #1f1208 | inputs, wells |
+| `bg-surface-raised` | `--surface-raised` | #3a2410 | dropdowns, toasts, hover |
+| `text-fg` / `-muted` / `-subtle` | `--fg*` | #fff8e7 / #d4b87a / #a67c2a | text hierarchy |
+| `border-line` / `-strong` | `--line*` | gold @ 18% / 40% | dividers, input borders |
+| `bg-accent`, `text-accent` | `--accent` | #c9a84c | primary action, active nav |
+| `text-on-accent` | `--on-accent` | #1a0e05 | text on gold |
+| `*-success` / `warning` / `danger` / `info` | `--success…` | #6ee7b7 / #fde68a / #fca5a5 / #93c5fd | status |
+
+- **Opacity modifiers work.** For example `bg-accent/15` or `border-line-strong`.
+- **The compact scale is global.**
+  - Type, in px: `text-xs` 11, `sm` 12.5, `base` 13.5, `lg` 15, `xl` 17, `2xl` 20, `3xl` 22, `4xl` 26.
+  - Radius, in px: `rounded` 4, `md` 5, `lg` 6, `xl` 8.
+  - Controls are 32px tall.
+- **Component classes:**
+  - `.btn` with `.btn-primary`, `.btn-secondary`, `.btn-ghost`, `.btn-danger` and `.btn-sm`;
+  - `.input`, `.card`, `.card-header`, `.table-compact`;
+  - `.tag` with `.tag-success`, `.tag-warning`, `.tag-danger`, `.tag-info` and `.tag-neutral`.
+- **Icons are Heroicons outline,** from `blade-ui-kit/blade-heroicons`. Write `<x-heroicon-o-calendar-days class="size-4" />`.
+  - Use 16px in navigation and 14px inline.
+  - Font Awesome is **legacy**: it stays only until the Phase 2 sweep. Don't add new `fa-` icons.
+- **Rules for new markup:**
+  - No raw hex values or inline `style` colors.
+  - No `purple`/`pink`/`indigo`/`gray` color classes.
+  - Use the token classes and component classes.
+- **Legacy overrides.** The `!important` override block in `app.blade.php` repaints those legacy classes for pages that
+  haven't been migrated. It shrinks as modules migrate in Phase 3.
+
 ## Legacy policy
 **New code only.** Existing fat controllers are left as they are unless a refactor is explicitly requested and approved. New actions — even inside a legacy controller — follow the target architecture.
