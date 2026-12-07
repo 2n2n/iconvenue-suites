@@ -341,7 +341,7 @@
                 <form action="{{ route('admin.bookings.cancel', $booking) }}" method="POST">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold" onclick="return confirm('Cancel this booking?')">
+                    <button type="submit" dusk="cancel-booking" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 rounded-lg hover:shadow-lg transition-all duration-200 font-semibold" onclick="return confirm('Cancel this booking?')">
                         <i class="fas fa-ban mr-2"></i>Cancel Booking
                     </button>
                 </form>

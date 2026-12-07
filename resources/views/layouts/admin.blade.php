@@ -83,6 +83,10 @@
                 <i class="fas fa-plus-circle mr-3 w-5"></i> 
                 <span class="font-medium">Add-ons</span>
             </a>
+            <a href="{{ route('admin.activity-logs.index') }}" dusk="nav-activity-log" class="flex items-center px-4 py-3 mb-2 rounded-lg hover:bg-gray-700 transition-all duration-200 {{ request()->routeIs('admin.activity-logs.*') ? 'bg-gradient-to-r from-purple-600 to-pink-600 shadow-lg' : '' }}">
+                <i class="fas fa-clipboard-list mr-3 w-5"></i>
+                <span class="font-medium">Activity Log</span>
+            </a>
             @endif
         </nav>
     </aside>

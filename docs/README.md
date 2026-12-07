@@ -12,6 +12,8 @@ The written record of what we planned, discussed and agreed. Every approved plan
 - `modules/<module>.md` — living docs per module (create when a module first changes)
 
 ### Decisions (newest first)
+- [2026-12-07 — Activity Log (admin only, spatie/laravel-activitylog)](decisions/2026-12-07-activity-log.md)
+- [2026-12-07 — Activity Log: admin-only UI mockup (design artifact)](decisions/2026-12-07-activity-log-ui-mockup.md)
 - [2026-12-07 — `/deploy` skill (pre-flight review of pending migrations, then the deploy script)](decisions/2026-12-07-deploy-skill.md)
 - [2026-12-07 — Encode past events (staff entries need admin approval, admin edits are logged)](decisions/2026-12-07-encode-past-events.md)
 - [2026-12-07 — `/run-dev` ignores stopped test containers it didn't start](decisions/2026-12-07-run-dev-ignores-stale-test-containers.md)

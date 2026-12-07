@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,6 +15,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class BookingPlatform extends Model
 {
+    use RecordsActivity;
+
+    /** Activity Log module (docs/decisions/2026-12-07-activity-log.md). */
+    protected string $activityLogName = 'rates';
+
     protected $fillable = ['name', 'is_active', 'sort_order'];
 
     protected $casts = [

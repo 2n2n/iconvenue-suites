@@ -2,10 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use Illuminate\Database\Eloquent\Model;
 
 class VenuePackage extends Model
 {
+    use RecordsActivity;
+
+    /** Activity Log module (docs/decisions/2026-12-07-activity-log.md). */
+    protected string $activityLogName = 'venues';
+
     protected $fillable = [
         'venue_id',
         'name',
@@ -16,7 +22,7 @@ class VenuePackage extends Model
         'price_evening',
         'has_time_based_pricing',
         'inclusions',
-        'is_active'
+        'is_active',
     ];
 
     protected $casts = [
@@ -26,7 +32,7 @@ class VenuePackage extends Model
         'price_evening' => 'decimal:2',
         'has_time_based_pricing' => 'boolean',
         'inclusions' => 'array',
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
     ];
 
     public function venue()
@@ -44,7 +50,7 @@ class VenuePackage extends Model
      */
     public function getPriceForTimeSlot($timeSlot = null)
     {
-        if (!$this->has_time_based_pricing || !$timeSlot) {
+        if (! $this->has_time_based_pricing || ! $timeSlot) {
             return $this->price;
         }
 
@@ -65,7 +71,7 @@ class VenuePackage extends Model
      */
     public function hasTimeBasedPricing()
     {
-        return $this->has_time_based_pricing && 
+        return $this->has_time_based_pricing &&
                ($this->price_morning || $this->price_afternoon || $this->price_evening);
     }
 
@@ -74,18 +80,24 @@ class VenuePackage extends Model
      */
     public function getAvailableTimeSlots()
     {
-        if (!$this->has_time_based_pricing) {
+        if (! $this->has_time_based_pricing) {
             return ['full-day'];
         }
 
         $slots = [];
-        if ($this->price_morning) $slots[] = 'morning';
-        if ($this->price_afternoon) $slots[] = 'afternoon';
-        if ($this->price_evening) $slots[] = 'evening';
-        
+        if ($this->price_morning) {
+            $slots[] = 'morning';
+        }
+        if ($this->price_afternoon) {
+            $slots[] = 'afternoon';
+        }
+        if ($this->price_evening) {
+            $slots[] = 'evening';
+        }
+
         // Always include full-day option
         $slots[] = 'full-day';
-        
+
         return $slots;
     }
 }

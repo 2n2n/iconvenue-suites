@@ -68,6 +68,15 @@ class ClientController extends Controller
         return view('admin.clients.show', compact('client', 'bookings'));
     }
 
+    /**
+     * Admin updates a client's name, email and phone on all of the client's bookings.
+     *
+     * - Admin only (staff can view clients).
+     * - Logged to the Activity Log with old and new details and the number of bookings changed.
+     *
+     * @see docs/decisions/2026-11-18-admin-only-client-update.md
+     * @see docs/decisions/2026-12-07-activity-log.md
+     */
     public function update(Request $request, string $email)
     {
         $validated = $request->validate([
@@ -77,11 +86,23 @@ class ClientController extends Controller
         ]);
 
         // Update all bookings that belong to this client (matched by its original key: email or tel-<phone>)
-        $this->clientQuery($email)->update([
+        $before = $this->clientQuery($email)->first(['client_name', 'client_email', 'client_phone']);
+        $affected = $this->clientQuery($email)->update([
             'client_name' => $validated['client_name'],
             'client_email' => $validated['client_email'] ?? null,
             'client_phone' => $validated['client_phone'],
         ]);
+
+        // Bulk updates skip model events, so the Activity Log entry is written here (docs/decisions/2026-12-07-activity-log.md)
+        activity('clients')->event('updated')->withProperties([
+            'old' => $before?->only(['client_name', 'client_email', 'client_phone']) ?? [],
+            'attributes' => [
+                'client_name' => $validated['client_name'],
+                'client_email' => $validated['client_email'] ?? null,
+                'client_phone' => $validated['client_phone'],
+            ],
+            'bookings_affected' => $affected,
+        ])->log('updated client details');
 
         $newKey = ! empty($validated['client_email']) ? $validated['client_email'] : 'tel-'.$validated['client_phone'];
 

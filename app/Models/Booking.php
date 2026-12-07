@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Booking extends Model
 {
+    use RecordsActivity;
+
+    /** Activity Log module (docs/decisions/2026-12-07-activity-log.md). */
+    protected string $activityLogName = 'bookings';
+
+    /** @var list<string> Never written to the Activity Log. */
+    protected array $activityLogExcept = ['reminder_sent_at'];
+
     use SoftDeletes;
 
     protected $fillable = [

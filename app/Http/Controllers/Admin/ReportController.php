@@ -105,6 +105,12 @@ class ReportController extends Controller
         ));
     }
 
+    /**
+     * Downloads the bookings report for a date range as CSV, and records the export in the Activity Log.
+     *
+     * @see CLAUDE.md Domain rules
+     * @see docs/decisions/2026-12-07-activity-log.md
+     */
     public function export(Request $request)
     {
         $startDate = $request->start_date ? Carbon::parse($request->start_date) : Carbon::now()->startOfMonth();
@@ -114,6 +120,13 @@ class ReportController extends Controller
             ->whereBetween('created_at', [$startDate, $endDate])
             ->orderBy('created_at', 'desc')
             ->get();
+
+        activity('reports')->event('exported')->withProperties([
+            'report' => 'Bookings',
+            'from' => $startDate->toDateString(),
+            'to' => $endDate->toDateString(),
+            'rows' => $bookings->count(),
+        ])->log('exported the bookings report'); // docs/decisions/2026-12-07-activity-log.md
 
         $filename = 'bookings_report_'.$startDate->format('Y-m-d').'_to_'.$endDate->format('Y-m-d').'.csv';
 

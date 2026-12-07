@@ -39,6 +39,10 @@ Route → Controller → FormRequest (validate + authorize)
 
 The legacy `BookingController` (store/update) and `ReportController` call into `SuiteRateService` through targeted
 edits. See [modules/venue.md](modules/venue.md).
+- `Services/ActivityLog/ActivityLogService` with `Admin/ActivityLogController` and
+  `Requests/ActivityLog/ActivityLogFilterRequest`. Changes are recorded by **spatie/laravel-activitylog**: the
+  `LogsActivity` trait on models, a listener for sign-in events, and explicit `activity()` calls where legacy code
+  writes in bulk. See [modules/activity-log.md](modules/activity-log.md).
 
 ## Production topology (as of 2026-11-06)
 See [deployment.md](deployment.md) and [the decision](decisions/2026-11-06-production-cloud-run.md).
