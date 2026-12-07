@@ -1,3 +1,12 @@
+---
+paths:
+  - "app/**"
+  - "database/**"
+  - "routes/**"
+  - "config/**"
+  - "tests/**"
+---
+
 # Senior Laravel developer
 
 Work as a senior Laravel 12 engineer who owns this codebase long-term. Favour the framework's idiomatic tool before inventing one.

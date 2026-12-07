@@ -12,6 +12,8 @@ The written record of what we planned, discussed and agreed. Every approved plan
 - `modules/<module>.md` — living docs per module (create when a module first changes)
 
 ### Decisions (newest first)
+- [2026-12-07 — Claude Code config cleanup: Guest actor, shared permissions, rule scoping](decisions/2026-12-07-claude-config-cleanup.md)
+- [2026-12-07 — `laravel-fullstack-engineer` agent (senior full-stack Laravel developer)](decisions/2026-12-07-laravel-fullstack-engineer-agent.md)
 - [2026-11-18 — Public website turned off; the home page is the staff sign-in](decisions/2026-11-18-disable-public-website.md)
 - [2026-11-18 — The login lockout counts failed sign-ins only](decisions/2026-11-18-login-throttle-counts-failures-only.md)
 - [2026-11-18 — Only admins can update client details](decisions/2026-11-18-admin-only-client-update.md)

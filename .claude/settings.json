@@ -6,7 +6,24 @@
       "Bash(docker inspect*)",
       "Bash(docker compose exec dusk-app php artisan dusk*)",
       "Bash(.claude/skills/rollback-prod/scripts/rollback-prod.sh)",
-      "Bash(.claude/skills/rollback-prod/scripts/rollback-prod.sh --test-restore restore_check)"
+      "Bash(.claude/skills/rollback-prod/scripts/rollback-prod.sh --test-restore restore_check)",
+      "Bash(docker compose exec app php artisan test*)",
+      "Bash(docker compose exec app vendor/bin/pint*)",
+      "Bash(docker compose ps*)",
+      "Bash(docker compose logs*)"
+    ],
+    "ask": [
+      "Bash(deploy/cloudrun-deploy.sh*)",
+      "Bash(./deploy/cloudrun-deploy.sh*)",
+      "Bash(*rollback-prod.sh*--yes*)"
+    ],
+    "deny": [
+      "Bash(docker compose down -v*)",
+      "Bash(docker compose down --volumes*)",
+      "Bash(*migrate:fresh*)",
+      "Bash(*migrate:refresh*)",
+      "Bash(*migrate:reset*)",
+      "Bash(*db:wipe*)"
     ]
   },
   "hooks": {

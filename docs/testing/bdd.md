@@ -16,7 +16,7 @@ The `bdd-qa-tester` agent writes these; a `Stop` hook blocks finishing when `app
 | Dusk method | scenario in snake_case, `test_` prefix | `test_staff_records_a_downpayment_to_secure_a_booking` |
 | Feature file | kebab-case verb + objective | `features/payment/record-downpayment-to-secure-booking.feature` |
 
-Actors: **Guest** (public site), **Staff**, **Admin**. Steps describe what the user sees and does — no URLs, tables or HTTP verbs.
+Actors: **Staff**, **Admin**, and **Guest**: a signed-out visitor. There are no public pages since 2026-11-18, so a Guest only reaches the staff sign-in. Steps describe what the user sees and does — no URLs, tables or HTTP verbs.
 
 ```gherkin
 Feature: Sign in to manage bookings
