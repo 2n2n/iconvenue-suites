@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Browser\Payment;
 
 use App\Models\Booking;
+use Illuminate\Support\Facades\Http;
 use Laravel\Dusk\Browser;
 use Tests\Browser\Concerns\ArrangesPastEvents;
 use Tests\Browser\Concerns\ArrangesSuiteRates;
@@ -56,5 +57,15 @@ class VerifyPaymentOnPastEventTest extends DuskTestCase
         $this->assertSame('completed', $this->maria->status);
         $this->assertSame('paid', $this->maria->payment_status);
         $this->assertSame(1, $this->maria->payments()->where('status', 'verified')->count());
+        $this->assertNoEmailMentions($this->maria->booking_reference);
+    }
+
+    /** Past events send no emails: Mailpit holds nothing that mentions this booking. */
+    private function assertNoEmailMentions(string $bookingReference): void
+    {
+        $response = Http::get('http://mailpit:8025/api/v1/search', ['query' => $bookingReference]);
+
+        $this->assertTrue($response->successful(), 'Mailpit API is not reachable from the Dusk stack.');
+        $this->assertSame(0, (int) $response->json('messages_count'), "An email mentioning {$bookingReference} was sent.");
     }
 }

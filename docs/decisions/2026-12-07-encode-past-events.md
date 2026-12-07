@@ -81,6 +81,7 @@ changed what.
   - approval Rejected, with the reason, reviewer and time;
   - then the booking is soft-deleted.
 - **Shared rules:**
+  - No client emails at any point: encoding, cancelling, or payment verification or rejection.
   - The same-day "slot already started" check does not apply to past events.
   - Pricing uses current rates. Staff adjust the amount with the discount fields.
   - Payments never change the status of a past event.
@@ -156,5 +157,6 @@ None.
   - Admin opens the dashboard to review past events awaiting approval
   - Staff opens the dashboard to leave approvals to the admins
   - Staff verifies a full payment on a past event to keep it completed
-- **Open product question:** verifying a payment on a past event still emails the client
-  (`PaymentController::verifyPayment`). The "no emails" decision covered encoding only.
+- **Payment emails:** the "no emails" decision first covered encoding only, and verifying a payment still emailed the
+  client. The user then extended it: past events send no payment emails, neither when a payment is verified nor when
+  one is rejected (`PaymentController::verifyPayment` and `reject`).

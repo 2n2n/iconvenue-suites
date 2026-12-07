@@ -33,7 +33,7 @@ Users:
 - Staff and admin can record an event that already ended (venue date before today; suite stay ended before today) by clicking a free past date on the booking calendar; a warning explains what happens before the form opens. A stay still running must be booked from today instead.
 - A past event encoded by **staff** waits for **admin approval** (Pending). An admin approves it → **Completed**, or rejects it with a reason → removed from the records (the reason and reviewer are kept).
 - A past event encoded by an **admin** is confirmed in a prompt and becomes **Completed** and approved immediately, under that admin's name.
-- Past events send no client emails and take no add-on stock; prices use current rates (adjust with a discount). They still block the dates, so the same event can't be encoded twice.
+- Past events send no client emails (not at encoding, cancelling, or payment verification or rejection) and take no add-on stock; prices use current rates (adjust with a discount). They still block the dates, so the same event can't be encoded twice.
 - Payments on a past event update the payment status only, never the booking status.
 - Only admins can edit a past event; every change records who made it and each field's old and new value. Encoding, approval and rejection are logged the same way and shown on the booking.
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Booking;
 
+use App\Mail\PaymentStatusNotification;
 use App\Models\Booking;
 use App\Models\BookingChangeLog;
 use App\Models\Payment;
@@ -186,6 +187,20 @@ final class PastEntryServiceTest extends TestCase
         $booking->refresh();
         $this->assertSame('completed', $booking->status);
         $this->assertSame('paid', $booking->payment_status);
+        Mail::assertNothingSent();
+    }
+
+    public function test_staff_rejects_a_payment_on_a_past_event_to_correct_it_without_emailing_the_client(): void
+    {
+        $booking = $this->encodeAs($this->admin);
+        $payment = Payment::create(['booking_id' => $booking->id, 'amount' => $booking->total_amount, 'payment_method' => 'cash', 'status' => 'pending']);
+
+        $this->actingAs($this->staff)
+            ->post(route('admin.payments.reject', $payment), ['notes' => 'Wrong amount'])
+            ->assertSessionHas('success', 'Payment rejected. No email is sent for a past event.');
+
+        $this->assertSame('rejected', $payment->fresh()->status);
+        Mail::assertNotSent(PaymentStatusNotification::class);
     }
 
     public function test_admin_edits_a_past_event_to_correct_it_with_the_change_logged_under_their_name(): void

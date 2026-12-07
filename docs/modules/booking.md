@@ -44,4 +44,4 @@ Decision: [2026-12-07-encode-past-events](../decisions/2026-12-07-encode-past-ev
 - `edit` / `update` (admin only, logged);
 - `confirm` / `complete` (blocked while awaiting approval).
 
-`PaymentController::verifyPayment` never changes the status of a past entry.
+`PaymentController::verifyPayment` never changes the status of a past entry, and `verifyPayment` and `reject` send no client email for one.

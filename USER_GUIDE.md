@@ -86,7 +86,7 @@ Use this to record an event or stay that **already ended** but was never entered
 
 - **Staff:** the entry is saved under your name as **Pending – awaiting admin approval**. An admin then approves or rejects it.
 - **Admin:** the entry is recorded as **Completed** and approved under your name straight away.
-- Past events send **no emails** to the client and do **not** use add-on stock.
+- Past events send **no emails** to the client, including payment emails, and do **not** use add-on stock.
 - Two bookings can't overlap, so the same event can't be encoded twice.
 - You can still record payments on a past event. They update the payment status only.
 - Only admins can edit a past event.

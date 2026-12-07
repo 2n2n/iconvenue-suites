@@ -15,3 +15,4 @@ Feature: Verify a payment on a past event
     Then I see the payment was verified and the past event is fully paid
     And I see the booking is still "Completed"
     And I see the payment status "Paid"
+    And the client receives no payment email
